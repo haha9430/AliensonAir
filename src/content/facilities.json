@@ -1,0 +1,13 @@
+[
+  {
+    "id": "facility_filming_room_01",
+    "name": "임시 촬영 공간",
+    "category": "production",
+    "description": "사무실 한쪽을 비워 만든 작은 촬영 공간",
+    "levels": [
+      { "level": 1, "price": 0, "effectIds": ["effect_basic_video"], "assetKey": "facility_filming_room_basic" },
+      { "level": 2, "price": 6500, "effectIds": ["effect_video_quality_05", "effect_fatigue_reduction_02"], "assetKey": "facility_filming_room_upgrade" }
+    ],
+    "unlockCondition": "첫 인터넷 영상 정산 완료"
+  }
+]

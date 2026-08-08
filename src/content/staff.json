@@ -1,0 +1,56 @@
+[
+  {
+    "id": "staff_glim_001",
+    "name": "글림",
+    "species": "광자계 외계인",
+    "biography": "긴장하면 몸에서 은은한 빛이 새어 나온다.",
+    "initialStats": {
+      "physicalComedy": 58,
+      "seriousness": 34,
+      "intelligence": 43
+    },
+    "traitName": "긴장 발광",
+    "traitDescription": "자신감이 높아지면 신체 표현이 더 선명해진다.",
+    "startingCondition": { "mood": 54, "fatigue": 8, "confidence": 42, "relationship": 10, "focus": 3 },
+    "traitIds": ["trait_glow_when_nervous"],
+    "meetingEventIds": ["event_meeting_glim_01"],
+    "assetKey": "staff_glim",
+    "scoutWeight": 100
+  },
+  {
+    "id": "staff_moru_001",
+    "name": "모루",
+    "species": "수정 군락 외계인",
+    "biography": "주변의 소리를 결정 진동으로 기억해 예상치 못한 순간에 재현한다.",
+    "initialStats": {
+      "physicalComedy": 36,
+      "seriousness": 47,
+      "intelligence": 61
+    },
+    "traitName": "공명 기억",
+    "traitDescription": "아이디어가 충분하면 낯선 소리를 재치 있게 재구성한다.",
+    "startingCondition": { "mood": 48, "fatigue": 6, "confidence": 46, "relationship": 10, "focus": 3 },
+    "traitIds": ["trait_echo_memory"],
+    "meetingEventIds": ["event_meeting_moru_01"],
+    "assetKey": "staff_moru",
+    "scoutWeight": 100
+  },
+  {
+    "id": "staff_podo_001",
+    "name": "포도",
+    "species": "점액 해양 외계인",
+    "biography": "감정에 따라 형태가 달라져 무대 위 돌발 상황에 빠르게 적응한다.",
+    "initialStats": {
+      "physicalComedy": 44,
+      "seriousness": 62,
+      "intelligence": 38
+    },
+    "traitName": "탄성 회복",
+    "traitDescription": "촬영 흐름이 흔들려도 진정하고 원래 톤을 되찾는다.",
+    "startingCondition": { "mood": 52, "fatigue": 5, "confidence": 50, "relationship": 10, "focus": 3 },
+    "traitIds": ["trait_elastic_recovery"],
+    "meetingEventIds": ["event_meeting_podo_01"],
+    "assetKey": "staff_podo",
+    "scoutWeight": 100
+  }
+]

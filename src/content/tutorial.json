@@ -1,0 +1,15 @@
+{
+  "id": "tutorial_first_company_01",
+  "steps": [
+    { "order": 1, "id": "tutorial_prologue", "title": "새로운 시작", "description": "퇴사 후 외코클을 설립합니다.", "unlocks": ["menu_scouting"] },
+    { "order": 2, "id": "tutorial_first_scout", "title": "첫 동료", "description": "세 후보의 능력치를 살펴보고 첫 직원을 선택합니다.", "unlocks": ["menu_staff"] },
+    { "order": 3, "id": "tutorial_staff_detail", "title": "가능성 확인", "description": "직원의 상태와 성장 가능한 능력치를 확인합니다.", "unlocks": ["menu_meetings"] },
+    { "order": 4, "id": "tutorial_first_meeting", "title": "첫 미팅", "description": "직원과 대화하며 서로를 알아갑니다.", "unlocks": ["menu_trends"] },
+    { "order": 5, "id": "tutorial_first_trend", "title": "시즌의 흐름", "description": "이번 시즌 트렌드가 공연에 미치는 영향을 확인합니다.", "unlocks": ["menu_scheduling"] },
+    { "order": 6, "id": "tutorial_first_schedule", "title": "공연 준비", "description": "첫 인터넷 영상의 출연자와 코너를 정합니다.", "unlocks": ["performance_internet_video"] },
+    { "order": 7, "id": "tutorial_first_performance", "title": "카메라 온", "description": "첫 인터넷 영상 촬영을 진행합니다.", "unlocks": ["menu_settlement"] },
+    { "order": 8, "id": "tutorial_first_settlement", "title": "결과 확인", "description": "공연의 수익과 성장 결과를 확인합니다.", "unlocks": ["scouting_refresh"] },
+    { "order": 9, "id": "tutorial_general_scout", "title": "더 넓은 탐색", "description": "새롭게 열린 일반 스카우트를 확인합니다.", "unlocks": ["menu_facilities"] },
+    { "order": 10, "id": "tutorial_first_facility_goal", "title": "다음 목표", "description": "첫 시설 업그레이드 목표를 확인합니다.", "unlocks": ["goal_first_facility_upgrade"] }
+  ]
+}

@@ -1,0 +1,33 @@
+import { useState } from "react";
+import { staffDefinitions } from "@/content";
+import { STAT_KEYS, STAT_LABELS, type StatKey } from "@/domain/models/StaffStats";
+import { MEETING_ACTIVITIES, type MeetingActivityId } from "@/domain/systems/meetingSystem";
+import { useGameStore } from "@/store/gameStore";
+
+export function MeetingPanel() {
+  const staffId = useGameStore((state) => state.selectedStaffId);
+  const staff = useGameStore((state) => staffId ? state.staffById[staffId] : undefined);
+  const result = useGameStore((state) => state.meeting.result);
+  const runMeeting = useGameStore((state) => state.runMeeting);
+  const confirmResult = useGameStore((state) => state.confirmMeetingResult);
+  const [activity, setActivity] = useState<MeetingActivityId | null>(null);
+  const [stat, setStat] = useState<StatKey | null>(null);
+  const definition = staffDefinitions.find((item) => item.id === staffId);
+  if (!staff || !definition) return null;
+
+  if (result) return (
+    <section className="flow-panel meeting-result" data-testid="meeting-result">
+      <p className="panel-kicker">MEETING COMPLETE</p><h1>{definition.name}과 한 걸음 가까워졌습니다</h1>
+      <div className="result-summary"><strong>{STAT_LABELS[result.growthStat]} +{result.statGain}</strong><span>기분 {result.moodChange >= 0 ? "+" : ""}{result.moodChange}</span><span>자신감 +{result.confidenceChange}</span><span>관계 +{result.relationshipChange}</span><span>집중도 -{result.focusCost}</span></div>
+      <p>기본 능력치의 성장만 영구 반영되며 기분·자신감·관계는 별도의 컨디션으로 관리됩니다.</p>
+      <button className="primary-button" type="button" onClick={confirmResult}>시즌 트렌드 확인</button>
+    </section>
+  );
+
+  return (
+    <section className="flow-panel meeting-panel" data-testid="meeting-panel">
+      <header className="flow-header"><div><p className="panel-kicker">TUTORIAL 04 · ONE-ON-ONE</p><h1>{definition.name}과 개인 미팅</h1></div><div className="focus-chip">집중도 <strong>{staff.condition.focus}</strong></div></header>
+      <div className="meeting-layout"><div className="meeting-person"><div className="candidate-portrait candidate-portrait--1" aria-hidden="true"><span /></div><h2>{definition.name}</h2><p>“대표님은 어떤 웃음을 만들고 싶나요?”</p></div><div className="meeting-controls"><h3>1. 활동 선택</h3><div className="choice-list">{Object.values(MEETING_ACTIVITIES).map((item) => <button type="button" className={activity === item.id ? "is-selected" : ""} key={item.id} onClick={() => setActivity(item.id)}><strong>{item.name}</strong><span>{item.description}</span><small>집중도 {item.focusCost}</small></button>)}</div><h3>2. 성장 방향 선택</h3><div className="stat-choices">{STAT_KEYS.map((key) => <button type="button" className={stat === key ? "is-selected" : ""} key={key} onClick={() => setStat(key)}>{STAT_LABELS[key]} +2</button>)}</div><button className="primary-button" type="button" disabled={!activity || !stat} onClick={() => activity && stat && runMeeting(activity, stat)}>미팅 진행</button></div></div>
+    </section>
+  );
+}

@@ -1,0 +1,23 @@
+:root {
+  --color-ink: #071323;
+  --color-ink-soft: #0c2033;
+  --color-panel: rgba(13, 35, 52, 0.94);
+  --color-panel-light: #12334b;
+  --color-line: rgba(121, 196, 220, 0.25);
+  --color-text: #effcff;
+  --color-muted: #8fb1c1;
+  --color-mint: #52f0c3;
+  --color-cyan: #49bfe7;
+  --color-violet: #8c74ff;
+  --color-gold: #ffbe55;
+  --color-danger: #ff6687;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 26px;
+  --shadow-panel: 0 18px 60px rgba(0, 0, 0, 0.34);
+  --touch-target: 44px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+}

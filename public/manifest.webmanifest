@@ -1,0 +1,9 @@
+{
+  "name": "Aliens on Air",
+  "short_name": "Aliens on Air",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#071323",
+  "theme_color": "#071323"
+}

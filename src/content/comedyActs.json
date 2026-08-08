@@ -1,0 +1,38 @@
+[
+  {
+    "id": "act_badge_confusion_01",
+    "name": "출입증은 왜 목에 거나요?",
+    "description": "출입증을 지구인의 신분 의식으로 오해하는 짧은 리액션 코너",
+    "tags": ["first_day", "culture_gap", "short_form"],
+    "performerCount": { "min": 1, "max": 1 },
+    "durationSeconds": 25,
+    "baseCost": 120,
+    "statWeights": { "physicalComedy": 0.48, "seriousness": 0.22, "intelligence": 0.2 },
+    "baseQuality": 12,
+    "baseRisk": 8
+  },
+  {
+    "id": "act_printer_standoff_01",
+    "name": "프린터와의 첫 협상",
+    "description": "고장 난 프린터를 지구의 고집 센 동료로 대하는 상황 코너",
+    "tags": ["first_day", "office", "reaction"],
+    "performerCount": { "min": 1, "max": 1 },
+    "durationSeconds": 35,
+    "baseCost": 150,
+    "statWeights": { "physicalComedy": 0.25, "seriousness": 0.38, "intelligence": 0.27 },
+    "baseQuality": 11,
+    "baseRisk": 6
+  },
+  {
+    "id": "act_lunch_translation_01",
+    "name": "점심 메뉴 자동 번역 사고",
+    "description": "메뉴 번역의 작은 오류를 진지하게 분석하는 토크형 코너",
+    "tags": ["culture_gap", "office", "wordplay"],
+    "performerCount": { "min": 1, "max": 1 },
+    "durationSeconds": 40,
+    "baseCost": 130,
+    "statWeights": { "physicalComedy": 0.18, "seriousness": 0.3, "intelligence": 0.42 },
+    "baseQuality": 10,
+    "baseRisk": 7
+  }
+]

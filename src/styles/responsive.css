@@ -1,0 +1,140 @@
+@media (max-width: 1100px) and (orientation: landscape) {
+  .game-shell {
+    grid-template-rows: 48px minmax(0, 1fr) 52px;
+    gap: 6px;
+    padding: calc(4px + var(--safe-top)) calc(8px + var(--safe-right)) calc(4px + var(--safe-bottom)) calc(8px + var(--safe-left));
+  }
+
+  .resource-bar {
+    padding: 0 12px;
+    border-radius: 10px;
+  }
+
+  .brand-chip {
+    font-size: 0.9rem;
+  }
+
+  .resource-list {
+    gap: 20px;
+  }
+
+  .resource-list dd {
+    font-size: 0.85rem;
+  }
+
+  .desktop-resource {
+    display: none !important;
+  }
+
+  .workspace {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .scene-column {
+    grid-template-rows: 36px minmax(0, 1fr);
+    border-radius: 10px;
+  }
+
+  .scene-header {
+    padding: 0 12px;
+  }
+
+  .scene-header strong {
+    font-size: 0.78rem;
+  }
+
+  .scene-header span,
+  .scene-header small {
+    display: none;
+  }
+
+  .command-panel,
+  .staff-preview {
+    display: none;
+  }
+
+  .tutorial-workspace { inset: 36px 0 0; }
+  .flow-panel { padding: 12px 14px; }
+  .flow-header { align-items: center; gap: 14px; margin-bottom: 10px; }
+  .flow-header h1 { font-size: 1.25rem; }
+  .flow-header > p { max-width: 45%; font-size: .66rem; }
+  .prologue-panel { grid-template-columns: .6fr 1.4fr; gap: 20px; }
+  .flow-copy h1 { margin: 4px 0 8px; font-size: 1.65rem; }
+  .flow-copy > p:not(.panel-kicker), .flow-copy blockquote { margin: 7px 0; font-size: .68rem; line-height: 1.4; }
+  .prologue-visual strong { font-size: 1.8rem; }
+  .candidate-grid { gap: 7px; }
+  .candidate-card { padding: 8px; }
+  .candidate-portrait { height: 60px; margin-bottom: 6px; }
+  .candidate-portrait span { width: 45px; height: 45px; }
+  .candidate-title h2 { font-size: 1rem; }.candidate-title p, .candidate-bio { font-size: .58rem; }.candidate-bio { min-height: auto; margin-bottom: 4px; }
+  .trait-line { display: none; }
+  .stat-display { gap: 4px; margin: 4px 0; }.stat-display > div { grid-template-columns: 45px 42px 1fr; gap: 4px; }.stat-display dt,.stat-display dd { font-size: .58rem; }.stat-track { height: 4px; }
+  .card-action { min-height: 38px; font-size: .68rem; }
+  .staff-detail-screen { grid-template-columns: 140px 1fr; gap: 12px; }.staff-hero .candidate-portrait { max-height: 105px; }.staff-hero h1 { font-size: 1.2rem; }.staff-information header { display: none; }.info-grid { gap: 7px; margin: 0 0 7px; }.info-grid > div { padding: 8px; }.info-grid h3 { margin: 0 0 4px; font-size: .74rem; }.condition-list { gap: 3px; }.condition-list div { padding: 4px; }.condition-list dt,.condition-list dd { font-size: .58rem; }.info-grid .trait-line { display: grid; margin: 4px 0 0; padding: 5px; }.staff-information > .primary-button { min-height: 38px; }
+  .meeting-panel .flow-header { margin-bottom: 5px; }.meeting-layout { grid-template-columns: 140px 1fr; gap: 8px; }.meeting-person { padding: 7px; }.meeting-person .candidate-portrait { height: 80px; }.meeting-person h2 { margin: 0; font-size: 1rem; }.meeting-person p { font-size: .6rem; }.choice-list { gap: 4px; margin-bottom: 6px; }.choice-list button { min-height: 70px; padding: 5px; }.choice-list button strong { font-size: .66rem; }.choice-list button span { font-size: .52rem; }.meeting-controls h3 { margin-bottom: 3px; font-size: .68rem; }.stat-choices { gap: 4px; margin-bottom: 5px; }.stat-choices button { min-height: 34px; font-size: .6rem; }.meeting-controls > .primary-button { min-height: 36px; }
+  .meeting-result h1 { margin: 4px; font-size: 1.35rem; }.result-summary { margin: 7px; }.result-summary > * { padding: 5px 8px; font-size: .6rem; }.meeting-result > p { margin-bottom: 6px; font-size: .62rem; }
+  .trend-heading { margin-bottom: 7px; }.trend-heading h1 { font-size: 1.45rem; }.trend-heading p { margin-bottom: 2px; font-size: .62rem; }.trend-layout { gap: 7px; margin-bottom: 6px; }.trend-layout article { padding: 8px; }.trend-layout h2 { margin-bottom: 4px; font-size: .75rem; }.effect-list { gap: 3px; margin: 3px 0; font-size: .58rem; }.audience-box,.alternative-box { padding: 5px; }.audience-box p,.alternative-box p { font-size: .55rem; }.trend-screen > .primary-button { min-height: 36px; }
+  .schedule-grid { grid-template-columns: .7fr 1.2fr .75fr; gap: 6px; }.schedule-grid > article,.schedule-summary { padding: 7px; }.schedule-grid h2 { margin-bottom: 4px; font-size: .65rem; }.schedule-staff { min-height: 44px; padding: 5px; }.schedule-staff .staff-avatar { width: 28px; height: 28px; }.type-card { padding: 5px; font-size: .58rem; }.act-selector { gap: 3px; }.act-selector button { min-height: 41px; padding: 4px; }.act-selector button strong { font-size: .58rem; }.act-selector button small { font-size: .48rem; }.schedule-summary dl div,.schedule-summary .trend-card { font-size: .55rem; }.schedule-summary .trend-card { margin-top: 6px; padding: 5px; }.schedule-summary .primary-button { min-height: 36px; padding: 0 8px; font-size: .62rem; }
+  .settlement-heading h1 { margin: 2px 0; font-size: 1.15rem; }.overall-score strong { font-size: 1.8rem; }.metric-grid { gap: 3px; margin: 5px 0; }.metric-grid div { padding: 5px; }.metric-grid strong { font-size: .8rem; }.settlement-layout { gap: 5px; margin-bottom: 5px; }.settlement-layout article { padding: 6px; }.settlement-layout h2 { margin-bottom: 4px; font-size: .7rem; }.reward-list,.cause-list { gap: 3px; font-size: .55rem; }.settlement-screen > .primary-button { min-height: 35px; }
+  .unlock-screen h1 { margin: 4px; font-size: 1.4rem; }.unlock-screen > p { margin-bottom: 5px; font-size: .62rem; }.unlock-candidates { gap: 5px; margin: 5px 0; }.unlock-candidates > div { padding: 6px; }.unlock-candidates small { font-size: .55rem; }
+  .facility-screen { grid-template-columns: .65fr 1.35fr; gap: 14px; }.facility-screen h1 { margin: 4px 0; font-size: 1.35rem; }.facility-screen p,.facility-screen li { font-size: .62rem; }.goal-progress { margin: 7px 0; font-size: .62rem; }.facility-screen h2 { margin-bottom: 3px; font-size: .75rem; }.facility-screen ul { margin: 3px 0; }.facility-screen .primary-button { min-height: 36px; }
+  .tutorial-progress { display: none; }
+
+  .mobile-nav {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+  }
+
+  .mobile-nav button {
+    min-height: 44px;
+    color: #718e9c;
+    border: 1px solid rgba(121, 196, 220, 0.14);
+    border-radius: 10px;
+    background: rgba(12, 32, 51, 0.96);
+    font-size: 0.76rem;
+    font-weight: 800;
+  }
+
+  .mobile-nav button.is-active {
+    color: #06251e;
+    background: var(--color-mint);
+  }
+
+  .title-card {
+    width: min(620px, 78vw);
+    padding: 22px 40px;
+  }
+
+  .title-card h1 {
+    margin: 8px 0;
+    font-size: clamp(2.6rem, 11vh, 4.2rem);
+  }
+
+  .title-copy {
+    margin: 12px auto 16px;
+    font-size: 0.8rem;
+  }
+
+  .primary-button {
+    min-height: 48px;
+  }
+
+  .title-build {
+    margin-top: 12px;
+  }
+}
+
+@media (min-width: 1101px) and (max-height: 760px) {
+  .game-shell {
+    grid-template-rows: 60px minmax(0, 1fr) 124px;
+    gap: 8px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+
+  .staff-preview {
+    padding: 10px;
+  }
+}
