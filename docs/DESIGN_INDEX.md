@@ -6,7 +6,7 @@
 
 ## 기준 우선순위
 
-1. 최신 확정 결정: 웹 플랫폼, 모바일 가로 모드 전용, 지구 한정 배경, 튜토리얼 후보 3명 중 1명 선택
+1. 최신 확정 결정: 웹 플랫폼, 모바일 가로 모드 전용, 지구 한정 배경, `OfficeHub` 중심 탐색, 튜토리얼 후보 3명 중 1명 선택
 2. [최상위 Notion GDD](https://app.notion.com/p/efc3dd2dc19d8323952e017ba6f186cc)
 3. Notion의 Game Info 및 Core System 세부 문서
 4. 저장소의 Markdown 구현 문서
@@ -18,6 +18,9 @@
 - 창립 멤버 3명 전원 지급 → 후보 3명 중 1명 선택
 - 직원의 고정 역할 → 제거하고 능력치 투자 방향을 플레이어가 결정
 - 튜토리얼 공연 → 인터넷 영상 자동 촬영, 라이브·방송만 선택 이벤트 사용
+- 선형 화면 전환 → 프롤로그 컷신 1~6 이후 `OfficeHub`에서 메뉴를 직접 선택
+- 튜토리얼 단계와 화면 라우트의 일치 → 목표 표시·메뉴 강조와 시스템 해금으로 안내
+- 메뉴·패널 탐색에 시간 소비 → 확정 행동에서만 날짜·자원·게임 데이터 변경
 
 ## Codex 필수 열람 순서
 
@@ -25,14 +28,17 @@
 2. `docs/DESIGN_INDEX.md`
 3. `docs/design/GAME_CONCEPT.md`
 4. `docs/design/GAMEPLAY.md`
-5. `docs/systems/SYSTEM_OVERVIEW.md`
-6. 작업 대상에 해당하는 시스템 문서
-7. `docs/ARCHITECTURE.md`
-8. `docs/CONTENT_SCHEMA.md`
-9. `docs/MOBILE_LANDSCAPE.md`
-10. `docs/SAVE_FORMAT.md`
-11. `docs/TESTING.md`
-12. 그래픽 작업 시 `docs/ASSET_GUIDE.md`와 `art-source/references/REFERENCES_GUIDE.md`
+5. `docs/design/UI_FLOW.md`
+6. `docs/design/TUTORIAL_FLOW.md`
+7. `docs/design/SCREEN_SPEC.md`
+8. `docs/system/SYSTEM_OVERVIEW.md`
+9. 작업 대상에 해당하는 `docs/system` 문서
+10. `docs/ARCHITECTURE.md`
+11. `docs/CONTENT_SCHEMA.md`
+12. `docs/MOBILE_LANDSCAPE.md`
+13. `docs/SAVE_FORMAT.md`
+14. `docs/TESTING.md`
+15. 그래픽 작업 시 `docs/ASSET_GUIDE.md`와 `art-source/references/REFERENCES_GUIDE.md`
 
 ## Game Info 대응표
 
@@ -50,12 +56,22 @@
 | [게임 플레이](https://app.notion.com/p/5343dd2dc19d82508c1701230a46d877) | `docs/design/GAMEPLAY.md`, `docs/GAME_FLOW.md` |
 | [스토리](https://app.notion.com/p/8573dd2dc19d837080df01970f4845e8) | `docs/design/STORY.md` |
 | [UI Flow](https://app.notion.com/p/c743dd2dc19d82d8bd1a0146fac00d05) | `docs/design/UI_FLOW.md` |
-| [핵심 시스템 개요](https://app.notion.com/p/3b53dd2dc19d8020b8a7f9cdc7aa9355) | `docs/systems/SYSTEM_OVERVIEW.md` |
-| [직원 능력치 및 성장](https://app.notion.com/p/3b53dd2dc19d815b8226e345ded769df) | `docs/systems/STAFF_GROWTH_SYSTEM.md` |
-| [시즌 트렌드](https://app.notion.com/p/3b53dd2dc19d81ac826ee207b3ba1aa8) | `docs/systems/TREND_SYSTEM.md` |
-| [공연 제작 및 평가](https://app.notion.com/p/3b53dd2dc19d81cdae6ecfbfcb8cc7e7) | `docs/systems/PERFORMANCE_SYSTEM.md` |
-| [스카우트 및 고용](https://app.notion.com/p/3b53dd2dc19d81d3a9f8f1ccf01d5cc5) | `docs/systems/SCOUTING_SYSTEM.md` |
-| [회사·시설 성장](https://app.notion.com/p/3b53dd2dc19d81c3838cead857e3e4e2) | `docs/systems/COMPANY_FACILITY_SYSTEM.md` |
+| 로컬 튜토리얼 명세 | `docs/design/TUTORIAL_FLOW.md` |
+| 로컬 화면 명세 | `docs/design/SCREEN_SPEC.md` |
+| [핵심 시스템 개요](https://app.notion.com/p/3b53dd2dc19d8020b8a7f9cdc7aa9355) | `docs/system/SYSTEM_OVERVIEW.md` |
+| [직원 능력치 및 성장](https://app.notion.com/p/3b53dd2dc19d815b8226e345ded769df) | `docs/system/STAFF_GROWTH_SYSTEM.md` |
+| [시즌 트렌드](https://app.notion.com/p/3b53dd2dc19d81ac826ee207b3ba1aa8) | `docs/system/TREND_SYSTEM.md` |
+| [공연 제작 및 평가](https://app.notion.com/p/3b53dd2dc19d81cdae6ecfbfcb8cc7e7) | `docs/system/PERFORMANCE_SYSTEM.md` |
+| [스카우트 및 고용](https://app.notion.com/p/3b53dd2dc19d81d3a9f8f1ccf01d5cc5) | `docs/system/SCOUTING_SYSTEM.md` |
+| [회사·시설 성장](https://app.notion.com/p/3b53dd2dc19d81c3838cead857e3e4e2) | `docs/system/COMPANY_FACILITY_SYSTEM.md` |
+
+## 허브 문서 관계
+
+- [UI 흐름](design/UI_FLOW.md): 허브와 시스템 패널의 탐색 규칙
+- [튜토리얼 흐름](design/TUTORIAL_FLOW.md): 컷신 이후 목표·강조·해금 순서
+- [화면 명세](design/SCREEN_SPEC.md): 영역, 메뉴 상태, 개인 미팅과 반응형 배치
+- [시스템 개요](system/SYSTEM_OVERVIEW.md): 메뉴별 책임과 확정 행동의 데이터 변경
+- [아키텍처](ARCHITECTURE.md): UI 탐색 상태와 게임 진행 상태의 구현 경계
 
 ## 문서 변경 규칙
 
@@ -63,4 +79,3 @@
 - 수치가 미확정이면 임시값임을 명시하고 코드 상수로 고정하지 않는다.
 - 문서 간 충돌을 발견하면 임의 구현하지 말고 이 인덱스의 충돌 기록에 추가한다.
 - Codex는 작업 완료 보고에 참고한 문서와 변경된 규칙을 명시한다.
-

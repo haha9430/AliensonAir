@@ -37,6 +37,9 @@ describe("첫 튜토리얼 수직 슬라이스", () => {
     const state = useGameStore.getState();
     expect(state.tutorialStep).toBe(10);
     expect(state.activeView).toBe("facilities");
+    expect(state.hub.openPanel).toBeNull();
     expect(state.unlocks.facilities).toBe(true);
+    useGameStore.getState().openHubSystem("actions");
+    expect(useGameStore.getState().hub.openPanel).toBe("facility");
   });
 });

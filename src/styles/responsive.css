@@ -138,3 +138,38 @@
     padding: 10px;
   }
 }
+
+@media (max-width: 1100px) and (orientation: landscape) {
+  .game-shell { display: block; padding: calc(4px + var(--safe-top)) calc(6px + var(--safe-right)) calc(4px + var(--safe-bottom)) calc(6px + var(--safe-left)); }
+  .office-hub {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 44px minmax(0, 1fr) 50px;
+    grid-template-areas: "status" "stage" "navigation";
+    gap: 5px;
+  }
+  .office-hub .resource-bar { min-height: 44px; }
+  .current-objective-panel { position: absolute; z-index: 8; top: 49px; left: 5px; width: min(300px, 46vw); max-height: calc(100% - 108px); padding: 8px; border-radius: 10px; }
+  .objective-toggle { display: block; width: 100%; min-height: 36px; padding: 0 10px; color: var(--color-gold); border: 1px solid rgba(255,190,85,.3); border-radius: 8px; background: #13283a; font-size: .67rem; font-weight: 900; }
+  .current-objective-panel.is-collapsed { width: 104px; padding: 4px; overflow: visible; background: transparent; border-color: transparent; box-shadow: none; }
+  .current-objective-panel.is-panel-open { display: none; }
+  .current-objective-panel.is-collapsed .objective-content { display: none; }
+  .objective-content { padding: 8px 4px 3px; }
+  .objective-content h2 { margin: 5px 0; font-size: 1rem; }.objective-copy { margin-bottom: 7px; font-size: .62rem; }
+  .performance-brief, .objective-trend { padding: 7px; }.objective-trend { display: none; }.performance-brief dl { margin: 6px 0; }
+  .scene-column { grid-area: stage; grid-template-rows: 32px minmax(0,1fr); }
+  .tutorial-workspace { inset: 32px 0 0; padding: 3px; }
+  .system-panel { grid-template-rows: 38px minmax(0,1fr); border-radius: 9px; }
+  .system-panel__header { padding-left: 10px; }.system-panel__header span { display: none; }.system-panel__close { width: 32px; min-width: 32px; height: 32px; min-height: 32px; }
+  .system-navigation { grid-area: navigation; display: block; padding: 3px; border-radius: 9px; }
+  .system-navigation__heading { display: none; }
+  .system-navigation__buttons { display: grid; height: 100%; grid-template-columns: repeat(5, 1fr); grid-template-rows: 1fr; gap: 4px; }
+  .system-button { display: flex; min-height: 44px; justify-content: center; gap: 5px; padding: 3px 5px; text-align: center; }
+  .system-button:hover, .system-button:focus-visible { transform: none; }
+  .system-button__icon { width: 25px; height: 25px; flex: 0 0 25px; border-radius: 6px; font-size: .75rem; }
+  .system-button strong { font-size: .68rem; }.system-button small { display: none; }.system-button em, .system-button b { top: 1px; right: 2px; }
+  .hub-notice { right: 4px; bottom: calc(100% + 6px); width: min(360px, 72vw); }
+  .company-summary-bar { display: none; }
+  .flow-panel { padding: 9px 11px; }
+  .filming-layout { grid-template-columns: 1.25fr .75fr .75fr; gap: 6px; }.filming-layout article { padding: 8px; }.filming-ready-card h2,.locked-filming-card h2 { margin: 4px 0 7px; font-size: .85rem; }.filming-ready-card dl { gap: 4px; margin-bottom: 8px; font-size: .58rem; }.locked-filming-card p { font-size: .55rem; }.filming-ready-card .primary-button { min-height: 38px; }
+  .meeting-person .stat-display { margin: 4px 0; }.meeting-person .stat-display > div { grid-template-columns: 38px 35px 1fr; }.meeting-condition { margin-top: 3px; }.meeting-preview { margin-bottom: 4px; padding: 4px 6px; }
+}

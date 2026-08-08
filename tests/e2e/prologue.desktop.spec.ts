@@ -27,10 +27,15 @@ test("프롤로그 장면 1~6을 진행하고 실제 후보 선택 튜토리얼�
   }
 
   await expect(page.getByTestId("prologue-cutscene")).toBeHidden();
-  await expect(page.getByTestId("scouting-panel")).toBeVisible();
+  await expect(page.getByTestId("office-hub")).toBeVisible();
+  await expect(page.getByTestId("scouting-panel")).toBeHidden();
   await expect(page.getByText("5,000 G")).toBeVisible();
+
+  await page.getByRole("navigation", { name: "시스템 메뉴" }).getByRole("button", { name: /^직원 / }).click();
+  await expect(page.getByTestId("scouting-panel")).toBeVisible();
 
   await page.reload();
   await expect(page.getByTestId("prologue-cutscene")).toBeHidden();
-  await expect(page.getByTestId("scouting-panel")).toBeVisible();
+  await expect(page.getByTestId("office-hub")).toBeVisible();
+  await expect(page.getByTestId("scouting-panel")).toBeHidden();
 });

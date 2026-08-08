@@ -3,11 +3,7 @@ import Phaser from "phaser";
 import { createPhaserConfig } from "@/game/config/phaserConfig";
 import { gameEvents } from "@/game/bridge/gameEvents";
 import { useGameStore } from "@/store/gameStore";
-import { CommandPanel } from "@/features/dashboard/CommandPanel";
-import { ResourceBar } from "@/features/dashboard/ResourceBar";
-import { StaffPreview } from "@/features/dashboard/StaffPreview";
-import { TutorialWorkspace } from "@/features/tutorial/TutorialWorkspace";
-import { TutorialProgress } from "@/features/tutorial/TutorialProgress";
+import { OfficeHub } from "@/features/hub/OfficeHub";
 import { staffDefinitions, comedyActDefinitions } from "@/content";
 
 const portraitQuery = "(orientation: portrait) and (max-width: 1024px)";
@@ -24,18 +20,19 @@ export function GameShell() {
   const result = useGameStore((state) => state.performanceResult);
   const finishPerformance = useGameStore((state) => state.finishPerformance);
   const activeView = useGameStore((state) => state.activeView);
-  const unlocks = useGameStore((state) => state.unlocks);
-  const openView = useGameStore((state) => state.openView);
+  const openPanel = useGameStore((state) => state.hub.openPanel);
+  const closeHubPanel = useGameStore((state) => state.closeHubPanel);
   const performanceStartedRef = useRef<string | null>(null);
+  const panelHistoryRef = useRef(false);
 
   const startPerformanceScene = useCallback(() => {
-    if (tutorialStep !== 7 || !plan || !result || performanceStartedRef.current === plan.id) return;
+    if (activeView !== "performance" || tutorialStep !== 7 || !plan || !result || performanceStartedRef.current === plan.id) return;
     const staff = staffDefinitions.find((item) => item.id === plan.performerIds[0]);
     const act = comedyActDefinitions.find((item) => item.id === plan.actIds[0]);
     if (!staff || !act) return;
     performanceStartedRef.current = plan.id;
     gameEvents.emit("performance:start", { performanceId: plan.id, staffName: staff.name, actName: act.name, score: Math.round((result.laughter + result.quality + result.stability + result.buzz) / 4) });
-  }, [plan, result, tutorialStep]);
+  }, [activeView, plan, result, tutorialStep]);
 
   useEffect(() => {
     const media = window.matchMedia(portraitQuery);
@@ -53,6 +50,46 @@ export function GameShell() {
   }, [finishPerformance, startPerformanceScene]);
 
   useEffect(() => { startPerformanceScene(); }, [startPerformanceScene]);
+
+  useEffect(() => {
+    if (activeView !== "office" || !gameRef.current) return;
+    const activeScene = gameRef.current.scene.getScenes(true)[0];
+    if (activeScene && activeScene.scene.key !== "PreloadScene" && activeScene.scene.key !== "BootScene") {
+      gameRef.current.scene.start("PreloadScene");
+      performanceStartedRef.current = null;
+    }
+  }, [activeView]);
+
+  useEffect(() => {
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key !== "Escape" || !openPanel) return;
+      event.preventDefault();
+      closeHubPanel();
+    };
+    const handlePopState = () => {
+      if (useGameStore.getState().hub.openPanel) closeHubPanel();
+    };
+    window.addEventListener("keydown", handleEscape);
+    window.addEventListener("popstate", handlePopState);
+    return () => {
+      window.removeEventListener("keydown", handleEscape);
+      window.removeEventListener("popstate", handlePopState);
+    };
+  }, [closeHubPanel, openPanel]);
+
+  useEffect(() => {
+    if (openPanel && !panelHistoryRef.current) {
+      window.history.pushState({ ...(window.history.state ?? {}), officeHubPanel: true }, "");
+      panelHistoryRef.current = true;
+      return;
+    }
+    if (!openPanel && panelHistoryRef.current) {
+      const state = { ...(window.history.state ?? {}) };
+      Reflect.deleteProperty(state, "officeHubPanel");
+      window.history.replaceState(state, "");
+      panelHistoryRef.current = false;
+    }
+  }, [openPanel]);
 
   useEffect(() => {
     if (isPortrait || !phaserParentRef.current) {
@@ -91,28 +128,7 @@ export function GameShell() {
 
   return (
     <main className="game-shell" data-testid="game-shell">
-      <ResourceBar />
-      <section className="workspace">
-        <div className="scene-column">
-          <div className="scene-header">
-            <div>
-              <span>LIVE WORKSPACE</span>
-              <strong>외코클 임시 사무실</strong>
-            </div>
-            <small>{sceneLabel}</small>
-          </div>
-          <div className="phaser-frame" ref={phaserParentRef} aria-label="Phaser 게임 장면" />
-          <TutorialWorkspace />
-        </div>
-        <CommandPanel />
-      </section>
-      {activeView === "office" ? <StaffPreview /> : <TutorialProgress />}
-      <nav className="mobile-nav" aria-label="주요 메뉴">
-        <button type="button" className={activeView === "office" ? "is-active" : ""} disabled={tutorialStep < 10} onClick={() => openView("office")}>홈</button>
-        <button type="button" className={activeView === "staff" ? "is-active" : ""} disabled={!unlocks.staff} onClick={() => openView("staff")}>직원</button>
-        <button type="button" className={activeView === "trends" ? "is-active" : ""} disabled={!unlocks.trends} onClick={() => openView("trends")}>트렌드</button>
-        <button type="button" className={activeView === "facilities" ? "is-active" : ""} disabled={!unlocks.facilities} onClick={() => openView("facilities")}>시설</button>
-      </nav>
+      <OfficeHub phaserParentRef={phaserParentRef} sceneLabel={sceneLabel} />
     </main>
   );
 }
