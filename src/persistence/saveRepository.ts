@@ -3,7 +3,7 @@ import { saveEnvelopeSchema } from "@/schemas/saveSchema";
 import { AUTOSAVE_STORE, openGameDatabase } from "./database";
 import { migrateSaveEnvelope } from "./migrations";
 
-export type PersistedGameState = Omit<GameState, "saveStatus" | "hydrated">;
+export type PersistedGameState = Omit<GameState, "saveStatus" | "hydrated" | "hub">;
 
 const AUTOSAVE_ID = "autosave_tutorial";
 
@@ -11,6 +11,7 @@ export const toPersistedGameState = (state: GameState): PersistedGameState => {
   const persisted = { ...state };
   Reflect.deleteProperty(persisted, "saveStatus");
   Reflect.deleteProperty(persisted, "hydrated");
+  Reflect.deleteProperty(persisted, "hub");
   return persisted as PersistedGameState;
 };
 

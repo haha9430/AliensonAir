@@ -1,5 +1,17 @@
 export type AppScreen = "title" | "game";
 export type GameStatus = "not_started" | "running" | "paused";
+export type HubSystem = "planning" | "filming" | "staff" | "actions" | "information";
+export type HubPanel =
+  | "scouting"
+  | "staff-detail"
+  | "personal-meeting"
+  | "trend"
+  | "performance-planning"
+  | "filming"
+  | "settlement"
+  | "general-scouting"
+  | "facility"
+  | null;
 export type TutorialView =
   | "prologue"
   | "scouting"
@@ -43,6 +55,7 @@ export interface GameState {
   prologue: PrologueState;
   tutorialStep: number;
   activeView: TutorialView;
+  hub: HubNavigationState;
   staffCandidateIds: string[];
   staffRosterIds: string[];
   staffById: Record<string, StaffState>;
@@ -62,6 +75,13 @@ export interface GameState {
   facilityGoal: FacilityGoal | null;
   saveStatus: "idle" | "saving" | "saved" | "error";
   hydrated: boolean;
+}
+
+export interface HubNavigationState {
+  selectedSystem: HubSystem | null;
+  openPanel: HubPanel;
+  objectiveCollapsed: boolean;
+  notice: string | null;
 }
 
 export interface PrologueState {
@@ -125,6 +145,12 @@ export const createInitialGameState = (): GameState => ({
   prologue: createInitialPrologueState(),
   tutorialStep: 1,
   activeView: "prologue",
+  hub: {
+    selectedSystem: null,
+    openPanel: null,
+    objectiveCollapsed: false,
+    notice: null,
+  },
   staffCandidateIds: ["staff_glim_001", "staff_moru_001", "staff_podo_001"],
   staffRosterIds: [],
   staffById: {},

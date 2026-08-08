@@ -5,12 +5,21 @@ import { migrateSaveEnvelope } from "@/persistence/migrations";
 
 describe("자동 저장", () => {
   it("저장 후 새로고침에 해당하는 재로드에서도 튜토리얼 단계가 유지된다", async () => {
-    const state = { ...createInitialGameState(), screen: "game" as const, status: "running" as const, tutorialStep: 5, activeView: "trends" as const, hydrated: true };
+    const state = {
+      ...createInitialGameState(),
+      screen: "game" as const,
+      status: "running" as const,
+      tutorialStep: 5,
+      activeView: "trends" as const,
+      hydrated: true,
+      hub: { ...createInitialGameState().hub, selectedSystem: "planning" as const, openPanel: "trend" as const },
+    };
     await saveAutosave(state);
     const loaded = await loadAutosave();
     expect(loaded?.tutorialStep).toBe(5);
     expect(loaded?.activeView).toBe("trends");
     expect(loaded?.screen).toBe("game");
+    expect(loaded).not.toHaveProperty("hub");
   });
 
   it("컷신 중 저장하면 마지막 장면과 노드에서 이어진다", async () => {

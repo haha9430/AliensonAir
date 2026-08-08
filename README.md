@@ -62,6 +62,8 @@ npm run test:e2e
 - IndexedDB 자동 저장 및 새로고침 복구
 - 데스크톱과 800×360 모바일 가로 전체 흐름 E2E 검증
 
+현재 코드는 위 콘텐츠 순서를 구현한 상태이며, 사무실 허브 중심 탐색은 다음 UI 구현 단계의 기준이다. 문서상 목표 구조에서는 프롤로그 컷신 1~6 이후 `OfficeHub`에 진입하고, 플레이어가 좌측 목표와 메뉴 강조를 따라 기획·촬영·직원·행동·정보 패널을 직접 연다. 메뉴와 패널 탐색만으로는 날짜나 자원이 변하지 않는다.
+
 ## 핵심 플레이 루프
 
 ```text
@@ -84,6 +86,10 @@ npm run test:e2e
 
 - [아키텍처](docs/ARCHITECTURE.md)
 - [게임 흐름](docs/GAME_FLOW.md)
+- [UI 흐름](docs/design/UI_FLOW.md)
+- [튜토리얼 흐름](docs/design/TUTORIAL_FLOW.md)
+- [화면 명세](docs/design/SCREEN_SPEC.md)
+- [시스템 개요](docs/system/SYSTEM_OVERVIEW.md)
 - [콘텐츠 스키마](docs/CONTENT_SCHEMA.md)
 - [에셋 가이드](docs/ASSET_GUIDE.md)
 - [모바일 가로 모드](docs/MOBILE_LANDSCAPE.md)
@@ -96,5 +102,6 @@ npm run test:e2e
 
 - 소스 코드: [MIT License](LICENSE)
 - 스토리, 캐릭터, 기획 문서와 게임 에셋: [All Rights Reserved](CONTENT_LICENSE.md)
+- AI 생성·AI 보조 에셋의 제작 기록: [에셋 출처 대장](docs/ASSET_PROVENANCE.md)
 
 권리 확인이 끝나지 않은 참조 이미지는 공개 저장소의 Git 추적에서 제외한다.

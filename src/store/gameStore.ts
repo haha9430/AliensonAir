@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import { comedyActDefinitions, prologueCutsceneDefinition, staffDefinitions, trendDefinitions } from "@/content";
-import { createInitialGameState, type GameState, type TutorialView } from "@/domain/models/GameState";
+import { createInitialGameState, type GameState, type HubPanel, type HubSystem, type TutorialView } from "@/domain/models/GameState";
 import type { StatKey } from "@/domain/models/StaffStats";
 import { calculateExpectedRange, simulatePerformance } from "@/domain/services/performanceSimulator";
 import { createFirstFacilityGoal } from "@/domain/services/tutorialProgression";
@@ -8,6 +8,7 @@ import { applySettlement } from "@/domain/systems/economySystem";
 import { conductMeeting, type MeetingActivityId } from "@/domain/systems/meetingSystem";
 import { calculateEffectiveStats } from "@/domain/systems/trendSystem";
 import { clearAutosave, loadAutosave, saveAutosave } from "@/persistence/saveRepository";
+import { getDefaultPanelForSystem, getHubSystemAccess, getSystemForPanel } from "./hubNavigation";
 
 interface GameActions {
   hydrateFromAutosave: () => Promise<void>;
@@ -23,11 +24,17 @@ interface GameActions {
   selectScheduleStaff: (staffId: string) => void;
   selectScheduleAct: (actId: string) => void;
   confirmSchedule: () => void;
+  startPerformance: () => void;
   finishPerformance: () => void;
   applyPerformanceSettlement: () => void;
   confirmGeneralScoutingUnlock: () => void;
   returnToOffice: () => void;
   openView: (view: TutorialView) => void;
+  openHubSystem: (system: HubSystem) => void;
+  openHubPanel: (panel: Exclude<HubPanel, null>) => void;
+  closeHubPanel: () => void;
+  dismissHubNotice: () => void;
+  toggleObjectivePanel: () => void;
   pauseGame: () => void;
   resumeGame: () => void;
   returnToTitle: () => void;
@@ -78,7 +85,8 @@ const createPostPrologueState = (state: GameStore, skipped: boolean): Partial<Ga
       startingFundsGranted: true,
     },
     tutorialStep: 2,
-    activeView: "scouting",
+    activeView: "office",
+    hub: { ...state.hub, selectedSystem: null, openPanel: null, notice: null },
     unlocks: { ...state.unlocks, scouting: true },
   };
 };
@@ -89,7 +97,13 @@ export const useGameStore = create<GameStore>((set, get) => ({
   hydrateFromAutosave: async () => {
     try {
       const saved = await loadAutosave();
-      if (saved) set({ ...saved, status: "running", hydrated: true, saveStatus: "saved" });
+      if (saved) set({
+        ...saved,
+        hub: { ...createInitialGameState().hub },
+        status: "running",
+        hydrated: true,
+        saveStatus: "saved",
+      });
       else set({ hydrated: true });
     } catch (error) {
       console.warn("Autosave unavailable", error);
@@ -142,7 +156,8 @@ export const useGameStore = create<GameStore>((set, get) => ({
     if (!definition) return;
     set((current) => ({
       tutorialStep: 3,
-      activeView: "staff",
+      activeView: "office",
+      hub: { ...current.hub, selectedSystem: null, openPanel: null, notice: null },
       selectedStaffId: staffId,
       staffRosterIds: [staffId],
       staffById: {
@@ -162,7 +177,8 @@ export const useGameStore = create<GameStore>((set, get) => ({
     if (get().tutorialStep !== 3 || !get().selectedStaffId) return;
     set((state) => ({
       tutorialStep: 4,
-      activeView: "meeting",
+      activeView: "office",
+      hub: { ...state.hub, selectedSystem: null, openPanel: null, notice: null },
       unlocks: { ...state.unlocks, meetings: true },
     }));
   },
@@ -183,7 +199,8 @@ export const useGameStore = create<GameStore>((set, get) => ({
     if (get().tutorialStep !== 4 || !get().meeting.result) return;
     set((state) => ({
       tutorialStep: 5,
-      activeView: "trends",
+      activeView: "office",
+      hub: { ...state.hub, selectedSystem: null, openPanel: null, notice: null },
       unlocks: { ...state.unlocks, trends: true },
     }));
     void persist(get, set);
@@ -193,7 +210,8 @@ export const useGameStore = create<GameStore>((set, get) => ({
     if (get().tutorialStep !== 5) return;
     set((state) => ({
       tutorialStep: 6,
-      activeView: "scheduling",
+      activeView: "office",
+      hub: { ...state.hub, selectedSystem: null, openPanel: null, notice: null },
       unlocks: { ...state.unlocks, scheduling: true },
     }));
   },
@@ -231,7 +249,8 @@ export const useGameStore = create<GameStore>((set, get) => ({
     const result = simulatePerformance({ plan, baseStats: staff.baseStats, effectiveStats: effective.effective, condition: staff.condition, act, trend });
     set((current) => ({
       tutorialStep: 7,
-      activeView: "performance",
+      activeView: "office",
+      hub: { ...current.hub, selectedSystem: null, openPanel: null, notice: null },
       performancePlan: plan,
       performanceResult: result,
       unlocks: { ...current.unlocks, performance: true },
@@ -239,11 +258,21 @@ export const useGameStore = create<GameStore>((set, get) => ({
     void persist(get, set);
   },
 
+  startPerformance: () => {
+    const state = get();
+    if (state.tutorialStep !== 7 || !state.performancePlan || !state.performanceResult) return;
+    set({
+      activeView: "performance",
+      hub: { ...state.hub, selectedSystem: "filming", openPanel: null, notice: null },
+    });
+  },
+
   finishPerformance: () => {
     if (get().tutorialStep !== 7 || !get().performanceResult) return;
     set((state) => ({
       tutorialStep: 8,
       activeView: "settlement",
+      hub: { ...state.hub, selectedSystem: "filming", openPanel: "settlement", notice: null },
       unlocks: { ...state.unlocks, settlement: true },
     }));
   },
@@ -256,7 +285,8 @@ export const useGameStore = create<GameStore>((set, get) => ({
     if (settled.result === state.performanceResult) return;
     set((current) => ({
       tutorialStep: 9,
-      activeView: "general_scouting",
+      activeView: "office",
+      hub: { ...current.hub, selectedSystem: null, openPanel: null, notice: null },
       company: settled.company,
       staffById: { ...current.staffById, [staffId]: settled.staff },
       performanceResult: settled.result,
@@ -271,20 +301,59 @@ export const useGameStore = create<GameStore>((set, get) => ({
     set((state) => ({
       tutorialStep: 10,
       activeView: "facilities",
+      hub: { ...state.hub, selectedSystem: null, openPanel: null, notice: null },
       unlocks: { ...state.unlocks, facilities: true },
     }));
     void persist(get, set);
   },
 
   returnToOffice: () => {
-    if (get().tutorialStep !== 10) return;
-    set({ activeView: "office" });
-    void persist(get, set);
+    const state = get();
+    set({ activeView: "office", hub: { ...state.hub, selectedSystem: null, openPanel: null, notice: null } });
+    if (state.tutorialStep === 10 && state.activeView === "facilities") void persist(get, set);
   },
 
   openView: (view) => {
     if (canOpenView(get(), view)) set({ activeView: view });
   },
+
+  openHubSystem: (system) => {
+    const state = get();
+    const access = getHubSystemAccess(state, system);
+    if (!access.unlocked) {
+      set({ hub: { ...state.hub, selectedSystem: null, openPanel: null, notice: access.reason } });
+      return;
+    }
+    const panel = getDefaultPanelForSystem(state, system);
+    const nextActiveView = panel === "settlement"
+      ? "settlement"
+      : panel === "facility" && state.tutorialStep === 10 && state.activeView === "facilities"
+        ? "facilities"
+        : "office";
+    set({
+      activeView: nextActiveView,
+      hub: { ...state.hub, selectedSystem: system, openPanel: panel, notice: null },
+    });
+  },
+
+  openHubPanel: (panel) => {
+    const state = get();
+    const system = getSystemForPanel(panel);
+    if (!system || !getHubSystemAccess(state, system).unlocked) return;
+    set({ hub: { ...state.hub, selectedSystem: system, openPanel: panel, notice: null } });
+  },
+
+  closeHubPanel: () => {
+    const state = get();
+    if (state.activeView === "performance") return;
+    set({
+      activeView: state.activeView === "facilities" && state.tutorialStep === 10 ? "facilities" : "office",
+      hub: { ...state.hub, selectedSystem: null, openPanel: null, notice: null },
+    });
+  },
+
+  dismissHubNotice: () => set((state) => ({ hub: { ...state.hub, notice: null } })),
+  toggleObjectivePanel: () => set((state) => ({ hub: { ...state.hub, objectiveCollapsed: !state.hub.objectiveCollapsed } })),
 
   pauseGame: () => set((state) => (state.status === "running" ? { status: "paused" } : state)),
   resumeGame: () => set((state) => (state.status === "paused" ? { status: "running" } : state)),

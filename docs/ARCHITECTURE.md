@@ -47,12 +47,76 @@ flowchart TD
 
 ### 일시적 UI 상태
 
+- 현재 선택된 시스템 메뉴
 - 열린 패널과 선택된 탭
+- 목표 패널의 열림 상태
+- 모바일 메뉴 표시 상태
 - 툴팁과 모달
 - 로딩 표시
 - 현재 애니메이션 단계
 
 일시적 UI 상태는 세이브하지 않는다. Phaser의 Sprite, Scene, Tween 객체도 저장소에 넣지 않는다.
+
+## `OfficeHub` 구성 책임
+
+프롤로그 컷신 종료 후 `OfficeHub`가 게임 플레이의 기본 화면이 된다. 시스템별 UI는 독립된 선형 페이지가 아니라 사무실 위에 열리는 공통 `SystemPanel` 규칙을 따른다.
+
+| 개념 | 책임 |
+|---|---|
+| `OfficeHub` | Phaser 사무실과 공통 React UI를 조합하는 기본 허브 |
+| `HubStatusBar` | 날짜, 시즌, 자금과 필요한 경우 행동 가능량 표시 |
+| `CurrentObjectivePanel` | 공연 준비, 튜토리얼·일반 목표, 트렌드와 다음 행동 힌트 |
+| `SystemNavigation` | 기획·촬영·직원·행동·정보 메뉴와 상태 표시 |
+| `SystemPanel` | 선택된 시스템의 검토·선택·확정 작업을 사무실 위에 표시 |
+| `CompanySummaryBar` | 회사 경험치, 팬, 평판, 예상 성과와 다음 목표 표시 |
+| `TutorialGuide` | 목표와 메뉴 강조를 계산하며 플레이어 입력을 대신하지 않음 |
+
+`SystemPanel`을 닫으면 Phaser 사무실 인스턴스와 게임 진행 상태를 유지한 채 `OfficeHub`로 돌아온다. 촬영처럼 별도 Phaser 장면이 필요한 확정 action만 장면 전환 이벤트를 발생시킨다.
+
+## `GameProgressStore`와 `UIStore`
+
+두 이름은 상태 책임의 개념적 경계다. 실제 구현은 하나의 Zustand 저장소 안의 분리된 slice 또는 별도 store로 구성할 수 있지만 게임 진행 데이터의 단일 기준은 반드시 하나여야 한다.
+
+### `GameProgressStore`
+
+- 날짜, 시즌, 자금, 팬, 평판과 회사 경험치
+- 직원, 능력치, 컨디션과 관계
+- 현재 트렌드
+- 공연 편성과 결과
+- 시설 상태
+- 시스템 해금
+- 스토리 플래그와 튜토리얼 진행 단계
+
+영속 저장 대상이며 `domain`의 검증된 action 결과로만 변경한다.
+
+### `UIStore`
+
+- 현재 선택된 시스템
+- 현재 열린 패널과 탭
+- 패널 안의 확정 전 선택 초안
+- 목표 패널의 열림 상태
+- 모바일 메뉴 표시 상태
+- 모달, 툴팁과 포커스 복귀 위치
+
+기본적으로 저장하지 않으며 메뉴 열기, 패널 닫기와 탭 변경은 이 상태만 변경한다. UI action이 날짜·자금·직원 데이터를 직접 수정해서는 안 된다.
+
+## 허브 action 흐름
+
+```mermaid
+flowchart LR
+    Nav["SystemNavigation 선택"] --> UI["UIStore: SystemPanel 열기"]
+    UI --> Draft["검토·선택 초안"]
+    Draft -->|취소·닫기| Hub["OfficeHub 복귀"]
+    Draft -->|확정| Domain["domain action 검증·계산"]
+    Domain --> Progress["GameProgressStore 변경"]
+    Progress --> Save["안정 시점 자동 저장"]
+    Progress --> Result["결과 표시"]
+    Result --> Hub
+```
+
+- 시스템 메뉴를 선택하거나 패널을 닫는 것만으로 날짜, 자원 또는 튜토리얼 단계가 바뀌지 않는다.
+- 직원 고용, 미팅 실행, 훈련·휴식, 편성 확정, 촬영 시작, 정산, 시설 업그레이드와 날짜 진행 같은 확정 action만 게임 진행 상태를 바꾼다.
+- 튜토리얼 단계 완료 후 `TutorialGuide`는 다음 목표와 강조 상태만 갱신하며 다음 패널을 자동으로 열지 않는다.
 
 ## React와 Phaser 연결
 
@@ -70,6 +134,8 @@ type GameEventMap = {
 - React → Phaser: 장면 전환, 연출 시작, 선택된 캐릭터 강조
 - Phaser → React: 장면 준비 완료, 오브젝트 선택, 연출 종료
 - 게임 결과 계산: 이벤트 브리지가 아니라 `domain`과 store action에서 처리
+
+허브가 열린 동안 사무실 배경과 직원 연출은 Phaser가 유지하고, 상단·좌측·우측·하단 UI와 중앙 `SystemPanel`은 React가 담당한다. 이미지 안에 상태 텍스트나 게임 수치를 합성하지 않는다.
 
 ## 공연 처리 순서
 
@@ -102,4 +168,3 @@ type GameEventMap = {
 - React와 Phaser 중 어느 쪽도 동일한 게임 상태를 별도로 소유하지 않는다.
 - 콘텐츠 JSON 오류가 배포 전에 검출된다.
 - 저장 데이터 버전이 바뀌어도 마이그레이션할 수 있다.
-
