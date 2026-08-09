@@ -63,6 +63,7 @@
 | [시즌 트렌드](https://app.notion.com/p/3b53dd2dc19d81ac826ee207b3ba1aa8) | `docs/system/TREND_SYSTEM.md` |
 | [공연 제작 및 평가](https://app.notion.com/p/3b53dd2dc19d81cdae6ecfbfcb8cc7e7) | `docs/system/PERFORMANCE_SYSTEM.md` |
 | [스카우트 및 고용](https://app.notion.com/p/3b53dd2dc19d81d3a9f8f1ccf01d5cc5) | `docs/system/SCOUTING_SYSTEM.md` |
+| 로컬 캐릭터 특성 계산 계약 | `docs/system/CHARACTER_TRAIT_SYSTEM.md` |
 | [회사·시설 성장](https://app.notion.com/p/3b53dd2dc19d81c3838cead857e3e4e2) | `docs/system/COMPANY_FACILITY_SYSTEM.md` |
 
 ## 공식 캐릭터 문서

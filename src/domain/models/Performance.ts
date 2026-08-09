@@ -9,6 +9,8 @@ export interface PerformancePlan {
   trendEffectIds: string[];
 }
 
+import type { ModifierBreakdown } from "./Trait";
+
 export interface PerformanceResult {
   performanceId: string;
   seed: number;
@@ -26,5 +28,6 @@ export interface PerformanceResult {
   fatigueChange: number;
   moodChange: number;
   causes: string[];
+  modifiers: ModifierBreakdown[];
   settlementApplied: boolean;
 }

@@ -26,8 +26,10 @@ describe("첫 튜토리얼 수직 슬라이스", () => {
     const first = useGameStore.getState();
     const resources = { money: first.company.money, fans: first.company.fans, reputation: first.company.reputation };
     expect(first.unlocks.generalScouting).toBe(true);
+    expect(first.completedPerformanceCount).toBe(1);
     expect(first.facilityGoal?.facilityId).toBe("facility_filming_room_01");
     useGameStore.getState().applyPerformanceSettlement();
+    expect(useGameStore.getState().completedPerformanceCount).toBe(1);
     expect({ money: useGameStore.getState().company.money, fans: useGameStore.getState().company.fans, reputation: useGameStore.getState().company.reputation }).toEqual(resources);
   });
 

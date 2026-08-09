@@ -34,9 +34,12 @@
 - 모든 캐릭터: `nameStatus: provisional`, `balanceStatus: provisional`
 - `character_01`, `character_04`, `character_05`: `initial_candidate`
 - `character_02`: `first_scout`
-- `character_06`, `character_07`: `mid_game` (해금 조건 TBD)
-- `character_03`: `late_game` (해금 조건 TBD)
+- `character_06`: Day 5 이상 그리고 팬 500 이상 또는 업로드 3회 이상
+- `character_07`: Day 7 이상 그리고 고용 직원 3명 이상 또는 업로드 5회 이상
+- `character_03`: Day 12 이상 그리고 팬 2,500 이상 또는 업로드 8회 이상
 - 작업명과 종족 표현은 정식 이름·종족명 확정 전 임시 콘텐츠다.
+
+해금 수치와 특성 수치는 모두 provisional이며 `src/content/scoutUnlocks.json`, `src/content/traits.json`에서 조정한다. Day는 조기 해금을 막는 최소 게이트이고 팬·업로드·직원 확장 중 다른 경로를 선택할 수 있다.
 
 ## 공통 설계 원칙
 
@@ -82,7 +85,7 @@
 - [ ] 정식 이름·종족명·호칭
 - [ ] 기본 능력치와 최대 체력
 - [ ] 성장 계수와 레벨 상한
-- [ ] 고유 특성의 정확한 계산식
+- [ ] 고유 특성 provisional 수치의 플레이테스트 확정
 - [ ] 급여·계약금·등장 조건
 - [ ] 관계 임계값과 개인 이벤트 수
 - [ ] 각 캐릭터의 대표 콘텐츠 시리즈

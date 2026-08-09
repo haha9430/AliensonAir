@@ -31,6 +31,7 @@ import type { FacilityGoal } from "./Facility";
 import type { PerformancePlan, PerformanceResult } from "./Performance";
 import type { StaffState } from "./Staff";
 import type { StatKey } from "./StaffStats";
+import type { ModifierBreakdown } from "./Trait";
 
 export interface CompanyState {
   name: string;
@@ -53,6 +54,7 @@ export interface GameState {
   status: GameStatus;
   company: CompanyState;
   calendar: CalendarState;
+  completedPerformanceCount: number;
   currentTrendId: string;
   prologue: PrologueState;
   tutorialStep: number;
@@ -103,6 +105,7 @@ export interface MeetingResult {
   moodChange: number;
   confidenceChange: number;
   relationshipChange: number;
+  modifiers: ModifierBreakdown[];
 }
 
 export interface FeatureUnlocks {
@@ -143,6 +146,7 @@ export const createInitialGameState = (): GameState => ({
     day: 1,
     season: 1,
   },
+  completedPerformanceCount: 0,
   currentTrendId: "trend_unexpected_reaction_01",
   prologue: createInitialPrologueState(),
   tutorialStep: 1,

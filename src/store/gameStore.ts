@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import { comedyActDefinitions, prologueCutsceneDefinition, staffDefinitions, trendDefinitions } from "@/content";
+import { comedyActDefinitions, prologueCutsceneDefinition, staffDefinitions, traitDefinitions, trendDefinitions } from "@/content";
 import { createInitialGameState, type GameState, type HubPanel, type HubSystem, type TutorialView } from "@/domain/models/GameState";
 import type { StatKey } from "@/domain/models/StaffStats";
 import { createInitialStaffCondition } from "@/domain/models/Staff";
@@ -8,6 +8,7 @@ import { createFirstFacilityGoal } from "@/domain/services/tutorialProgression";
 import { applySettlement } from "@/domain/systems/economySystem";
 import { conductMeeting, type MeetingActivityId } from "@/domain/systems/meetingSystem";
 import { calculateEffectiveStats } from "@/domain/systems/trendSystem";
+import { applyMeetingTraitModifiers, applyPerformanceTraitModifiers, getTraitsByIds } from "@/domain/services/traitSystem";
 import { clearAutosave, loadAutosave, saveAutosave } from "@/persistence/saveRepository";
 import { getDefaultPanelForSystem, getHubSystemAccess, getSystemForPanel } from "./hubNavigation";
 
@@ -195,8 +196,14 @@ export const useGameStore = create<GameStore>((set, get) => ({
     const state = get();
     if (state.tutorialStep !== 4 || state.meeting.result || !state.selectedStaffId) return;
     const staff = state.staffById[state.selectedStaffId];
-    if (!staff) return;
-    const outcome = conductMeeting(staff, activityId, growthStat);
+    const definition = staffDefinitions.find((item) => item.id === state.selectedStaffId);
+    if (!staff || !definition) return;
+    const traits = getTraitsByIds(definition.traitIds, traitDefinitions);
+    const outcome = conductMeeting(staff, activityId, growthStat, (result) => applyMeetingTraitModifiers(
+      result,
+      traits,
+      { contentTags: [], performerCount: 1 },
+    ));
     set({
       staffById: { ...state.staffById, [staff.id]: outcome.staff },
       meeting: { activityId, growthStat, result: outcome.result },
@@ -241,8 +248,11 @@ export const useGameStore = create<GameStore>((set, get) => ({
     const staff = state.staffById[performerId];
     const act = comedyActDefinitions.find((item) => item.id === actId);
     const trend = trendDefinitions.find((item) => item.id === state.currentTrendId);
-    if (!staff || !act || !trend) return;
-    const effective = calculateEffectiveStats(staff.baseStats, staff.condition, trend);
+    const definition = staffDefinitions.find((item) => item.id === performerId);
+    if (!staff || !act || !trend || !definition) return;
+    const traits = getTraitsByIds(definition.traitIds, traitDefinitions);
+    const traitContext = { contentTags: act.tags, performerCount: 1 };
+    const effective = calculateEffectiveStats(staff.baseStats, staff.condition, trend, traits, traitContext);
     const expectedRange = calculateExpectedRange(effective.effective, act, trend);
     const plan = {
       id: "performance_tutorial_internet_01",
@@ -254,7 +264,12 @@ export const useGameStore = create<GameStore>((set, get) => ({
       expectedRange,
       trendEffectIds: trend.effectDescriptions.slice(0, 2),
     };
-    const result = simulatePerformance({ plan, baseStats: staff.baseStats, effectiveStats: effective.effective, condition: staff.condition, act, trend });
+    const simulated = simulatePerformance({ plan, baseStats: staff.baseStats, effectiveStats: effective.effective, condition: staff.condition, act, trend });
+    const result = applyPerformanceTraitModifiers(
+      { ...simulated, modifiers: [...effective.modifiers, ...simulated.modifiers] },
+      [{ staffId: performerId, traits }],
+      { ...traitContext, expectedRange },
+    );
     set((current) => ({
       tutorialStep: 7,
       activeView: "office",
@@ -298,6 +313,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
       company: settled.company,
       staffById: { ...current.staffById, [staffId]: settled.staff },
       performanceResult: settled.result,
+      completedPerformanceCount: current.completedPerformanceCount + 1,
       facilityGoal: createFirstFacilityGoal(),
       unlocks: { ...current.unlocks, generalScouting: true },
     }));

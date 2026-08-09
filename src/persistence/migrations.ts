@@ -1,4 +1,4 @@
-import { saveEnvelopeSchema, saveEnvelopeV1Schema, saveEnvelopeV2Schema } from "@/schemas/saveSchema";
+import { saveEnvelopeSchema, saveEnvelopeV1Schema, saveEnvelopeV2Schema, saveEnvelopeV3Schema } from "@/schemas/saveSchema";
 
 export const LEGACY_CHARACTER_ID_MAP = {
   staff_glim_001: "character_01",
@@ -122,21 +122,62 @@ const migrateGameStateToV3 = (gameState: Record<string, unknown>) => {
   return { ...migrated, ...(hub ? { hub } : {}) };
 };
 
+const inferCompletedPerformanceCount = (gameState: Record<string, unknown>) => {
+  if (typeof gameState.completedPerformanceCount === "number") return Math.max(0, Math.floor(gameState.completedPerformanceCount));
+  const result = typeof gameState.performanceResult === "object" && gameState.performanceResult !== null
+    ? gameState.performanceResult as Record<string, unknown>
+    : null;
+  return result?.settlementApplied === true || Number(gameState.tutorialStep ?? 0) >= 9 ? 1 : 0;
+};
+
+const migrateGameStateToV4 = (gameState: Record<string, unknown>) => {
+  const migrated = migrateGameStateToV3(gameState) as Record<string, unknown>;
+  const meeting = typeof migrated.meeting === "object" && migrated.meeting !== null
+    ? migrated.meeting as Record<string, unknown>
+    : {};
+  const meetingResult = typeof meeting.result === "object" && meeting.result !== null
+    ? meeting.result as Record<string, unknown>
+    : null;
+  const performanceResult = typeof migrated.performanceResult === "object" && migrated.performanceResult !== null
+    ? migrated.performanceResult as Record<string, unknown>
+    : null;
+  return {
+    ...migrated,
+    completedPerformanceCount: inferCompletedPerformanceCount(gameState),
+    meeting: {
+      ...meeting,
+      result: meetingResult ? { ...meetingResult, modifiers: Array.isArray(meetingResult.modifiers) ? meetingResult.modifiers : [] } : null,
+    },
+    performanceResult: performanceResult
+      ? { ...performanceResult, modifiers: Array.isArray(performanceResult.modifiers) ? performanceResult.modifiers : [] }
+      : null,
+  };
+};
+
 export const migrateSaveEnvelope = (input: unknown) => {
   const version = typeof input === "object" && input !== null && "version" in input ? input.version : undefined;
 
-  if (version === 3) {
+  if (version === 4) {
     const envelope = input as Record<string, unknown>;
     const gameState = envelope.gameState as Record<string, unknown>;
-    return saveEnvelopeSchema.parse({ ...envelope, gameState: migrateGameStateToV3(gameState) });
+    return saveEnvelopeSchema.parse({ ...envelope, gameState: migrateGameStateToV4(gameState) });
+  }
+
+  if (version === 3) {
+    const legacy = saveEnvelopeV3Schema.parse(input);
+    return saveEnvelopeSchema.parse({
+      ...legacy,
+      version: 4,
+      gameState: migrateGameStateToV4(legacy.gameState),
+    });
   }
 
   if (version === 2) {
     const legacy = saveEnvelopeV2Schema.parse(input);
     return saveEnvelopeSchema.parse({
       ...legacy,
-      version: 3,
-      gameState: migrateGameStateToV3(legacy.gameState),
+      version: 4,
+      gameState: migrateGameStateToV4(legacy.gameState),
     });
   }
 
@@ -145,8 +186,8 @@ export const migrateSaveEnvelope = (input: unknown) => {
   const tutorialStarted = legacy.gameState.tutorialStep >= 2;
   return saveEnvelopeSchema.parse({
     ...legacy,
-    version: 3,
-    gameState: migrateGameStateToV3({
+    version: 4,
+    gameState: migrateGameStateToV4({
       ...legacy.gameState,
       prologue: tutorialStarted
         ? { currentScene: 6, currentNodeId: null, completed: true, skipped: false, companyFounded: true, startingFundsGranted: true }

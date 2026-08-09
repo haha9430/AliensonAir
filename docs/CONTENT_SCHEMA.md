@@ -37,7 +37,32 @@ interface StaffDefinition {
 - 모든 이름과 초기 밸런스는 `provisional`
 - 원화 참조는 `art-source/characters/references/{character_id}.png`
 - 직원 정의에 고정 역할 필드 금지
-- 특성 효과의 확률과 보정값은 콘텐츠 데이터에서 임의 확정하지 않음
+- 특성 효과와 해금 수치는 별도 콘텐츠에서 `provisional`로 명시
+
+## 특성 콘텐츠
+
+`src/content/traits.json`은 7개 특성의 발동 시점, 조건, 대상, 범위, 연산과 수치를 정의한다. `effectStatus`는 현재 모두 `provisional`이다. 활성 효과와 아직 시스템이 없어 연결하지 못한 효과를 `implementationStatus`, `deferredEffectDescriptions`로 구분한다.
+
+```ts
+interface TraitEffectDefinition {
+  id: string;
+  trigger: "effective_stats" | "meeting_result" | "performance_result";
+  condition: TraitCondition;
+  target: string;
+  scope: "self" | "team";
+  operation: "add" | "multiply";
+  value: number;
+  priority: number;
+  uiDescription: string;
+  implementationStatus: "active" | "deferred";
+}
+```
+
+## 스카우트 해금 콘텐츠
+
+`src/content/scoutUnlocks.json`은 캐릭터별 재귀 `all`/`any` 조건을 정의한다. leaf 조건은 `day`, `fans`, `uploads`, `hired_staff`, `tutorial_step`과 비교 연산자를 사용한다. 현재 세이브에 없는 값은 조건으로 추가하지 않는다.
+
+밸런스 조정은 두 JSON 파일만 수정하고 `npm run validate:content`와 관련 테스트를 실행한다.
 
 ## 능력치와 체력
 

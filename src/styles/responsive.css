@@ -1,4 +1,9 @@
 @media (max-width: 1100px) and (orientation: landscape) {
+  .scout-roster { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 5px; }
+  .scout-roster-card { grid-template-columns: 38px 1fr; gap: 4px 6px; padding: 6px; }
+  .scout-silhouette { width: 36px; height: 36px; }
+  .scout-context { gap: 4px; margin-bottom: 5px; }.scout-context div { padding: 4px; }
+  .scout-unlock-description,.scout-trait-preview { font-size: .56rem; }.scout-roster-card li { padding: 2px 4px; font-size: .52rem; }
   .game-shell {
     grid-template-rows: 48px minmax(0, 1fr) 52px;
     gap: 6px;

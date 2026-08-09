@@ -41,11 +41,12 @@ export const conductMeeting = (
   staff: StaffState,
   activityId: MeetingActivityId,
   growthStat: StatKey,
+  modifyResult?: (result: MeetingResult) => MeetingResult,
 ): { staff: StaffState; result: MeetingResult } => {
   const activity = MEETING_ACTIVITIES[activityId];
   if (staff.condition.focus < activity.focusCost) throw new Error("집중도가 부족합니다.");
 
-  const result: MeetingResult = {
+  const baseResult: MeetingResult = {
     activityId,
     growthStat,
     focusCost: activity.focusCost,
@@ -53,7 +54,9 @@ export const conductMeeting = (
     moodChange: activity.moodChange,
     confidenceChange: activity.confidenceChange,
     relationshipChange: activity.relationshipChange,
+    modifiers: [],
   };
+  const result = modifyResult ? modifyResult(baseResult) : baseResult;
 
   return {
     result,

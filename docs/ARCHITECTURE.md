@@ -1,5 +1,7 @@
 # 아키텍처
 
+캐릭터 특성 및 스카우트 조건은 React 컴포넌트가 아닌 `src/content` JSON과 `src/domain/services`의 순수 계산기가 소유한다. Zustand는 실제 직원·회사·일정·업로드 이력만 저장하고 현재 특성 효과와 해금 여부는 selector/서비스에서 계산한다. React는 계산 결과의 modifier breakdown과 진행도를 렌더링하며 Phaser는 해당 값을 별도 보유하지 않는다.
+
 ## 목표
 
 `Aliens on Air`는 React 기반 관리 UI와 Phaser 기반 게임 장면을 결합한다. 게임 계산은 두 렌더링 계층에서 분리해 테스트 가능하고 데이터 중심으로 유지한다.
