@@ -8,6 +8,8 @@ import {
   type OfficeZoneDefinition,
   type OfficeZoneVisualState,
 } from "@/content/officeZones";
+import { StaffActor } from "@/game/entities/StaffActor";
+import type { OfficeStaffPlacement } from "@/domain/models/OfficeStaff";
 
 interface ZoneView {
   definition: OfficeZoneDefinition;
@@ -20,6 +22,7 @@ interface ZoneView {
 
 export class OfficeScene extends Phaser.Scene {
   private readonly zoneViews = new Map<string, ZoneView>();
+  private readonly staffActors = new Map<string, StaffActor>();
   private syncState: OfficeZoneSyncState | null = null;
   private debugZones = false;
 
@@ -36,13 +39,19 @@ export class OfficeScene extends Phaser.Scene {
     gameEvents.on("performance:start", this.startPerformance);
     gameEvents.on("office-zone:sync", this.syncZones);
     gameEvents.on("office-zone:focus", this.focusZone);
+    gameEvents.on("office-staff:layout-sync", this.syncStaffLayout);
+    gameEvents.on("office-staff:focus", this.focusStaff);
     if (import.meta.env.DEV) this.input.keyboard?.on("keydown-F8", this.toggleDebugZones);
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       gameEvents.off("performance:start", this.startPerformance);
       gameEvents.off("office-zone:sync", this.syncZones);
       gameEvents.off("office-zone:focus", this.focusZone);
+      gameEvents.off("office-staff:layout-sync", this.syncStaffLayout);
+      gameEvents.off("office-staff:focus", this.focusStaff);
       this.input.keyboard?.off("keydown-F8", this.toggleDebugZones);
       this.zoneViews.clear();
+      this.staffActors.forEach((actor) => actor.destroy());
+      this.staffActors.clear();
     });
 
     gameEvents.emit("scene:ready", { scene: this.scene.key });
@@ -119,6 +128,26 @@ export class OfficeScene extends Phaser.Scene {
   private syncZones = (state: OfficeZoneSyncState) => {
     this.syncState = state;
     this.zoneViews.forEach((view) => this.renderZone(view));
+  };
+
+  private syncStaffLayout = ({ placements }: { placements: readonly OfficeStaffPlacement[] }) => {
+    const visibleIds = new Set(placements.map((placement) => placement.staffId));
+    this.staffActors.forEach((actor, staffId) => {
+      if (visibleIds.has(staffId)) return;
+      actor.destroy();
+      this.staffActors.delete(staffId);
+    });
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    placements.forEach((placement) => {
+      const existing = this.staffActors.get(placement.staffId);
+      if (existing) existing.sync(placement, reducedMotion);
+      else this.staffActors.set(placement.staffId, new StaffActor(this, placement));
+    });
+  };
+
+  private focusStaff = ({ staffId, focused }: { staffId: string; focused: boolean }) => {
+    this.staffActors.get(staffId)?.setFocused(focused);
   };
 
   private getVisualState(view: ZoneView): OfficeZoneVisualState {

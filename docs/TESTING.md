@@ -46,6 +46,8 @@
 
 - Phaser 시설 클릭과 React 메뉴가 같은 command 호출
 - 다섯 Office 구역 ID가 최종 시스템 또는 `company-summary`에 정확히 매핑
+- 직원 행동→구역 변환, 최대 표시 수, away 제외와 앵커 중복 방지
+- Phaser 직원 선택→Zustand→우측 패널과 React 선택→Phaser outline 동기화
 - 잠긴 구역 클릭 시 기존 Zustand 잠금 안내 표시
 - 구역 선택 후 React 패널 열기와 닫기 후 동일 `OfficeScene` 복귀
 - 촬영 Scene 종료 후 게임 인스턴스를 재생성하지 않고 `OfficeScene` 복귀
@@ -66,5 +68,6 @@
 9. 800×360 모바일 가로 전체 튜토리얼 및 기존 프롤로그 회귀
 10. 하단 최종 메뉴 5개와 선택 외계인 패널 갱신
 11. `?debugZones=1` 개발 검수와 키보드 구역 진입
+12. 데스크톱·모바일 가로에서 직원 키보드 선택과 촬영 후 재표시
 
 Phaser의 픽셀 결과 자체보다 에셋 로드, 이벤트 payload, 구역→시스템 매핑과 Scene 전환 계약을 우선 검증한다.

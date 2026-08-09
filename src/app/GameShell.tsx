@@ -7,6 +7,7 @@ import { OfficeHub } from "@/features/hub/OfficeHub";
 import { staffDefinitions, comedyActDefinitions } from "@/content";
 import type { HubSystem } from "@/domain/models/GameState";
 import { getHubSystemAccess, HUB_SYSTEMS, TUTORIAL_TARGET_SYSTEM } from "@/store/hubNavigation";
+import { useOfficeStaffLayout } from "@/features/hub/useOfficeStaffLayout";
 
 const portraitQuery = "(orientation: portrait) and (max-width: 1024px)";
 
@@ -28,6 +29,8 @@ export function GameShell() {
   const openHubSystem = useGameStore((state) => state.openHubSystem);
   const openHubPanel = useGameStore((state) => state.openHubPanel);
   const closeHubPanel = useGameStore((state) => state.closeHubPanel);
+  const selectStaff = useGameStore((state) => state.selectStaff);
+  const officeStaffLayout = useOfficeStaffLayout();
   const performanceStartedRef = useRef<string | null>(null);
   const panelHistoryRef = useRef(false);
 
@@ -55,6 +58,10 @@ export function GameShell() {
     });
   }, [activeView, openPanel, selectedSystem, tutorialStep, unlocks]);
 
+  const syncOfficeStaff = useCallback(() => {
+    gameEvents.emit("office-staff:layout-sync", { placements: officeStaffLayout });
+  }, [officeStaffLayout]);
+
   useEffect(() => {
     const media = window.matchMedia(portraitQuery);
     const handleOrientation = () => setIsPortrait(media.matches);
@@ -67,6 +74,7 @@ export function GameShell() {
       setSceneLabel(scene);
       if (scene === "OfficeScene") {
         syncOfficeZones();
+        syncOfficeStaff();
         startPerformanceScene();
       }
     };
@@ -76,20 +84,24 @@ export function GameShell() {
     };
     const handleHubSystemOpen = ({ system }: { system: HubSystem; source: "office-zone" }) => openHubSystem(system);
     const handleHubPanelOpen = ({ panel }: { panel: "company-summary"; source: "office-zone" }) => openHubPanel(panel);
+    const handleStaffSelect = ({ staffId }: { staffId: string; source: "office-actor" }) => selectStaff(staffId);
     gameEvents.on("scene:ready", handleReady);
     gameEvents.on("performance:finished", handleFinished);
     gameEvents.on("hub-system:open", handleHubSystemOpen);
     gameEvents.on("hub-panel:open", handleHubPanelOpen);
+    gameEvents.on("office-staff:select", handleStaffSelect);
     return () => {
       gameEvents.off("scene:ready", handleReady);
       gameEvents.off("performance:finished", handleFinished);
       gameEvents.off("hub-system:open", handleHubSystemOpen);
       gameEvents.off("hub-panel:open", handleHubPanelOpen);
+      gameEvents.off("office-staff:select", handleStaffSelect);
     };
-  }, [finishPerformance, openHubPanel, openHubSystem, startPerformanceScene, syncOfficeZones]);
+  }, [finishPerformance, openHubPanel, openHubSystem, selectStaff, startPerformanceScene, syncOfficeStaff, syncOfficeZones]);
 
   useEffect(() => { startPerformanceScene(); }, [startPerformanceScene]);
   useEffect(() => { syncOfficeZones(); }, [syncOfficeZones]);
+  useEffect(() => { syncOfficeStaff(); }, [syncOfficeStaff]);
 
   useEffect(() => {
     if (activeView !== "office" || !gameRef.current) return;

@@ -17,6 +17,7 @@ interface GameActions {
   skipPrologue: () => void;
   completePrologue: () => void;
   hireStaff: (staffId: string) => void;
+  selectStaff: (staffId: string) => void;
   confirmStaffInfo: () => void;
   runMeeting: (activityId: MeetingActivityId, growthStat: StatKey) => void;
   confirmMeetingResult: () => void;
@@ -171,6 +172,11 @@ export const useGameStore = create<GameStore>((set, get) => ({
       unlocks: { ...current.unlocks, staff: true },
     }));
     void persist(get, set);
+  },
+
+  selectStaff: (staffId) => {
+    if (!get().staffRosterIds.includes(staffId)) return;
+    set({ selectedStaffId: staffId });
   },
 
   confirmStaffInfo: () => {

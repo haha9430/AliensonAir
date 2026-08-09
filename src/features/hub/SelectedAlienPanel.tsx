@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { staffDefinitions } from "@/content";
 import { STAT_LABELS, type StatKey } from "@/domain/models/StaffStats";
 import { useGameStore } from "@/store/gameStore";
+import { getOfficeActivityLabel } from "@/domain/services/officeStaffLayout";
+import { resolveOfficeStaffActivity } from "@/store/selectors";
 
 const STAT_KEYS: StatKey[] = ["physicalComedy", "seriousness", "intelligence"];
 
@@ -13,6 +15,7 @@ export function SelectedAlienPanel() {
   const openPanel = useGameStore((state) => state.openHubPanel);
   const currentPanel = useGameStore((state) => state.hub.openPanel);
   const definition = staffDefinitions.find((staff) => staff.id === staffId);
+  const activity = useGameStore((state) => staffId ? resolveOfficeStaffActivity(state, staffId) : "idle");
 
   useEffect(() => { if (currentPanel) setDrawerOpen(false); }, [currentPanel]);
 
@@ -40,7 +43,7 @@ export function SelectedAlienPanel() {
             </dl>
             <div className="selected-alien-status">
               <p><span>현재 상태</span><strong>기분 {runtime.condition.mood} · 피로 {runtime.condition.fatigue}</strong></p>
-              <p><span>현재 행동</span><strong>행동 정보 준비 중</strong></p>
+              <p><span>현재 행동</span><strong>{getOfficeActivityLabel(activity)}</strong></p>
             </div>
             <p className="selected-alien-todo">인기·유머·카리스마·체력 모델은 조정 예정이며 현재 능력치를 그대로 표시합니다.</p>
             <div className="selected-alien-actions">
