@@ -1,0 +1,61 @@
+[
+  {
+    "characterId": "character_01",
+    "status": "provisional",
+    "condition": { "type": "tutorial_step", "operator": ">=", "value": 2 }
+  },
+  {
+    "characterId": "character_02",
+    "status": "provisional",
+    "condition": { "type": "tutorial_step", "operator": ">=", "value": 9 }
+  },
+  {
+    "characterId": "character_03",
+    "status": "provisional",
+    "condition": {
+      "all": [
+        { "type": "day", "operator": ">=", "value": 12 },
+        { "any": [
+          { "type": "fans", "operator": ">=", "value": 2500 },
+          { "type": "uploads", "operator": ">=", "value": 8 }
+        ] }
+      ]
+    }
+  },
+  {
+    "characterId": "character_04",
+    "status": "provisional",
+    "condition": { "type": "tutorial_step", "operator": ">=", "value": 2 }
+  },
+  {
+    "characterId": "character_05",
+    "status": "provisional",
+    "condition": { "type": "tutorial_step", "operator": ">=", "value": 2 }
+  },
+  {
+    "characterId": "character_06",
+    "status": "provisional",
+    "condition": {
+      "all": [
+        { "type": "day", "operator": ">=", "value": 5 },
+        { "any": [
+          { "type": "fans", "operator": ">=", "value": 500 },
+          { "type": "uploads", "operator": ">=", "value": 3 }
+        ] }
+      ]
+    }
+  },
+  {
+    "characterId": "character_07",
+    "status": "provisional",
+    "condition": {
+      "all": [
+        { "type": "day", "operator": ">=", "value": 7 },
+        { "any": [
+          { "type": "hired_staff", "operator": ">=", "value": 3 },
+          { "type": "uploads", "operator": ">=", "value": 5 }
+        ] }
+      ]
+    }
+  }
+]

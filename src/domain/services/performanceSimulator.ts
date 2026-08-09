@@ -81,6 +81,7 @@ export const simulatePerformance = ({
     fatigueChange: 14 + trend.repeatFatigue,
     moodChange: overall >= 60 ? 6 : -3,
     causes,
+    modifiers: [],
     settlementApplied: false,
   };
 };

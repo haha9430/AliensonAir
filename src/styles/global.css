@@ -465,6 +465,27 @@ button:disabled {
 .candidate-title p { margin: 4px 0 0; }
 .candidate-bio { min-height: 2.6em; line-height: 1.5; }
 .candidate-stamina, .meeting-stamina { color: var(--color-mint); font-size: .76rem; font-weight: 800; }
+.trait-effect { display: block; margin-top: 4px; color: var(--color-mint); }
+.modifier-list, .modifier-breakdown ul { display: grid; gap: 6px; padding: 0; list-style: none; }
+.modifier-list li, .modifier-breakdown li { padding: 8px 10px; border: 1px solid rgba(82,240,195,.3); border-radius: 10px; background: rgba(82,240,195,.08); }
+.modifier-breakdown li { display: flex; justify-content: space-between; gap: 12px; }
+.trait-preview { display: grid; gap: 3px; margin: 8px 0; padding: 8px; border: 1px solid rgba(82,240,195,.28); border-radius: 10px; }
+.selected-alien-trait { display: grid; gap: 3px; padding: 9px; border: 1px solid rgba(82,240,195,.25); border-radius: 10px; background: rgba(82,240,195,.07); }
+.selected-alien-trait span, .selected-alien-trait small { color: var(--color-muted); font-size: .7rem; }
+.scout-context { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 8px; margin: 0 0 12px; }
+.scout-context div { padding: 8px; border: 1px solid var(--color-line); border-radius: 10px; background: rgba(7,19,35,.72); }
+.scout-context dt { color: var(--color-muted); font-size: .68rem; }.scout-context dd { margin: 3px 0 0; font-weight: 900; }
+.scout-roster { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+.scout-roster-card { display: grid; grid-template-columns: 54px 1fr; gap: 8px 10px; padding: 12px; border: 1px solid var(--color-line); border-radius: 14px; background: rgba(16,45,65,.78); }
+.scout-roster-card.is-unlocked { border-color: rgba(82,240,195,.65); }.scout-roster-card.is-locked { filter: saturate(.62); }
+.scout-silhouette { display: grid; width: 52px; height: 52px; place-items: center; border-radius: 50%; background: linear-gradient(145deg,#314256,#111b29); font-weight: 900; }
+.is-unlocked .scout-silhouette { color: #06131c; background: var(--color-mint); }
+.scout-roster-heading { display: grid; gap: 2px; }.scout-roster-heading span,.scout-roster-heading small { color: var(--color-muted); font-size: .68rem; }
+.scout-unlock-description,.scout-trait-preview { grid-column: 1 / -1; margin: 0; font-size: .75rem; line-height: 1.45; }
+.scout-roster-card ul { grid-column: 1 / -1; display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.scout-roster-card li { display: flex; justify-content: space-between; padding: 5px 7px; border-radius: 7px; background: rgba(255,255,255,.04); color: var(--color-muted); font-size: .68rem; }
+.scout-roster-card li.is-complete { color: var(--color-mint); }
+.scout-trait-preview { display: grid; gap: 3px; }.scout-trait-preview span { color: var(--color-muted); }
 .trait-line { display: grid; grid-template-columns: auto 1fr; gap: 3px 8px; margin: 12px 0; padding: 10px; border-radius: 9px; background: rgba(140,116,255,.12); }
 .trait-line span { color: #bfb3ff; font-size: .68rem; }
 .trait-line small { grid-column: 1 / -1; color: var(--color-muted); line-height: 1.4; }

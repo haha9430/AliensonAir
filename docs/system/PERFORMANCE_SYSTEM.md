@@ -1,5 +1,7 @@
 # 공연 제작 및 평가 시스템
 
+캐릭터 특성은 [캐릭터 특성 시스템](CHARACTER_TRAIT_SYSTEM.md)의 공용 파이프라인을 통해 기획 예상치와 실제 결과에 동일하게 적용한다. 결과에는 실제 발동한 특성만 modifier breakdown으로 기록하며, 장단점 특성은 이득과 피로 증가를 모두 표시한다.
+
 > 원본: [Notion 공연 제작 및 평가 시스템](https://app.notion.com/p/3b53dd2dc19d81cdae6ecfbcb8cc7e7)
 
 ## 목표

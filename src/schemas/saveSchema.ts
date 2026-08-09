@@ -81,11 +81,15 @@ export const persistedGameStateV2Schema = persistedGameStateV1Schema.extend({
   hub: hubNavigationStateSchema.optional(),
 });
 
-export const persistedGameStateSchema = commonGameStateSchema.extend({
+export const persistedGameStateV3Schema = commonGameStateSchema.extend({
   staffById: z.record(z.string(), staffStateSchema),
   meeting: z.object({ activityId: z.string().nullable(), growthStat: z.enum(["popularity", "humor", "charisma"]).nullable(), result: z.unknown().nullable() }),
   prologue: prologueStateSchema,
   hub: hubNavigationStateSchema.optional(),
+});
+
+export const persistedGameStateSchema = persistedGameStateV3Schema.extend({
+  completedPerformanceCount: z.number().int().nonnegative(),
 });
 
 const envelopeMetadataSchema = z.object({
@@ -106,7 +110,12 @@ export const saveEnvelopeV2Schema = envelopeMetadataSchema.extend({
   gameState: persistedGameStateV2Schema,
 });
 
-export const saveEnvelopeSchema = envelopeMetadataSchema.extend({
+export const saveEnvelopeV3Schema = envelopeMetadataSchema.extend({
   version: z.literal(3),
+  gameState: persistedGameStateV3Schema,
+});
+
+export const saveEnvelopeSchema = envelopeMetadataSchema.extend({
+  version: z.literal(4),
   gameState: persistedGameStateSchema,
 });

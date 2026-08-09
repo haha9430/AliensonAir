@@ -3,6 +3,8 @@ import { createInitialGameState } from "@/domain/models/GameState";
 import { loadAutosave, saveAutosave } from "@/persistence/saveRepository";
 import { migrateLegacyHubNavigation, migrateSaveEnvelope } from "@/persistence/migrations";
 import { getStaffStamina } from "@/domain/models/Staff";
+import { scoutUnlockDefinitions, staffDefinitions } from "@/content";
+import { createScoutUnlockContext, getGeneralScoutingRoster } from "@/domain/services/scoutingService";
 import type { GameState } from "@/domain/models/GameState";
 
 describe("자동 저장", () => {
@@ -93,7 +95,7 @@ describe("자동 저장", () => {
       gameState: legacyState,
     });
 
-    expect(migrated.version).toBe(3);
+    expect(migrated.version).toBe(4);
     expect(migrated.gameState.prologue.completed).toBe(true);
     expect(migrated.gameState.prologue.startingFundsGranted).toBe(true);
     expect(migrated.gameState.tutorialStep).toBe(5);
@@ -133,7 +135,7 @@ describe("자동 저장", () => {
       },
     });
 
-    expect(migrated.version).toBe(3);
+    expect(migrated.version).toBe(4);
     expect(migrated.gameState.staffCandidateIds).toEqual(["character_01", "character_04", "character_05"]);
     expect(migrated.gameState.staffRosterIds).toEqual(["character_01", "custom_unknown"]);
     expect(migrated.gameState.selectedStaffId).toBe("character_01");
@@ -161,6 +163,33 @@ describe("자동 저장", () => {
     expect(reloaded?.staffRosterIds).toEqual(["character_01", "custom_unknown"]);
     expect(reloaded?.selectedStaffId).toBe("character_01");
     expect(reloaded?.staffById.character_01.baseStats).toEqual({ popularity: 45, humor: 60, charisma: 40 });
+  });
+
+  it("버전 3 세이브의 정산 상태에서 업로드 누적 횟수를 복구한다", () => {
+    const initial = createInitialGameState();
+    const { completedPerformanceCount: _count, saveStatus: _saveStatus, hydrated: _hydrated, ...gameState } = initial;
+    void _count;
+    void _saveStatus;
+    void _hydrated;
+    const migrated = migrateSaveEnvelope({
+      version: 3,
+      slotId: "autosave_tutorial",
+      createdAt: "2026-08-09T00:00:00.000Z",
+      savedAt: "2026-08-09T00:00:00.000Z",
+      playTimeSeconds: 0,
+      buildVersion: "official-roster",
+      gameState: { ...gameState, tutorialStep: 9 },
+    });
+    expect(migrated.version).toBe(4);
+    expect(migrated.gameState.completedPerformanceCount).toBe(1);
+    const context = createScoutUnlockContext(migrated.gameState);
+    const firstGeneralScout = getGeneralScoutingRoster(
+      staffDefinitions,
+      scoutUnlockDefinitions,
+      context,
+      migrated.gameState.staffRosterIds,
+    ).find((entry) => entry.definition.id === "character_02");
+    expect(firstGeneralScout?.evaluation.unlocked).toBe(true);
   });
   it("기존 information 선택값은 직원 상세 패널일 때만 staff로 복원한다", () => {
     expect(migrateLegacyHubNavigation({

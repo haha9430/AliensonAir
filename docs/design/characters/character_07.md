@@ -4,7 +4,7 @@
 > Reference: `art-source/characters/references/character_07.png`
 
 > 콘텐츠 메타: `nameStatus: provisional` · `balanceStatus: provisional` · `availability: mid_game` · `assetKey: character_07`  
-> 초기 수치: 인기 35 · 유머 58 · 카리스마 30 · 최대 체력 70 · 해금 조건 TBD
+> 초기 수치: 인기 35 · 유머 58 · 카리스마 30 · 최대 체력 70 · 해금 조건 provisional
 
 ## 한 줄 소개
 
@@ -40,7 +40,9 @@
 
 ### 고유 특성 초안: 대기만성
 
-낮은 성과와 촬영 사고의 자신감 손실을 일부 완화한다. 관련 미팅을 완료하면 추가 성장 기회를 얻는다.
+예상 성과 상한이 55 이하인 촬영에서 직원 경험치가 15% 증가한다. 실패 자신감 손실 완화는 실패 등급 시스템 추가 후 연결한다.
+
+해금: Day 7 이상 그리고 고용 직원 3명 이상 또는 업로드 5회 이상. 조건과 수치는 provisional이다.
 
 ## 성장·서사
 

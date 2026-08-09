@@ -59,6 +59,7 @@ test("최종 HUD 메뉴, 내 책상, 상점과 선택 외계인 패널이 연결
   await expect(selectedAlien).toContainText("유머");
   await expect(selectedAlien).toContainText("카리스마");
   await expect(selectedAlien).toContainText("체력70 / 70");
+  await expect(selectedAlien).toContainText("무대 장악");
 
   const canvas = page.getByLabel("Phaser 게임 장면").locator("canvas");
   await clickScenePoint(page, canvas, 455, 410);

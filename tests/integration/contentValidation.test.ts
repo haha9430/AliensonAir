@@ -10,6 +10,9 @@ describe("초기 콘텐츠", () => {
     expect(new Set(initialContent.staff.map((staff) => staff.assetKey)).size).toBe(7);
     expect(initialContent.staff.every((staff) => staff.assetKey === staff.id)).toBe(true);
     expect(initialContent.staff.every((staff) => staff.nameStatus === "provisional" && staff.balanceStatus === "provisional")).toBe(true);
+    expect(initialContent.traits).toHaveLength(7);
+    expect(initialContent.traits.every((trait) => trait.effectStatus === "provisional")).toBe(true);
+    expect(initialContent.scoutUnlocks.map((rule) => rule.characterId)).toEqual(initialContent.staff.map((staff) => staff.id));
     expect(initialContent.trends).toHaveLength(1);
     expect(initialContent.tutorial.steps.map((step) => step.order)).toEqual([
       1, 2, 3, 4, 5, 6, 7, 8, 9, 10,

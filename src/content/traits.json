@@ -1,0 +1,161 @@
+[
+  {
+    "id": "trait_stage_command",
+    "name": "무대 장악",
+    "description": "진행 또는 대화형 콘텐츠에서 카리스마 기여가 증가합니다.",
+    "effectStatus": "provisional",
+    "effects": [
+      {
+        "id": "effect_stage_command_charisma",
+        "trigger": "effective_stats",
+        "condition": { "type": "content_tag_any", "values": ["talk", "skit"] },
+        "target": "stat.charisma",
+        "scope": "self",
+        "operation": "multiply",
+        "value": 1.08,
+        "priority": 30,
+        "uiDescription": "토크·상황극에서 카리스마 기여 +8%",
+        "implementationStatus": "active"
+      }
+    ],
+    "deferredEffectDescriptions": []
+  },
+  {
+    "id": "trait_photosynthesis_recovery",
+    "name": "광합성 회복",
+    "description": "미팅에서 긍정적인 감정 회복 효과가 증가합니다.",
+    "effectStatus": "provisional",
+    "effects": [
+      {
+        "id": "effect_photosynthesis_meeting_mood",
+        "trigger": "meeting_result",
+        "condition": { "type": "target_value", "operator": ">", "value": 0 },
+        "target": "meeting.moodChange",
+        "scope": "self",
+        "operation": "multiply",
+        "value": 1.1,
+        "priority": 30,
+        "uiDescription": "미팅의 긍정적인 기분 회복 +10%",
+        "implementationStatus": "active"
+      }
+    ],
+    "deferredEffectDescriptions": ["휴식 시스템이 추가되면 휴식 체력 회복 +10%를 연결할 예정입니다."]
+  },
+  {
+    "id": "trait_star_aura",
+    "name": "스타 아우라",
+    "description": "높은 인기 기여로 팬 유입을 늘리지만 촬영 체력 소모도 증가합니다.",
+    "effectStatus": "provisional",
+    "effects": [
+      {
+        "id": "effect_star_aura_popularity",
+        "trigger": "effective_stats",
+        "condition": { "type": "always" },
+        "target": "stat.popularity",
+        "scope": "self",
+        "operation": "multiply",
+        "value": 1.08,
+        "priority": 30,
+        "uiDescription": "인기 기여 +8%",
+        "implementationStatus": "active"
+      },
+      {
+        "id": "effect_star_aura_fatigue",
+        "trigger": "performance_result",
+        "condition": { "type": "always" },
+        "target": "performance.fatigueChange",
+        "scope": "self",
+        "operation": "multiply",
+        "value": 1.1,
+        "priority": 50,
+        "uiDescription": "촬영 피로 증가 +10%",
+        "implementationStatus": "active"
+      }
+    ],
+    "deferredEffectDescriptions": ["제작 품질 요구 미달에 따른 관계 손실은 품질 기준 시스템 추가 후 연결할 예정입니다."]
+  },
+  {
+    "id": "trait_trend_sense",
+    "name": "유행 포착",
+    "description": "리액션·음악·실험 콘텐츠에서 유머 기여가 증가합니다.",
+    "effectStatus": "provisional",
+    "effects": [
+      {
+        "id": "effect_trend_sense_humor",
+        "trigger": "effective_stats",
+        "condition": { "type": "content_tag_any", "values": ["reaction", "music", "experimental"] },
+        "target": "stat.humor",
+        "scope": "self",
+        "operation": "multiply",
+        "value": 1.08,
+        "priority": 30,
+        "uiDescription": "리액션·음악·실험에서 유머 기여 +8%",
+        "implementationStatus": "active"
+      }
+    ],
+    "deferredEffectDescriptions": ["같은 트렌드 반복 시 보너스 감소는 트렌드 사용 이력 추가 후 연결할 예정입니다."]
+  },
+  {
+    "id": "trait_on_site_adaptation",
+    "name": "현장 적응",
+    "description": "촬영에서 가장 낮은 핵심 기여도를 보완합니다.",
+    "effectStatus": "provisional",
+    "effects": [
+      {
+        "id": "effect_on_site_adaptation_lowest",
+        "trigger": "effective_stats",
+        "condition": { "type": "always" },
+        "target": "stat.lowest",
+        "scope": "self",
+        "operation": "add",
+        "value": 5,
+        "priority": 30,
+        "uiDescription": "가장 낮은 핵심 능력치 기여 +5",
+        "implementationStatus": "active"
+      }
+    ],
+    "deferredEffectDescriptions": ["처음 만난 출연진 판정은 출연 이력 시스템 추가 후 연결할 예정입니다."]
+  },
+  {
+    "id": "trait_mood_buffer",
+    "name": "분위기 완충",
+    "description": "그룹 촬영에서 자신과 팀원의 체력 소모를 줄입니다.",
+    "effectStatus": "provisional",
+    "effects": [
+      {
+        "id": "effect_mood_buffer_team_fatigue",
+        "trigger": "performance_result",
+        "condition": { "type": "performer_count", "operator": ">=", "value": 2 },
+        "target": "performance.fatigueChange",
+        "scope": "team",
+        "operation": "multiply",
+        "value": 0.9,
+        "priority": 40,
+        "uiDescription": "2인 이상 촬영에서 팀 전체 피로 소모 -10%",
+        "implementationStatus": "active"
+      }
+    ],
+    "deferredEffectDescriptions": ["관계 갈등 위험 감소는 다인 촬영 위험 모델 추가 후 연결할 예정입니다."]
+  },
+  {
+    "id": "trait_late_bloomer",
+    "name": "대기만성",
+    "description": "예상 성과가 낮은 촬영에서 경험치 획득량이 증가합니다.",
+    "effectStatus": "provisional",
+    "effects": [
+      {
+        "id": "effect_late_bloomer_experience",
+        "trigger": "performance_result",
+        "condition": { "type": "expected_max", "operator": "<=", "value": 55 },
+        "target": "performance.staffExperienceGained",
+        "scope": "self",
+        "operation": "multiply",
+        "value": 1.15,
+        "priority": 40,
+        "uiDescription": "예상 성과 상한 55 이하 촬영의 직원 경험치 +15%",
+        "implementationStatus": "active"
+      }
+    ],
+    "deferredEffectDescriptions": ["실패 영상의 자신감 손실 완화는 실패 등급 시스템 추가 후 연결할 예정입니다."]
+  }
+]

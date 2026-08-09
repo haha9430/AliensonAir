@@ -26,6 +26,23 @@ if (new Set(assetKeys).size !== assetKeys.length || initialContent.staff.some((s
   throw new Error("공식 캐릭터 assetKey는 중복 없이 캐릭터 ID와 일치해야 합니다.");
 }
 
+const traitIds = initialContent.traits.map((trait) => trait.id);
+const effectIds = initialContent.traits.flatMap((trait) => trait.effects.map((effect) => effect.id));
+if (new Set(traitIds).size !== 7 || new Set(effectIds).size !== effectIds.length) {
+  throw new Error("캐릭터 특성 7개와 효과 ID는 중복 없이 정의되어야 합니다.");
+}
+if (initialContent.staff.some((staff) => staff.traitIds.length !== 1 || !traitIds.includes(staff.traitIds[0]))) {
+  throw new Error("모든 공식 캐릭터는 정확히 하나의 등록된 특성을 참조해야 합니다.");
+}
+if (initialContent.traits.some((trait) => trait.effectStatus !== "provisional")) {
+  throw new Error("현재 캐릭터 특성 효과는 모두 provisional이어야 합니다.");
+}
+
+const unlockIds = initialContent.scoutUnlocks.map((unlock) => unlock.characterId);
+if (unlockIds.join(",") !== officialIds.join(",") || initialContent.scoutUnlocks.some((unlock) => unlock.status !== "provisional")) {
+  throw new Error("스카우트 해금 규칙은 공식 7명 순서로 존재하고 모두 provisional이어야 합니다.");
+}
+
 const initialCandidates = initialContent.staff.filter((staff) => staff.availability === "initial_candidate").map((staff) => staff.id);
 if (initialCandidates.join(",") !== INITIAL_CANDIDATE_IDS.join(",")) throw new Error("초기 후보는 character_01, 04, 05여야 합니다.");
 if (initialContent.staff.filter((staff) => staff.availability === "first_scout").map((staff) => staff.id).join(",") !== FIRST_GENERAL_SCOUT_ID) {
@@ -37,4 +54,4 @@ if (initialContent.staff.some((staff) => staff.nameStatus !== "provisional" || s
 
 await Promise.all(officialIds.map((id) => access(new URL(`../art-source/characters/references/${id}.png`, import.meta.url))));
 
-console.log(`콘텐츠 검증 완료: 직원 ${initialContent.staff.length}명, 트렌드 ${initialContent.trends.length}개, 코너 ${initialContent.comedyActs.length}개, 시설 ${initialContent.facilities.length}개, 튜토리얼 ${initialContent.tutorial.steps.length}단계, 프롤로그 ${initialContent.prologueCutscene.nodes.length}노드`);
+console.log(`콘텐츠 검증 완료: 직원 ${initialContent.staff.length}명, 특성 ${initialContent.traits.length}개, 스카우트 규칙 ${initialContent.scoutUnlocks.length}개, 트렌드 ${initialContent.trends.length}개, 코너 ${initialContent.comedyActs.length}개, 시설 ${initialContent.facilities.length}개, 튜토리얼 ${initialContent.tutorial.steps.length}단계, 프롤로그 ${initialContent.prologueCutscene.nodes.length}노드`);

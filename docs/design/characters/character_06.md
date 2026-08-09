@@ -4,7 +4,7 @@
 > Reference: `art-source/characters/references/character_06.png`
 
 > 콘텐츠 메타: `nameStatus: provisional` · `balanceStatus: provisional` · `availability: mid_game` · `assetKey: character_06`  
-> 초기 수치: 인기 52 · 유머 64 · 카리스마 40 · 최대 체력 90 · 해금 조건 TBD
+> 초기 수치: 인기 52 · 유머 64 · 카리스마 40 · 최대 체력 90 · 해금 조건 provisional
 
 ## 한 줄 소개
 
@@ -40,7 +40,9 @@
 
 ### 고유 특성 초안: 분위기 완충
 
-그룹 촬영에서 기분 차이로 발생하는 촬영 불안정과 추가 체력 소모를 줄인다.
+2인 이상 촬영에서 자신과 팀원의 피로 소모를 10% 줄인다. 현재 튜토리얼은 1인 촬영이므로 다인 편성 전에는 발동하지 않는다.
+
+해금: Day 5 이상 그리고 팬 500 이상 또는 업로드 3회 이상. 조건과 수치는 provisional이다.
 
 ## 성장·서사
 

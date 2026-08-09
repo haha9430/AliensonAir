@@ -22,6 +22,7 @@ export function MeetingPanel() {
     <section className="flow-panel meeting-result" data-testid="meeting-result">
       <p className="panel-kicker">MEETING COMPLETE</p><h1>{definition.name}과 한 걸음 가까워졌습니다</h1>
       <div className="result-summary"><strong>{STAT_LABELS[result.growthStat]} +{result.statGain}</strong><span>기분 {result.moodChange >= 0 ? "+" : ""}{result.moodChange}</span><span>자신감 +{result.confidenceChange}</span><span>관계 +{result.relationshipChange}</span><span>집중도 -{result.focusCost}</span></div>
+      {result.modifiers.length ? <ul className="modifier-list" aria-label="미팅 특성 적용 내역">{result.modifiers.map((modifier) => <li key={`${modifier.sourceId}-${modifier.target}`}>{modifier.label}: {modifier.before} → {modifier.after}</li>)}</ul> : null}
       <p>기본 능력치의 성장만 영구 반영되며 기분·자신감·관계는 별도의 컨디션으로 관리됩니다.</p>
       <button className="primary-button" type="button" onClick={confirmResult}>미팅 결과 확인 완료</button>
     </section>

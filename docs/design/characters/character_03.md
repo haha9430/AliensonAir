@@ -4,7 +4,7 @@
 > Reference: `art-source/characters/references/character_03.png`
 
 > 콘텐츠 메타: `nameStatus: provisional` · `balanceStatus: provisional` · `availability: late_game` · `assetKey: character_03`  
-> 초기 수치: 인기 75 · 유머 55 · 카리스마 78 · 최대 체력 65 · 해금 조건 TBD
+> 초기 수치: 인기 75 · 유머 55 · 카리스마 78 · 최대 체력 65 · 해금 조건 provisional
 
 ## 한 줄 소개
 
@@ -40,7 +40,9 @@
 
 ### 고유 특성 초안: 스타 아우라
 
-메인 출연 시 영상의 초기 관심과 팬 유입을 높인다. 제작 품질이 요구 기준보다 낮으면 기분·관계 손실이 커진다.
+인기 기여가 8% 증가하는 대신 촬영 피로가 10% 증가한다. 제작 품질 미달 관계 손실은 후속 품질 기준 시스템에서 연결한다.
+
+해금: Day 12 이상 그리고 팬 2,500 이상 또는 업로드 8회 이상. 조건과 수치는 provisional이다.
 
 ## 성장·서사
 

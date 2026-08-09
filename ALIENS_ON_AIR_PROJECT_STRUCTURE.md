@@ -254,7 +254,7 @@ domain/
 모든 콘텐츠는 사람이 읽는 고정 ID를 사용한다.
 
 ```text
-staff_glim_001
+character_01
 trend_physical_comedy_01
 act_internet_video_01
 facility_meeting_room_01
@@ -464,8 +464,8 @@ art-source/
 권장 이름:
 
 ```text
-staff_glim_portrait_neutral_v01.png
-staff_glim_sprite_idle_01.png
+character_01_portrait_neutral_v01.png
+character_01_sprite_idle_01.png
 bg_office_rental_day_v01.webp
 ui_icon_reputation_v01.png
 sfx_audience_laugh_small_01.ogg
