@@ -1,4 +1,4 @@
-export type ScoutMetric = "day" | "fans" | "uploads" | "hired_staff" | "tutorial_step";
+export type ScoutMetric = "day" | "fans" | "uploads" | "hired_staff";
 export type ScoutOperator = ">=" | ">" | "<=" | "<" | "==";
 
 export type ScoutUnlockCondition =
@@ -17,7 +17,6 @@ export interface ScoutUnlockContext {
   fans: number;
   uploads: number;
   hiredStaff: number;
-  tutorialStep: number;
 }
 
 export interface ScoutProgressItem {

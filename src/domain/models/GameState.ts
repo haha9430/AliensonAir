@@ -1,8 +1,8 @@
 export type AppScreen = "title" | "game";
 export type GameStatus = "not_started" | "running" | "paused";
+export type GameView = "prologue" | "office" | "performance";
 export type HubSystem = "planning" | "filming" | "staff" | "actions" | "shop";
 export type HubPanel =
-  | "scouting"
   | "staff-detail"
   | "personal-meeting"
   | "trend"
@@ -14,18 +14,6 @@ export type HubPanel =
   | "company-summary"
   | "shop"
   | null;
-export type TutorialView =
-  | "prologue"
-  | "scouting"
-  | "staff"
-  | "meeting"
-  | "trends"
-  | "scheduling"
-  | "performance"
-  | "settlement"
-  | "general_scouting"
-  | "facilities"
-  | "office";
 
 import type { FacilityGoal } from "./Facility";
 import type { PerformancePlan, PerformanceResult } from "./Performance";
@@ -61,8 +49,7 @@ export interface GameState {
   completedPerformanceCount: number;
   currentTrendId: string;
   prologue: PrologueState;
-  tutorialStep: number;
-  activeView: TutorialView;
+  activeView: GameView;
   hub: HubNavigationState;
   staffCandidateIds: string[];
   staffRosterIds: string[];
@@ -79,7 +66,6 @@ export interface GameState {
   };
   performancePlan: PerformancePlan | null;
   performanceResult: PerformanceResult | null;
-  unlocks: FeatureUnlocks;
   facilityGoal: FacilityGoal | null;
   saveStatus: "idle" | "saving" | "saved" | "error";
   hydrated: boolean;
@@ -93,12 +79,9 @@ export interface HubNavigationState {
 }
 
 export interface PrologueState {
-  currentScene: number;
-  currentNodeId: string | null;
   completed: boolean;
   skipped: boolean;
-  companyFounded: boolean;
-  startingFundsGranted: boolean;
+  replaying: boolean;
 }
 
 export interface MeetingResult {
@@ -112,25 +95,10 @@ export interface MeetingResult {
   modifiers: ModifierBreakdown[];
 }
 
-export interface FeatureUnlocks {
-  scouting: boolean;
-  staff: boolean;
-  meetings: boolean;
-  trends: boolean;
-  scheduling: boolean;
-  performance: boolean;
-  settlement: boolean;
-  generalScouting: boolean;
-  facilities: boolean;
-}
-
 export const createInitialPrologueState = (): PrologueState => ({
-  currentScene: 1,
-  currentNodeId: "prologue_01_city_news",
   completed: false,
   skipped: false,
-  companyFounded: false,
-  startingFundsGranted: false,
+  replaying: false,
 });
 
 export const createInitialGameState = (): GameState => ({
@@ -154,7 +122,6 @@ export const createInitialGameState = (): GameState => ({
   completedPerformanceCount: 0,
   currentTrendId: "trend_unexpected_reaction_01",
   prologue: createInitialPrologueState(),
-  tutorialStep: 1,
   activeView: "prologue",
   hub: {
     selectedSystem: null,
@@ -162,7 +129,7 @@ export const createInitialGameState = (): GameState => ({
     objectiveCollapsed: true,
     notice: null,
   },
-  staffCandidateIds: ["character_01", "character_04", "character_05"],
+  staffCandidateIds: [],
   staffRosterIds: [],
   staffById: {},
   selectedStaffId: null,
@@ -170,17 +137,6 @@ export const createInitialGameState = (): GameState => ({
   performanceDraft: { performerId: null, actId: null },
   performancePlan: null,
   performanceResult: null,
-  unlocks: {
-    scouting: false,
-    staff: false,
-    meetings: false,
-    trends: false,
-    scheduling: false,
-    performance: false,
-    settlement: false,
-    generalScouting: false,
-    facilities: false,
-  },
   facilityGoal: null,
   saveStatus: "idle",
   hydrated: false,

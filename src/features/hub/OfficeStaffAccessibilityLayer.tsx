@@ -28,6 +28,11 @@ export function OfficeStaffAccessibilityLayer() {
             aria-pressed={staff.selected}
             onFocus={() => gameEvents.emit("office-staff:focus", { staffId: staff.staffId, focused: true })}
             onBlur={() => gameEvents.emit("office-staff:focus", { staffId: staff.staffId, focused: false })}
+            onPointerUp={(event) => {
+              if (event.pointerType !== "touch") return;
+              event.preventDefault();
+              activate();
+            }}
             onKeyDown={(event) => {
               if (event.key !== "Enter" && event.key !== " ") return;
               event.preventDefault();

@@ -1,10 +1,12 @@
 export interface CutsceneSettings {
   textSpeed: number;
   autoAdvance: boolean;
+  flashIntensity: "off" | "low" | "full";
+  crtIntensity: "off" | "low" | "full";
 }
 
 const SETTINGS_KEY = "aliens-on-air:cutscene-settings";
-const DEFAULT_SETTINGS: CutsceneSettings = { textSpeed: 24, autoAdvance: false };
+const DEFAULT_SETTINGS: CutsceneSettings = { textSpeed: 24, autoAdvance: false, flashIntensity: "low", crtIntensity: "low" };
 
 export const loadCutsceneSettings = (): CutsceneSettings => {
   if (typeof localStorage === "undefined") return DEFAULT_SETTINGS;
@@ -15,6 +17,8 @@ export const loadCutsceneSettings = (): CutsceneSettings => {
     return {
       textSpeed: [12, 24, 45].includes(parsed.textSpeed ?? -1) ? parsed.textSpeed! : DEFAULT_SETTINGS.textSpeed,
       autoAdvance: typeof parsed.autoAdvance === "boolean" ? parsed.autoAdvance : DEFAULT_SETTINGS.autoAdvance,
+      flashIntensity: ["off", "low", "full"].includes(parsed.flashIntensity ?? "") ? parsed.flashIntensity! : DEFAULT_SETTINGS.flashIntensity,
+      crtIntensity: ["off", "low", "full"].includes(parsed.crtIntensity ?? "") ? parsed.crtIntensity! : DEFAULT_SETTINGS.crtIntensity,
     };
   } catch {
     return DEFAULT_SETTINGS;

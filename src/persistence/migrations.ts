@@ -1,4 +1,7 @@
-import { saveEnvelopeSchema, saveEnvelopeV1Schema, saveEnvelopeV2Schema, saveEnvelopeV3Schema, saveEnvelopeV4Schema } from "@/schemas/saveSchema";
+import { saveEnvelopeSchema, saveEnvelopeV1Schema, saveEnvelopeV2Schema, saveEnvelopeV3Schema, saveEnvelopeV4Schema, saveEnvelopeV5Schema } from "@/schemas/saveSchema";
+import { staffDefinitions } from "@/content";
+import { ensureFounderRoster } from "@/domain/services/founderBootstrap";
+import type { GameState } from "@/domain/models/GameState";
 
 export const LEGACY_CHARACTER_ID_MAP = {
   staff_glim_001: "character_01",
@@ -167,21 +170,54 @@ const migrateGameStateToV5 = (gameState: Record<string, unknown>) => {
   return { ...migrated, company: { ...company, energy: { current, max } } };
 };
 
+const migrateGameStateToV6 = (gameState: Record<string, unknown>) => {
+  const migrated = migrateGameStateToV5(gameState) as Record<string, unknown>;
+  const legacyPrologue = typeof migrated.prologue === "object" && migrated.prologue !== null
+    ? migrated.prologue as Record<string, unknown>
+    : {};
+  const tutorialStep = Number(migrated.tutorialStep ?? 1);
+  const completed = legacyPrologue.completed === true || tutorialStep >= 2;
+  const legacyView = String(migrated.activeView ?? "office");
+  const activeView = completed ? legacyView === "performance" ? "performance" : "office" : "prologue";
+  const { tutorialStep: _tutorialStep, unlocks: _unlocks, ...withoutTutorial } = migrated;
+  void _tutorialStep;
+  void _unlocks;
+  const v6 = {
+    ...withoutTutorial,
+    activeView,
+    prologue: {
+      completed,
+      skipped: legacyPrologue.skipped === true,
+      replaying: false,
+    },
+  } as GameState;
+  return completed ? ensureFounderRoster(v6, staffDefinitions) : v6;
+};
+
 export const migrateSaveEnvelope = (input: unknown) => {
   const version = typeof input === "object" && input !== null && "version" in input ? input.version : undefined;
 
-  if (version === 5) {
+  if (version === 6) {
     const envelope = input as Record<string, unknown>;
     const gameState = envelope.gameState as Record<string, unknown>;
-    return saveEnvelopeSchema.parse({ ...envelope, gameState: migrateGameStateToV5(gameState) });
+    return saveEnvelopeSchema.parse({ ...envelope, gameState: migrateGameStateToV6(gameState) });
+  }
+
+  if (version === 5) {
+    const legacy = saveEnvelopeV5Schema.parse(input);
+    return saveEnvelopeSchema.parse({
+      ...legacy,
+      version: 6,
+      gameState: migrateGameStateToV6(legacy.gameState),
+    });
   }
 
   if (version === 4) {
     const legacy = saveEnvelopeV4Schema.parse(input);
     return saveEnvelopeSchema.parse({
       ...legacy,
-      version: 5,
-      gameState: migrateGameStateToV5(legacy.gameState),
+      version: 6,
+      gameState: migrateGameStateToV6(legacy.gameState),
     });
   }
 
@@ -189,8 +225,8 @@ export const migrateSaveEnvelope = (input: unknown) => {
     const legacy = saveEnvelopeV3Schema.parse(input);
     return saveEnvelopeSchema.parse({
       ...legacy,
-      version: 5,
-      gameState: migrateGameStateToV5(legacy.gameState),
+      version: 6,
+      gameState: migrateGameStateToV6(legacy.gameState),
     });
   }
 
@@ -198,8 +234,8 @@ export const migrateSaveEnvelope = (input: unknown) => {
     const legacy = saveEnvelopeV2Schema.parse(input);
     return saveEnvelopeSchema.parse({
       ...legacy,
-      version: 5,
-      gameState: migrateGameStateToV5(legacy.gameState),
+      version: 6,
+      gameState: migrateGameStateToV6(legacy.gameState),
     });
   }
 
@@ -208,8 +244,8 @@ export const migrateSaveEnvelope = (input: unknown) => {
   const tutorialStarted = legacy.gameState.tutorialStep >= 2;
   return saveEnvelopeSchema.parse({
     ...legacy,
-    version: 5,
-    gameState: migrateGameStateToV5({
+    version: 6,
+    gameState: migrateGameStateToV6({
       ...legacy.gameState,
       prologue: tutorialStarted
         ? { currentScene: 6, currentNodeId: null, completed: true, skipped: false, companyFounded: true, startingFundsGranted: true }

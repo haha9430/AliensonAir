@@ -1,0 +1,11 @@
+{
+  "id": "character_main",
+  "displayName": "인간 프로듀서",
+  "role": "player_producer",
+  "referenceAssetPath": "art-source/characters/references/character_main.png",
+  "runtimeAssetKey": "character_main_office_pending",
+  "fallbackLabel": "대표",
+  "defaultAnchorId": "producer_owner_default",
+  "planningAnchorId": "producer_planning_default",
+  "shootingAnchorId": "producer_shooting_default"
+}

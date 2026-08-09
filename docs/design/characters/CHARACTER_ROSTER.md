@@ -26,20 +26,20 @@
 
 - 초기 직원: `character_01`, `character_04`, `character_05`
 - 첫 영상 업로드 후 첫 스카우트: `character_02`
-- 첫 튜토리얼 수직 슬라이스에서는 초기 직원과 `character_02`까지 최대 2명을 실제 계약한다.
+- Day 1에는 창립 멤버 3명이 모두 고용되어 있고, 첫 업로드 정산 후 `character_02` 일반 계약이 열린다.
 - 나머지 캐릭터도 조건·계약 데이터에는 등록하지만 날짜 진행과 개인 이벤트 콘텐츠는 후속 작업이다.
 
 ## 콘텐츠 상태
 
 - 모든 캐릭터: `nameStatus: provisional`, `balanceStatus: provisional`
-- `character_01`, `character_04`, `character_05`: `initial_candidate`
+- `character_01`, `character_04`, `character_05`: `founder`
 - `character_02`: `first_scout`
 - `character_06`: Day 5 이상 그리고 팬 500 이상 또는 업로드 3회 이상
 - `character_07`: Day 7 이상 그리고 고용 직원 3명 이상 또는 업로드 5회 이상
 - `character_03`: Day 12 이상 그리고 팬 2,500 이상 또는 업로드 8회 이상
 - 작업명과 종족 표현은 정식 이름·종족명 확정 전 임시 콘텐츠다.
 
-해금 수치, 특성 수치와 계약 비용은 모두 provisional이며 `src/content/scoutUnlocks.json`, `src/content/traits.json`, `src/content/scoutContracts.json`에서 조정한다. Day는 조기 해금을 막는 최소 게이트이고 팬·업로드·직원 확장 중 다른 경로를 선택할 수 있다. 일반 계약 비용은 `02: 5,000 G`, `06: 30,000 G`, `07: 35,000 G`, `03: 75,000 G`이며 선택하지 않은 초기 후보는 각 `15,000 G`로 재등장한다.
+해금 수치, 특성 수치와 계약 비용은 모두 provisional이며 `src/content/scoutUnlocks.json`, `src/content/traits.json`, `src/content/scoutContracts.json`에서 조정한다. Day는 조기 해금을 막는 최소 게이트이고 팬·업로드·직원 확장 중 다른 경로를 선택할 수 있다. 일반 계약 비용은 `02: 5,000 G`, `06: 30,000 G`, `07: 35,000 G`, `03: 75,000 G`이다. 창립 멤버는 계약 데이터에 포함하지 않는다.
 
 ## 공통 설계 원칙
 

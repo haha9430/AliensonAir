@@ -14,7 +14,7 @@ const availabilityLabel = {
   first_scout: "첫 일반 스카우트",
   mid_game: "중반 후보",
   late_game: "후반 후보",
-  initial_candidate: "초기 후보 재등장",
+  founder: "창립 멤버",
 } as const;
 
 const number = new Intl.NumberFormat("ko-KR");
@@ -46,7 +46,7 @@ export function GeneralScoutingPanel() {
   }), []);
   const pendingDefinition = staffDefinitions.find((item) => item.id === pendingCharacterId) ?? null;
   const pendingContract = pendingCharacterId
-    ? getScoutContract(scoutContractDefinitions, pendingCharacterId, "standard")
+    ? getScoutContract(scoutContractDefinitions, pendingCharacterId)
     : null;
 
   useEffect(() => {
@@ -67,7 +67,7 @@ export function GeneralScoutingPanel() {
   const confirmContract = () => {
     if (!pendingCharacterId || submittingRef.current) return;
     submittingRef.current = true;
-    const nextResult = recruitStaff(pendingCharacterId, "standard");
+    const nextResult = recruitStaff(pendingCharacterId);
     setResult(nextResult);
   };
 
@@ -92,9 +92,9 @@ export function GeneralScoutingPanel() {
       </dl>
       <div className="scout-roster">
         {roster.map(({ definition, evaluation, hired }) => {
-          const contract = getScoutContract(scoutContractDefinitions, definition.id, "standard");
-          const check = checkRecruitment(gameState, definition.id, "standard", dependencies);
-          const locked = check.reasons.includes("locked") || check.reasons.includes("tutorial_restricted");
+          const contract = getScoutContract(scoutContractDefinitions, definition.id);
+          const check = checkRecruitment(gameState, definition.id, dependencies);
+          const locked = check.reasons.includes("locked");
           const insufficient = check.reasons.includes("insufficient_funds");
           const invalid = check.reasons.includes("invalid_character") || check.reasons.includes("invalid_contract");
           const status = hired
@@ -182,7 +182,7 @@ export function GeneralScoutingPanel() {
           );
         })}
       </div>
-      <p className="fine-print">초기 선택에서 제외된 두 후보는 튜토리얼 이후 15,000 G의 일반 계약 후보로 다시 등장합니다. 비용은 조정 중입니다.</p>
+      <p className="fine-print">창립 멤버는 계약 대상에서 제외됩니다. 표시된 일반 계약 비용과 해금 수치는 조정 중입니다.</p>
 
       {pendingDefinition && pendingContract ? (
         <div className="recruitment-dialog-backdrop">

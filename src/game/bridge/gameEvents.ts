@@ -1,6 +1,7 @@
 import type { HubPanel, HubSystem } from "@/domain/models/GameState";
 import type { OfficeZoneId, OfficeZoneTarget } from "@/content/officeZones";
 import type { OfficeStaffPlacement } from "@/domain/models/OfficeStaff";
+import type { ProtagonistActivity, ProtagonistAnchorDefinition } from "@/content/protagonistPresentation";
 
 export interface OfficeZoneSyncState {
   selectedSystem: HubSystem | null;
@@ -26,6 +27,9 @@ export type GameEventMap = {
   "office-staff:select": { staffId: string; source: "office-actor" };
   "office-staff:layout-sync": { placements: readonly OfficeStaffPlacement[] };
   "office-staff:rest": { staffId: string; staminaRecovered: number };
+  "office-protagonist:sync": { activity: ProtagonistActivity; anchor: ProtagonistAnchorDefinition };
+  "office-protagonist:focus": { focused: boolean };
+  "office-protagonist:select": { source: "office-actor" | "accessibility" };
 };
 
 type GameEventName = keyof GameEventMap;

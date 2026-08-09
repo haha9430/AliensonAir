@@ -2,7 +2,9 @@
 
 외계인 직원과 한 사무실에서 생활하며 영상 콘텐츠를 제작하는 캐릭터 중심 경영 시뮬레이션 웹 게임이다.
 
-공식 캐릭터 콘텐츠는 `character_01`부터 `character_07`까지 7명으로 구성한다. 신규 게임의 첫 후보는 `character_01`, `character_04`, `character_05`이며 첫 일반 스카우트 후보는 `character_02`다. 현재 이름과 초기 밸런스는 모두 provisional이다.
+공식 캐릭터 콘텐츠는 `character_01`부터 `character_07`까지 7명으로 구성한다. 신규 게임은 16컷 프롤로그 뒤 `character_01`, `character_04`, `character_05`가 모두 창립 멤버로 합류한 Office Hub Day 1에서 시작한다. 첫 업로드 정산 후 첫 일반 스카우트 후보 `character_02`가 열린다. 현재 이름과 초기 밸런스는 모두 provisional이다.
+
+인간 주인공 `character_main`은 직원이 아니라 플레이어 대리인이다. Office Hub에서 별도 fallback 엔티티와 접근성 경로를 사용하며 직원 로스터·능력치·고용 한도에 포함하지 않는다.
 
 캐릭터 특성, 중·후반 스카우트 해금 조건, provisional 계약 비용과 휴식 행동은 각각 `src/content/traits.json`, `src/content/scoutUnlocks.json`, `src/content/scoutContracts.json`, `src/content/staffActions.json`에서 관리한다. 계산식은 공용 도메인 서비스가 적용하며 UI는 modifier breakdown, 해금 진행도와 행동 가능 사유를 표시한다. 휴식은 회사 에너지 5로 기본 체력 20을 즉시 회복한다.
 

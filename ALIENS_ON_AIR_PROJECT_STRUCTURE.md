@@ -69,7 +69,7 @@ aliens-on-air/
 │  │  ├─ comedyActs.json
 │  │  ├─ facilities.json
 │  │  ├─ events.json
-│  │  ├─ tutorial.json
+│  │  ├─ protagonist.json
 │  │  └─ index.ts
 │  ├─ domain/
 │  │  ├─ models/
@@ -249,7 +249,8 @@ domain/
 | `comedyActs.json` | 코너 조건, 소요 시간, 출연 인원, 기본 성과 |
 | `facilities.json` | 시설 가격, 단계, 효과, 해금 조건 |
 | `events.json` | 스토리·직원·공연 이벤트의 조건과 선택 결과 |
-| `tutorial.json` | 컷신 이후 허브 튜토리얼 단계와 대상 메뉴·해금·안내 |
+| `prologueCutscene.json` | 16컷 프롤로그 순서, 대사, 등장 키와 fallback 연출 |
+| `protagonist.json` | 직원과 분리된 인간 주인공 프레젠테이션 메타데이터 |
 | `scoutContracts.json` | 초기 무료 계약과 일반 스카우트의 provisional 계약 비용·유형 |
 | `staffActions.json` | 회사 에너지를 소비하는 즉시 직원 행동의 provisional 비용·기본 효과 |
 
@@ -285,7 +286,7 @@ store/
 - `selectors.ts`: 화면이 필요한 상태만 구독하도록 선택자 제공
 - 게임 진행 상태와 일시적인 UI 상태를 구분
 - 현재 선택 시스템, 열린 패널, 탭, 목표 패널과 모바일 메뉴는 UI 상태로 관리
-- 날짜, 시즌, 자금, 직원, 트렌드, 편성, 팬·평판, 시설, 해금과 튜토리얼 단계는 게임 진행 상태로 관리
+- 날짜, 시즌, 자금, 직원, 트렌드, 편성, 팬·평판, 시설과 실제 해금 조건은 게임 진행 상태로 관리
 - 메뉴·패널 탐색은 UI 상태만 바꾸고 스카우트·미팅·편성·촬영·시설·일정 확정만 게임 진행 상태를 변경
 - Phaser는 Zustand 액션을 호출하고 결과만 시각화
 - React 컴포넌트 안에 자금·성장·공연 계산 로직을 작성하지 않음
@@ -309,7 +310,7 @@ features/staff/
 | 기능 | 화면 |
 |---|---|
 | `dashboard` | `OfficeHub`, 날짜·자금 상태 바, 목표 패널, 시스템 메뉴와 회사 현황 |
-| `scouting` | 후보 3명 비교 및 직원 선택 |
+| `scouting` | 첫 업로드 후 일반 후보의 해금, 비교와 계약 |
 | `staff` | 능력치, 상태, 특성, 관계, 성장 투자 |
 | `meetings` | 개인 미팅과 선택 이벤트 |
 | `trends` | 시즌 트렌드와 능력치 상호작용 설명 |
@@ -317,8 +318,7 @@ features/staff/
 | `performance` | 공연 진행 중 React 오버레이와 선택 이벤트 |
 | `settlement` | 수익, 평판, 팬, 경험치, 피로도 정산 |
 | `facilities` | 시설 구매, 업그레이드와 효과 확인 |
-| `story` | 프롤로그, 대화, 선택지와 이벤트 기록 |
-| `tutorial` | 허브 목표 표시, 메뉴 강조와 단계별 해금 처리 |
+| `story` | 16컷 프롤로그, 대화, 완료·건너뛰기·다시 보기 처리 |
 | `settings` | 음량, UI 배율, 접근성 및 저장 관리 |
 
 ## 9. `src/game`: Phaser 장면과 연출
@@ -354,9 +354,9 @@ game/
 장면별 책임:
 
 - `BootScene`: 캔버스와 최소 설정 초기화
-- `PreloadScene`: 공통 UI, 튜토리얼 필수 리소스 우선 로드
+- `PreloadScene`: Office Hub와 공통 런타임 리소스 우선 로드
 - `OfficeScene`: 직원 배치와 사무실 행동 연출
-- `InternetVideoScene`: 첫 튜토리얼 공연인 인터넷 영상 촬영
+- `InternetVideoScene`: 일반 규칙을 사용하는 인터넷 영상 촬영
 - `LivePerformanceScene`: 실시간 선택 이벤트가 있는 라이브 공연
 - `BroadcastScene`: 방송형 공연과 특수 연출
 
@@ -541,7 +541,7 @@ src/
 ├─ content/
 │  ├─ staff.json
 │  ├─ trends.json
-│  └─ tutorial.json
+│  └─ protagonist.json
 ├─ domain/
 │  ├─ models/GameState.ts
 │  └─ systems/performanceSystem.ts

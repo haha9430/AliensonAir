@@ -1,314 +1,201 @@
 {
-  "id": "cutscene_prologue_company_founding_01",
-  "firstNodeId": "prologue_01_city_news",
+  "id": "prologue_founders_16_cut",
+  "firstCutId": "prologue_cut_01_earth",
   "startingFunds": 5000,
-  "finalMessage": "외계인 코미디 제작사 — 외코클, 영업 시작!",
-  "nodes": [
+  "finalMessage": "Aliens on Air — 지금, 방송을 시작합니다.",
+  "cuts": [
     {
-      "id": "prologue_01_city_news",
-      "sceneNumber": 1,
-      "sceneTitle": "외계인이 이웃이 된 지구",
-      "backgroundKey": "bg_earth_city_mixed_commute_placeholder",
+      "id": "prologue_cut_01_earth",
+      "cutNumber": 1,
+      "backgroundKey": "bg_prologue_earth_fallback",
       "characters": [],
-      "speaker": "도시 뉴스",
-      "text": "가까운 미래의 지구. 외계인 관광객과 유학생, 근로자와 사업가는 이제 어느 거리에서나 만날 수 있는 이웃이 되었다.",
-      "transition": "fade",
-      "audioKey": "bgm_city_retro_morning_placeholder",
-      "nextNodeId": "prologue_01_street_everyday"
-    },
-    {
-      "id": "prologue_01_street_everyday",
-      "sceneNumber": 1,
-      "sceneTitle": "외계인이 이웃이 된 지구",
-      "backgroundKey": "bg_earth_city_crosswalk_placeholder",
-      "characters": [
-        { "id": "human_commuter", "poseKey": "commute", "position": "left" },
-        { "id": "alien_student", "poseKey": "map_confused", "position": "center" },
-        { "id": "alien_businessperson", "poseKey": "phone_call", "position": "right" }
-      ],
-      "text": "출근길 횡단보도에는 서로 다른 중력 감각으로 보폭을 맞추는 이웃들이 섞여 걷고, 골목 상점에서는 인간과 외계인이 같은 줄에 선다.",
-      "transition": "slide",
-      "audioKey": "sfx_city_crosswalk_placeholder",
-      "nextNodeId": "prologue_01_culture_gap"
-    },
-    {
-      "id": "prologue_01_culture_gap",
-      "sceneNumber": 1,
-      "sceneTitle": "외계인이 이웃이 된 지구",
-      "backgroundKey": "bg_earth_city_cafe_placeholder",
-      "characters": [
-        { "id": "human_neighbor", "poseKey": "awkward_smile", "position": "left" },
-        { "id": "alien_neighbor", "poseKey": "literal_greeting", "position": "right" }
-      ],
       "speaker": "내레이션",
-      "text": "하지만 함께 산다는 것이 곧 서로를 완전히 이해한다는 뜻은 아니었다. 인사 한마디와 웃음의 타이밍에도 작은 엇갈림은 남아 있었다.",
-      "transition": "cut",
-      "audioKey": "sfx_cafe_murmur_placeholder",
-      "nextNodeId": "prologue_02_sales_greeting"
-    },
-    {
-      "id": "prologue_02_sales_greeting",
-      "sceneNumber": 2,
-      "sceneTitle": "평범한 영업 사원",
-      "backgroundKey": "bg_sales_meeting_room_placeholder",
-      "characters": [
-        { "id": "protagonist", "poseKey": "species_greeting", "position": "left" },
-        { "id": "alien_client", "poseKey": "formal_greeting", "position": "right" }
-      ],
-      "speaker": "외계인 고객",
-      "text": "우리 종족의 계약 인사는 눈을 세 번 감고, 마지막 악수는 하지 않습니다. 기억하고 계셨군요.",
-      "portraitKey": "portrait_alien_client_neutral_placeholder",
+      "text": "전 우주에서 가장 재미있는 행성으로 알려진 곳, 지구.",
+      "mood": "hopeful",
+      "colorKey": "earth_bright",
       "transition": "fade",
-      "audioKey": "bgm_office_routine_placeholder",
-      "nextNodeId": "prologue_02_translator_problem"
+      "nextCutId": "prologue_cut_02_arrival"
     },
     {
-      "id": "prologue_02_translator_problem",
-      "sceneNumber": 2,
-      "sceneTitle": "평범한 영업 사원",
-      "backgroundKey": "bg_sales_meeting_room_placeholder",
-      "characters": [
-        { "id": "protagonist", "poseKey": "improvise", "position": "left" },
-        { "id": "alien_client", "poseKey": "surprised", "position": "right" }
-      ],
-      "speaker": "주인공",
-      "text": "번역기가 ‘납품’을 ‘행성 이주’로 옮겼네요. 이 표를 보시면 오늘 필요한 물량만 정확히 설명드릴 수 있습니다.",
-      "portraitKey": "portrait_protagonist_sales_smile_placeholder",
-      "transition": "cut",
-      "audioKey": "sfx_translator_error_placeholder",
-      "nextNodeId": "prologue_02_late_office"
-    },
-    {
-      "id": "prologue_02_late_office",
-      "sceneNumber": 2,
-      "sceneTitle": "평범한 영업 사원",
-      "backgroundKey": "bg_sales_office_night_placeholder",
-      "characters": [
-        { "id": "protagonist", "poseKey": "tired_at_desk", "position": "center" }
-      ],
+      "id": "prologue_cut_02_arrival",
+      "cutNumber": 2,
+      "backgroundKey": "bg_prologue_city_arrival_fallback",
+      "characters": ["founder_alien_a", "founder_alien_b", "founder_alien_c"],
       "speaker": "내레이션",
-      "text": "사람과 분위기를 읽는 순발력으로 상담은 늘 잘 마무리됐다. 하지만 같은 문제를 해결하고 같은 야근을 반복할수록 마음은 조금씩 닳아 갔다.",
+      "text": "웃음을 찾아 세 명의 외계인이 지구에 도착했다.",
+      "mood": "curious",
+      "colorKey": "city_night",
       "transition": "slide",
-      "audioKey": "sfx_office_clock_placeholder",
-      "nextNodeId": "prologue_03_comedy_video"
+      "nextCutId": "prologue_cut_03_silent_home"
     },
     {
-      "id": "prologue_03_comedy_video",
-      "sceneNumber": 3,
-      "sceneTitle": "가슴속에 남은 무대",
-      "backgroundKey": "bg_home_room_night_placeholder",
-      "characters": [
-        { "id": "protagonist", "poseKey": "watching_comedy", "position": "center" }
-      ],
-      "speaker": "주인공",
-      "text": "같은 이야기인데도 저 한 박자 때문에 전부 웃네… 역시 타이밍인가.",
-      "portraitKey": "portrait_protagonist_soft_smile_placeholder",
-      "transition": "fade",
-      "audioKey": "sfx_laptop_laughter_placeholder",
-      "nextNodeId": "prologue_03_old_notebook"
-    },
-    {
-      "id": "prologue_03_old_notebook",
-      "sceneNumber": 3,
-      "sceneTitle": "가슴속에 남은 무대",
-      "backgroundKey": "bg_home_desk_notebook_placeholder",
-      "characters": [
-        { "id": "protagonist", "poseKey": "writing_notebook", "position": "right" }
-      ],
-      "text": "서랍 깊숙이 넣어 둔 코미디 노트에는 오래전 포기한 무대와 오늘 새로 떠오른 아이디어가 같은 글씨로 이어졌다.",
-      "transition": "cut",
-      "audioKey": "sfx_pencil_note_placeholder",
-      "nextNodeId": "prologue_03_past_choice"
-    },
-    {
-      "id": "prologue_03_past_choice",
-      "sceneNumber": 3,
-      "sceneTitle": "가슴속에 남은 무대",
-      "backgroundKey": "bg_home_bills_and_notebook_placeholder",
-      "characters": [
-        { "id": "protagonist", "poseKey": "holding_old_audition_flyer", "position": "center" }
-      ],
+      "id": "prologue_cut_03_silent_home",
+      "cutNumber": 3,
+      "backgroundKey": "bg_prologue_silent_home_fallback",
+      "characters": ["founder_alien_a", "founder_alien_b", "founder_alien_c"],
       "speaker": "내레이션",
-      "text": "생활비와 불확실한 내일 앞에서 코미디언의 꿈을 접었지만, 웃음을 만들고 싶다는 마음까지 사라진 것은 아니었다.",
-      "transition": "slide",
-      "audioKey": "bgm_dream_theme_placeholder",
-      "nextNodeId": "prologue_04_gravity_montage"
-    },
-    {
-      "id": "prologue_04_gravity_montage",
-      "sceneNumber": 4,
-      "sceneTitle": "외계인에게서 발견한 가능성",
-      "backgroundKey": "bg_earth_office_lobby_placeholder",
-      "characters": [
-        { "id": "gravity_alien", "poseKey": "exaggerated_step", "position": "center" },
-        { "id": "protagonist", "poseKey": "observing", "position": "right" }
-      ],
-      "text": "어느 날, 지구의 중력을 가볍게 느끼는 고객이 작은 턱을 넘다가 무대 위 배우처럼 과장된 동작으로 착지했다.",
-      "transition": "fade",
-      "audioKey": "sfx_comedy_boing_placeholder",
-      "nextNodeId": "prologue_04_many_arms_montage"
-    },
-    {
-      "id": "prologue_04_many_arms_montage",
-      "sceneNumber": 4,
-      "sceneTitle": "외계인에게서 발견한 가능성",
-      "backgroundKey": "bg_earth_food_court_placeholder",
-      "characters": [
-        { "id": "multiarm_alien", "poseKey": "solo_roleplay", "position": "center" }
-      ],
-      "speaker": "여러 팔의 외계인",
-      "text": "이 손은 손님, 이 손은 점원, 그리고 이 손은 결제를 거부하는 단말기입니다. 혼자서도 회의가 가능하죠.",
-      "portraitKey": "portrait_multiarm_alien_proud_placeholder",
-      "transition": "slide",
-      "audioKey": "sfx_quick_roleplay_placeholder",
-      "nextNodeId": "prologue_04_literal_montage"
-    },
-    {
-      "id": "prologue_04_literal_montage",
-      "sceneNumber": 4,
-      "sceneTitle": "외계인에게서 발견한 가능성",
-      "backgroundKey": "bg_earth_client_hallway_placeholder",
-      "characters": [
-        { "id": "serious_alien", "poseKey": "literal_response", "position": "left" },
-        { "id": "protagonist", "poseKey": "holding_laughter", "position": "right" }
-      ],
-      "speaker": "진지한 외계인",
-      "text": "‘발이 넓다’면 의료 검사를 권합니다. 인맥의 크기를 신체 면적으로 표현하는 이유는 아직도 이해하기 어렵습니다.",
-      "portraitKey": "portrait_serious_alien_neutral_placeholder",
+      "text": "그들의 고향에서는 오랫동안 누구도 웃지 않았다.",
+      "mood": "somber",
+      "colorKey": "home_gray",
       "transition": "cut",
-      "audioKey": "sfx_deadpan_beat_placeholder",
-      "nextNodeId": "prologue_04_realization"
+      "nextCutId": "prologue_cut_04_comedy_lost"
     },
     {
-      "id": "prologue_04_realization",
-      "sceneNumber": 4,
-      "sceneTitle": "외계인에게서 발견한 가능성",
-      "backgroundKey": "bg_earth_bus_stop_evening_placeholder",
-      "characters": [
-        { "id": "protagonist", "poseKey": "idea_notebook", "position": "center" }
-      ],
-      "speaker": "주인공",
-      "text": "신기한 구경거리로 끝낼 일이 아니야. 각자의 재능을 제대로 무대에 올린다면 인간과 외계인이 같은 순간에 웃을 수 있어.",
-      "portraitKey": "portrait_protagonist_inspired_placeholder",
-      "transition": "fade",
-      "audioKey": "bgm_idea_spark_placeholder",
-      "nextNodeId": "prologue_05_budget"
-    },
-    {
-      "id": "prologue_05_budget",
-      "sceneNumber": 5,
-      "sceneTitle": "사직서",
-      "backgroundKey": "bg_home_budget_table_placeholder",
-      "characters": [
-        { "id": "protagonist", "poseKey": "calculating_risk", "position": "center" }
-      ],
-      "text": "임대료, 중고 장비, 석 달의 생활비. 계산기를 몇 번이나 두드려도 창업이 안전하다는 답은 나오지 않았다.",
-      "transition": "fade",
-      "audioKey": "sfx_calculator_placeholder",
-      "nextNodeId": "prologue_05_warning"
-    },
-    {
-      "id": "prologue_05_warning",
-      "sceneNumber": 5,
-      "sceneTitle": "사직서",
-      "backgroundKey": "bg_office_break_room_placeholder",
-      "characters": [
-        { "id": "coworker", "poseKey": "concerned", "position": "left" },
-        { "id": "protagonist", "poseKey": "resolved", "position": "right" }
-      ],
-      "speaker": "동료",
-      "text": "안정적인 회사를 왜 그만둬? 코미디 제작사는 해 본 적도 없잖아.",
-      "portraitKey": "portrait_coworker_concerned_placeholder",
-      "transition": "cut",
-      "audioKey": "sfx_breakroom_hum_placeholder",
-      "nextNodeId": "prologue_05_resignation"
-    },
-    {
-      "id": "prologue_05_resignation",
-      "sceneNumber": 5,
-      "sceneTitle": "사직서",
-      "backgroundKey": "bg_manager_office_placeholder",
-      "characters": [
-        { "id": "protagonist", "poseKey": "submit_resignation", "position": "left" },
-        { "id": "manager", "poseKey": "receiving_document", "position": "right" }
-      ],
-      "speaker": "주인공",
-      "text": "지금 시작하지 않으면 평생 계산만 하게 될 것 같습니다. 제 사직서입니다.",
-      "portraitKey": "portrait_protagonist_resolved_placeholder",
-      "transition": "slide",
-      "audioKey": "sfx_document_on_desk_placeholder",
-      "nextNodeId": "prologue_05_exit"
-    },
-    {
-      "id": "prologue_05_exit",
-      "sceneNumber": 5,
-      "sceneTitle": "사직서",
-      "backgroundKey": "bg_earth_office_exit_placeholder",
-      "characters": [
-        { "id": "protagonist", "poseKey": "leaving_with_box", "position": "center" }
-      ],
+      "id": "prologue_cut_04_comedy_lost",
+      "cutNumber": 4,
+      "backgroundKey": "bg_prologue_comedy_lost_fallback",
+      "characters": ["founder_alien_a", "founder_alien_b", "founder_alien_c"],
       "speaker": "내레이션",
-      "text": "회사 밖으로 나온 주인공에게 남은 것은 퇴직금, 업무 중 쌓은 외계인 인맥, 그리고 닳은 코미디 노트 한 권이었다.",
+      "text": "농담은 의미 없는 문장이 되었고, 코미디는 사라진 직업이 되었다.",
+      "mood": "somber",
+      "colorKey": "home_gray",
       "transition": "fade",
-      "audioKey": "bgm_new_start_placeholder",
-      "nextNodeId": "prologue_06_empty_office"
+      "nextCutId": "prologue_cut_05_people_tired"
     },
     {
-      "id": "prologue_06_empty_office",
-      "sceneNumber": 6,
-      "sceneTitle": "외코클 개업",
-      "backgroundKey": "bg_office_rental_empty_placeholder",
-      "characters": [
-        { "id": "protagonist", "poseKey": "open_office_door", "position": "center" }
-      ],
-      "speaker": "주인공",
-      "text": "낡았고, 작고, 조명도 하나뿐이지만… 여기가 우리 첫 사무실이다.",
-      "portraitKey": "portrait_protagonist_hopeful_placeholder",
-      "transition": "fade",
-      "audioKey": "sfx_old_door_open_placeholder",
-      "nextNodeId": "prologue_06_setup"
-    },
-    {
-      "id": "prologue_06_setup",
-      "sceneNumber": 6,
-      "sceneTitle": "외코클 개업",
-      "backgroundKey": "bg_office_rental_setup_placeholder",
-      "characters": [
-        { "id": "protagonist", "poseKey": "installing_sign", "position": "right" }
-      ],
-      "text": "중고 책상과 소파, 값싼 조명과 작은 촬영 공간을 직접 채웠다. 문 위에는 서툴게 만든 ‘외코클’ 간판을 달았다.",
-      "transition": "slide",
-      "audioKey": "sfx_sign_click_placeholder",
-      "nextNodeId": "prologue_06_first_plan"
-    },
-    {
-      "id": "prologue_06_first_plan",
-      "sceneNumber": 6,
-      "sceneTitle": "외코클 개업",
-      "backgroundKey": "bg_office_rental_ready_placeholder",
-      "characters": [
-        { "id": "protagonist", "poseKey": "planning_at_desk", "position": "center" }
-      ],
-      "speaker": "주인공",
-      "text": "정식 공연장은 아직 없다. 우선 인터넷 영상과 작은 대관 공연으로 이름을 알리자. 이제 첫 동료를 찾을 차례야.",
-      "portraitKey": "portrait_protagonist_planning_placeholder",
+      "id": "prologue_cut_05_people_tired",
+      "cutNumber": 5,
+      "backgroundKey": "bg_prologue_people_tired_fallback",
+      "characters": ["home_crowd"],
+      "speaker": "내레이션",
+      "text": "웃음이 사라진 뒤, 주민들은 점점 의욕을 잃었다.",
+      "mood": "somber",
+      "colorKey": "home_gray",
       "transition": "cut",
-      "audioKey": "bgm_tiny_office_theme_placeholder",
-      "nextNodeId": "prologue_06_opening_message"
+      "nextCutId": "prologue_cut_06_society_tired"
     },
     {
-      "id": "prologue_06_opening_message",
-      "sceneNumber": 6,
-      "sceneTitle": "외코클 개업",
-      "backgroundKey": "bg_office_rental_onair_placeholder",
-      "characters": [
-        { "id": "protagonist", "poseKey": "company_open", "position": "center" }
-      ],
-      "speaker": "SYSTEM",
-      "text": "외계인 코미디 제작사 — 외코클, 영업 시작!",
+      "id": "prologue_cut_06_society_tired",
+      "cutNumber": 6,
+      "backgroundKey": "bg_prologue_society_tired_fallback",
+      "characters": ["home_crowd"],
+      "speaker": "내레이션",
+      "text": "마침내 사회 전체가 무기력해지기 시작했다.",
+      "mood": "somber",
+      "colorKey": "home_gray",
       "transition": "fade",
-      "audioKey": "sfx_company_open_fanfare_placeholder",
-      "nextNodeId": null
+      "nextCutId": "prologue_cut_07_legend_found"
+    },
+    {
+      "id": "prologue_cut_07_legend_found",
+      "cutNumber": 7,
+      "backgroundKey": "bg_prologue_archive_fallback",
+      "characters": ["founder_alien_a", "founder_alien_b", "founder_alien_c", "character_main_archive"],
+      "speaker": "내레이션",
+      "text": "세 사람은 우주 기록에서 지구의 전설적인 코미디언을 발견했다.",
+      "mood": "hopeful",
+      "colorKey": "signal_blue",
+      "transition": "slide",
+      "nextCutId": "prologue_cut_08_retired_legend"
+    },
+    {
+      "id": "prologue_cut_08_retired_legend",
+      "cutNumber": 8,
+      "backgroundKey": "bg_prologue_retired_room_fallback",
+      "characters": ["character_main"],
+      "speaker": "내레이션",
+      "text": "한때 수많은 사람을 웃겼지만, 그는 지금 무대에서 은퇴한 채 살고 있었다.",
+      "mood": "weary",
+      "colorKey": "room_dim",
+      "transition": "fade",
+      "nextCutId": "prologue_cut_09_first_meeting"
+    },
+    {
+      "id": "prologue_cut_09_first_meeting",
+      "cutNumber": 9,
+      "backgroundKey": "bg_prologue_first_meeting_fallback",
+      "characters": ["founder_alien_a", "founder_alien_b", "founder_alien_c", "character_main"],
+      "speaker": "내레이션",
+      "text": "세 외계인은 마침내 은퇴한 코미디언을 찾아갔다.",
+      "mood": "awkward",
+      "colorKey": "room_dim",
+      "transition": "cut",
+      "nextCutId": "prologue_cut_10_request"
+    },
+    {
+      "id": "prologue_cut_10_request",
+      "cutNumber": 10,
+      "backgroundKey": "bg_prologue_request_fallback",
+      "characters": ["founder_alien_a", "founder_alien_b", "founder_alien_c", "character_main"],
+      "speaker": "창립 외계인 3인방",
+      "text": "인간을 웃기는 방법을 가르쳐 주세요.",
+      "mood": "awkward",
+      "colorKey": "room_warm",
+      "transition": "cut",
+      "nextCutId": "prologue_cut_11_first_show"
+    },
+    {
+      "id": "prologue_cut_11_first_show",
+      "cutNumber": 11,
+      "backgroundKey": "bg_prologue_first_show_fallback",
+      "characters": ["founder_alien_a", "founder_alien_b", "founder_alien_c"],
+      "speaker": "내레이션",
+      "text": "처참한 공연이었다. 그런데도 몇 초쯤은, 이상하게 눈을 뗄 수 없었다.",
+      "mood": "comic",
+      "colorKey": "stage_warm",
+      "transition": "slide",
+      "nextCutId": "prologue_cut_12_producer"
+    },
+    {
+      "id": "prologue_cut_12_producer",
+      "cutNumber": 12,
+      "backgroundKey": "bg_prologue_decision_fallback",
+      "characters": ["character_main"],
+      "speaker": "인간 프로듀서",
+      "text": "웃기는 법을 가르치는 건 무리야. 대신, 제대로 무대에 올려 보자.",
+      "mood": "determined",
+      "colorKey": "room_warm",
+      "transition": "cut",
+      "nextCutId": "prologue_cut_13_founding"
+    },
+    {
+      "id": "prologue_cut_13_founding",
+      "cutNumber": 13,
+      "backgroundKey": "bg_prologue_founding_fallback",
+      "characters": ["character_main", "founder_alien_a", "founder_alien_b", "founder_alien_c"],
+      "speaker": "내레이션",
+      "text": "네 사람은 작은 코미디 제작사, Aliens on Air를 설립했다.",
+      "mood": "hopeful",
+      "colorKey": "founding_warm",
+      "transition": "fade",
+      "nextCutId": "prologue_cut_14_planning"
+    },
+    {
+      "id": "prologue_cut_14_planning",
+      "cutNumber": 14,
+      "backgroundKey": "bg_prologue_planning_fallback",
+      "characters": ["character_main", "founder_team"],
+      "speaker": "내레이션",
+      "text": "이제 당신은 인간 프로듀서가 되어, 웃음을 이해하지 못하는 외계인들과 기획을 시작한다.",
+      "mood": "focused",
+      "colorKey": "office_warm",
+      "transition": "slide",
+      "nextCutId": "prologue_cut_15_on_stage"
+    },
+    {
+      "id": "prologue_cut_15_on_stage",
+      "cutNumber": 15,
+      "backgroundKey": "bg_prologue_on_stage_fallback",
+      "characters": ["character_main", "founder_team"],
+      "speaker": "내레이션",
+      "text": "그들의 이상한 능력과 성격을 코미디 재능으로 바꾸는 일이 시작된다.",
+      "mood": "triumphant",
+      "colorKey": "stage_vivid",
+      "transition": "fade",
+      "nextCutId": "prologue_cut_16_title"
+    },
+    {
+      "id": "prologue_cut_16_title",
+      "cutNumber": 16,
+      "backgroundKey": "bg_prologue_title_fallback",
+      "characters": [],
+      "speaker": "내레이션",
+      "text": "작은 지하 공연장에서 시작해, 전 우주에서 가장 유명한 코미디 회사를 만들어라.",
+      "mood": "triumphant",
+      "colorKey": "title_neon",
+      "transition": "fade",
+      "nextCutId": null,
+      "startPrompt": true
     }
   ]
 }

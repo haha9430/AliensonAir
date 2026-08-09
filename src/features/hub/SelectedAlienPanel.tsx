@@ -23,7 +23,6 @@ export function SelectedAlienPanel() {
   const restReleaseTimerRef = useRef<number | null>(null);
   const staffId = useGameStore((state) => state.selectedStaffId);
   const runtime = useGameStore((state) => staffId ? state.staffById[staffId] : undefined);
-  const meetingsUnlocked = useGameStore((state) => state.unlocks.meetings);
   const openPanel = useGameStore((state) => state.openHubPanel);
   const restStaff = useGameStore((state) => state.restStaff);
   const companyEnergy = useGameStore((state) => state.company.energy);
@@ -78,7 +77,7 @@ export function SelectedAlienPanel() {
             <p className="selected-alien-todo">체력은 최대 체력에서 누적 피로를 차감해 표시합니다.</p>
             <div className="selected-alien-actions">
               <button type="button" onClick={() => openPanel("staff-detail")}>상세 정보</button>
-              <button type="button" disabled={!meetingsUnlocked} onClick={() => openPanel("personal-meeting")}>{meetingsUnlocked ? "개인 미팅" : "행동 준비 중"}</button>
+              <button type="button" onClick={() => openPanel("personal-meeting")}>개인 미팅</button>
               <button
                 type="button"
                 className="selected-alien-rest"
