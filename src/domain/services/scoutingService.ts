@@ -140,14 +140,13 @@ export const getGeneralScoutingRoster = (
 ): ScoutingRosterEntry[] => {
   const rules = new Map(unlockDefinitions.map((definition) => [definition.characterId, definition]));
   return definitions
-    .filter((definition) => definition.availability !== "initial_candidate")
     .map((definition) => ({
       definition,
       evaluation: evaluateScoutUnlock(rules.get(definition.id)?.condition, context),
       hired: hiredIds.includes(definition.id),
     }))
     .sort((left, right) => {
-      const order = { first_scout: 0, mid_game: 1, late_game: 2, initial_candidate: 3 } as const;
+      const order = { first_scout: 0, initial_candidate: 1, mid_game: 2, late_game: 3 } as const;
       return order[left.definition.availability] - order[right.definition.availability]
         || left.definition.id.localeCompare(right.definition.id);
     });

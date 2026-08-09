@@ -12,7 +12,7 @@ test("800px 이상 모바일 가로에서 전체 튜토리얼을 탭으로 완�
   await expect(page.getByRole("button", { name: "목표 보기" })).toBeVisible();
   await expect(page.getByRole("button", { name: "선택 외계인" })).toBeVisible();
   await systemMenu.getByRole("button", { name: /^외계인 / }).click();
-  await page.getByRole("button", { name: "선택: 헤드폰 젤리형" }).click();
+  await page.getByRole("button", { name: "첫 직원으로 선택: 헤드폰 젤리형" }).click();
   const officeStaff = page.getByRole("button", { name: "헤드폰 젤리형, 대기 중, 선택" });
   await expect(officeStaff).toBeVisible();
   await officeStaff.press("Space");
@@ -41,7 +41,13 @@ test("800px 이상 모바일 가로에서 전체 튜토리얼을 탭으로 완�
   await systemMenu.getByRole("button", { name: /^외계인 / }).click();
   await expect(page.getByTestId("general-scouting-panel")).toContainText("꽃 식물형");
   await expect(page.locator('[data-character-id="character_03"]')).toHaveAttribute("data-unlocked", "false");
-  await page.getByRole("button", { name: "해금 안내 확인 완료" }).click();
+  await page.locator('[data-character-id="character_02"]').getByRole("button", { name: "계약하기" }).click();
+  await expect(page.getByRole("dialog", { name: "꽃 식물형 계약 확인" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "취소" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "계약 확정" })).toBeVisible();
+  await page.getByRole("button", { name: "계약 확정" }).click();
+  await page.getByRole("button", { name: "사무실에서 새 직원 확인" }).click();
+  await expect(page.getByRole("button", { name: /꽃 식물형, 대기 중, 선택/ })).toBeVisible();
   await systemMenu.getByRole("button", { name: /행동/ }).click();
   await expect(page.getByTestId("facility-goal-panel")).toBeVisible();
   await expect(page.getByText("기기를 가로로 돌려주세요")).toBeHidden();

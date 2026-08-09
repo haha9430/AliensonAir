@@ -49,7 +49,7 @@ test("최종 HUD 메뉴, 내 책상, 상점과 선택 외계인 패널이 연결
   await page.getByRole("button", { name: "패널 닫기" }).click();
 
   await menu.getByRole("button", { name: /^외계인 / }).click();
-  await page.getByRole("button", { name: "선택: 외눈 마술사형" }).click();
+  await page.getByRole("button", { name: "첫 직원으로 선택: 외눈 마술사형" }).click();
   const selectedAlien = page.getByTestId("selected-alien-panel");
   const staffShortcut = page.getByRole("button", { name: "외눈 마술사형, 대기 중, 선택" });
   await expect(staffShortcut).toBeVisible();

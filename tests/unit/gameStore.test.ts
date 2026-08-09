@@ -59,6 +59,40 @@ describe("gameStore", () => {
     expect(useGameStore.getState().selectedStaffId).toBe("character_04");
   });
 
+  it("일반 계약 성공 시 자금·로스터·선택 직원을 한 번만 갱신한다", () => {
+    const initial = createInitialGameState();
+    useGameStore.setState({
+      ...initial,
+      screen: "game",
+      status: "running",
+      tutorialStep: 9,
+      company: { ...initial.company, money: 10_000 },
+      completedPerformanceCount: 1,
+      staffRosterIds: ["character_01"],
+      staffById: {
+        character_01: {
+          id: "character_01",
+          baseStats: { popularity: 55, humor: 50, charisma: 72 },
+          maxStamina: 70,
+          condition: { mood: 50, fatigue: 0, confidence: 50, relationship: 10, focus: 3 },
+          experience: 0,
+        },
+      },
+      selectedStaffId: "character_01",
+      unlocks: { ...initial.unlocks, scouting: true, staff: true, generalScouting: true },
+    });
+
+    const first = useGameStore.getState().recruitStaff("character_02");
+    const second = useGameStore.getState().recruitStaff("character_02");
+    expect(first).toMatchObject({ success: true, paidCost: 5_000, remainingFunds: 5_000 });
+    expect(second).toMatchObject({ success: false, reason: "already_hired" });
+    expect(useGameStore.getState().company.money).toBe(5_000);
+    expect(useGameStore.getState().staffRosterIds).toEqual(["character_01", "character_02"]);
+    expect(useGameStore.getState().selectedStaffId).toBe("character_02");
+    useGameStore.getState().selectScheduleStaff("character_02");
+    expect(useGameStore.getState().performanceDraft.performerId).toBe("character_02");
+  });
+
   it("잠긴 메뉴는 패널 대신 잠금 이유를 표시한다", () => {
     useGameStore.getState().startNewGame();
     useGameStore.getState().completePrologue();

@@ -1,0 +1,75 @@
+[
+  {
+    "id": "initial_character_01",
+    "characterId": "character_01",
+    "contractCost": 0,
+    "costStatus": "provisional",
+    "contractType": "initial"
+  },
+  {
+    "id": "initial_character_04",
+    "characterId": "character_04",
+    "contractCost": 0,
+    "costStatus": "provisional",
+    "contractType": "initial"
+  },
+  {
+    "id": "initial_character_05",
+    "characterId": "character_05",
+    "contractCost": 0,
+    "costStatus": "provisional",
+    "contractType": "initial"
+  },
+  {
+    "id": "standard_character_01_return",
+    "characterId": "character_01",
+    "contractCost": 15000,
+    "costStatus": "provisional",
+    "contractType": "standard",
+    "condition": { "type": "tutorial_step", "operator": ">=", "value": 9 }
+  },
+  {
+    "id": "standard_character_02",
+    "characterId": "character_02",
+    "contractCost": 5000,
+    "costStatus": "provisional",
+    "contractType": "standard"
+  },
+  {
+    "id": "standard_character_03",
+    "characterId": "character_03",
+    "contractCost": 75000,
+    "costStatus": "provisional",
+    "contractType": "standard"
+  },
+  {
+    "id": "standard_character_04_return",
+    "characterId": "character_04",
+    "contractCost": 15000,
+    "costStatus": "provisional",
+    "contractType": "standard",
+    "condition": { "type": "tutorial_step", "operator": ">=", "value": 9 }
+  },
+  {
+    "id": "standard_character_05_return",
+    "characterId": "character_05",
+    "contractCost": 15000,
+    "costStatus": "provisional",
+    "contractType": "standard",
+    "condition": { "type": "tutorial_step", "operator": ">=", "value": 9 }
+  },
+  {
+    "id": "standard_character_06",
+    "characterId": "character_06",
+    "contractCost": 30000,
+    "costStatus": "provisional",
+    "contractType": "standard"
+  },
+  {
+    "id": "standard_character_07",
+    "characterId": "character_07",
+    "contractCost": 35000,
+    "costStatus": "provisional",
+    "contractType": "standard"
+  }
+]

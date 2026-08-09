@@ -3,9 +3,11 @@ import { createInitialGameState } from "@/domain/models/GameState";
 import { loadAutosave, saveAutosave } from "@/persistence/saveRepository";
 import { migrateLegacyHubNavigation, migrateSaveEnvelope } from "@/persistence/migrations";
 import { getStaffStamina } from "@/domain/models/Staff";
-import { scoutUnlockDefinitions, staffDefinitions } from "@/content";
+import { scoutContractDefinitions, scoutUnlockDefinitions, staffDefinitions } from "@/content";
 import { createScoutUnlockContext, getGeneralScoutingRoster } from "@/domain/services/scoutingService";
+import { checkRecruitment, recruitCharacter } from "@/domain/services/recruitmentService";
 import type { GameState } from "@/domain/models/GameState";
+import { useGameStore } from "@/store/gameStore";
 
 describe("자동 저장", () => {
   it("저장 후 새로고침에 해당하는 재로드에서도 튜토리얼 단계가 유지된다", async () => {
@@ -163,6 +165,75 @@ describe("자동 저장", () => {
     expect(reloaded?.staffRosterIds).toEqual(["character_01", "custom_unknown"]);
     expect(reloaded?.selectedStaffId).toBe("character_01");
     expect(reloaded?.staffById.character_01.baseStats).toEqual({ popularity: 45, humor: 60, charisma: 40 });
+    const migratedRuntime = {
+      ...initial,
+      ...migrated.gameState,
+      hub: initial.hub,
+      saveStatus: "idle" as const,
+      hydrated: true,
+      tutorialStep: 9,
+      unlocks: { ...migrated.gameState.unlocks, generalScouting: true },
+      company: { ...migrated.gameState.company, money: 100_000 },
+    } as GameState;
+    expect(checkRecruitment(migratedRuntime, "character_01", "standard", {
+      staffDefinitions,
+      unlockDefinitions: scoutUnlockDefinitions,
+      contractDefinitions: scoutContractDefinitions,
+    }).reasons[0]).toBe("already_hired");
+  });
+
+  it("일반 계약 후에도 세이브 v4로 자금·공식 ID·직원 상태를 재로드한다", async () => {
+    const initial = createInitialGameState();
+    const runtime: GameState = {
+      ...initial,
+      screen: "game",
+      status: "running",
+      tutorialStep: 9,
+      completedPerformanceCount: 1,
+      company: { ...initial.company, money: 10_000 },
+      unlocks: { ...initial.unlocks, generalScouting: true },
+      hydrated: true,
+    };
+    const recruited = recruitCharacter(runtime, "character_02", "standard", {
+      staffDefinitions,
+      unlockDefinitions: scoutUnlockDefinitions,
+      contractDefinitions: scoutContractDefinitions,
+    });
+    expect(recruited.result.success).toBe(true);
+    await saveAutosave(recruited.nextState);
+    const loaded = await loadAutosave();
+    expect(loaded?.company.money).toBe(5_000);
+    expect(loaded?.staffRosterIds).toEqual(["character_02"]);
+    expect(loaded?.selectedStaffId).toBe("character_02");
+    expect(loaded?.staffById.character_02.id).toBe("character_02");
+  });
+
+  it("튜토리얼 9단계에 character_02가 이미 고용된 v4 세이브는 계약 완료로 복구한다", async () => {
+    const initial = createInitialGameState();
+    await saveAutosave({
+      ...initial,
+      screen: "game",
+      status: "running",
+      tutorialStep: 9,
+      activeView: "office",
+      staffRosterIds: ["character_02"],
+      staffById: {
+        character_02: {
+          id: "character_02",
+          baseStats: { ...staffDefinitions[1].initialStats },
+          maxStamina: staffDefinitions[1].maxStamina,
+          condition: { mood: 50, fatigue: 0, confidence: 50, relationship: 10, focus: 3 },
+          experience: 0,
+        },
+      },
+      selectedStaffId: "character_02",
+      unlocks: { ...initial.unlocks, generalScouting: true },
+      hydrated: true,
+    });
+    useGameStore.setState(createInitialGameState());
+    await useGameStore.getState().hydrateFromAutosave();
+    expect(useGameStore.getState().tutorialStep).toBe(10);
+    expect(useGameStore.getState().unlocks.facilities).toBe(true);
   });
 
   it("버전 3 세이브의 정산 상태에서 업로드 누적 횟수를 복구한다", () => {
