@@ -13,6 +13,8 @@ describe("초기 콘텐츠", () => {
     expect(initialContent.traits).toHaveLength(7);
     expect(initialContent.traits.every((trait) => trait.effectStatus === "provisional")).toBe(true);
     expect(initialContent.scoutUnlocks.map((rule) => rule.characterId)).toEqual(initialContent.staff.map((staff) => staff.id));
+    expect(initialContent.scoutContracts).toHaveLength(10);
+    expect(initialContent.scoutContracts.every((contract) => contract.costStatus === "provisional")).toBe(true);
     expect(initialContent.trends).toHaveLength(1);
     expect(initialContent.tutorial.steps.map((step) => step.order)).toEqual([
       1, 2, 3, 4, 5, 6, 7, 8, 9, 10,

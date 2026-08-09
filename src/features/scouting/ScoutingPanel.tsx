@@ -21,7 +21,8 @@ export function ScoutingPanel() {
             <StatDisplay base={staff.initialStats} />
             <p className="candidate-stamina">체력 {staff.maxStamina} / {staff.maxStamina}</p>
             <div className="trait-line"><span>특성</span><strong>{staff.traitName}</strong><small>{staff.traitDescription}</small></div>
-            <button className="card-action" type="button" onClick={() => hireStaff(staff.id)}>선택: {staff.name}</button>
+            <p className="candidate-contract">첫 계약 비용 <strong>무료</strong> · 1명만 선택</p>
+            <button className="card-action" type="button" onClick={() => hireStaff(staff.id)}>첫 직원으로 선택: {staff.name}</button>
           </article>
         ))}
       </div>

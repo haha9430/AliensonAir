@@ -473,6 +473,7 @@ button:disabled {
 .selected-alien-trait { display: grid; gap: 3px; padding: 9px; border: 1px solid rgba(82,240,195,.25); border-radius: 10px; background: rgba(82,240,195,.07); }
 .selected-alien-trait span, .selected-alien-trait small { color: var(--color-muted); font-size: .7rem; }
 .scout-context { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 8px; margin: 0 0 12px; }
+.general-scouting-screen .flow-header h1 { white-space: nowrap; }
 .scout-context div { padding: 8px; border: 1px solid var(--color-line); border-radius: 10px; background: rgba(7,19,35,.72); }
 .scout-context dt { color: var(--color-muted); font-size: .68rem; }.scout-context dd { margin: 3px 0 0; font-weight: 900; }
 .scout-roster { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
@@ -486,6 +487,25 @@ button:disabled {
 .scout-roster-card li { display: flex; justify-content: space-between; padding: 5px 7px; border-radius: 7px; background: rgba(255,255,255,.04); color: var(--color-muted); font-size: .68rem; }
 .scout-roster-card li.is-complete { color: var(--color-mint); }
 .scout-trait-preview { display: grid; gap: 3px; }.scout-trait-preview span { color: var(--color-muted); }
+.scout-stats { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 5px; margin: 0; }
+.scout-stats div { padding: 5px; border-radius: 7px; background: rgba(255,255,255,.04); text-align: center; }
+.scout-stats dt { color: var(--color-muted); font-size: .62rem; }.scout-stats dd { margin: 2px 0 0; font-weight: 900; }
+.scout-contract-cost { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 6px; margin: 0; }
+.scout-contract-cost small { margin-left: auto; color: var(--color-gold); font-size: .62rem; }
+.scout-contract-reason { grid-column: 1 / -1; min-height: 2.2em; margin: 0; color: var(--color-muted); font-size: .68rem; }
+.scout-contract-button { grid-column: 1 / -1; min-height: 44px; border: 1px solid rgba(82,240,195,.58); border-radius: 10px; background: rgba(82,240,195,.12); color: var(--color-text); font-weight: 900; }
+.scout-contract-button:disabled { border-color: var(--color-line); background: rgba(255,255,255,.04); color: var(--color-muted); cursor: not-allowed; }
+.candidate-contract { margin: 5px 0; color: var(--color-muted); font-size: .68rem; text-align: center; }.candidate-contract strong { color: var(--color-mint); }
+.recruitment-dialog-backdrop { position: fixed; z-index: 80; inset: 0; display: grid; place-items: center; padding: 20px; background: rgba(2,8,15,.8); backdrop-filter: blur(5px); }
+.recruitment-dialog { width: min(560px,calc(100vw - 32px)); max-height: calc(100vh - 32px); overflow: auto; padding: 22px; border: 1px solid rgba(82,240,195,.62); border-radius: 18px; background: linear-gradient(145deg,#102c3d,#07131f); box-shadow: 0 24px 80px rgba(0,0,0,.55); }
+.recruitment-dialog h2 { margin: 4px 0 8px; }.recruitment-dialog > p { line-height: 1.5; }
+.recruitment-character-summary,.recruitment-result-summary { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 8px; margin: 14px 0; }
+.recruitment-result-summary { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.recruitment-character-summary div,.recruitment-result-summary div,.recruitment-funds div { padding: 9px; border: 1px solid var(--color-line); border-radius: 10px; background: rgba(255,255,255,.04); }
+.recruitment-character-summary dt,.recruitment-result-summary dt,.recruitment-funds dt { color: var(--color-muted); font-size: .68rem; }.recruitment-character-summary dd,.recruitment-result-summary dd,.recruitment-funds dd { margin: 3px 0 0; font-weight: 900; }
+.recruitment-trait { display: grid; gap: 3px; padding: 10px; border-radius: 10px; background: rgba(82,240,195,.08); }.recruitment-trait span,.recruitment-trait small { color: var(--color-muted); }
+.recruitment-funds { display: grid; gap: 6px; margin: 14px 0; }.recruitment-funds div { display: flex; align-items: center; justify-content: space-between; }
+.recruitment-dialog-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }.recruitment-dialog-actions button,.recruitment-dialog > button { min-height: 44px; }
 .trait-line { display: grid; grid-template-columns: auto 1fr; gap: 3px 8px; margin: 12px 0; padding: 10px; border-radius: 9px; background: rgba(140,116,255,.12); }
 .trait-line span { color: #bfb3ff; font-size: .68rem; }
 .trait-line small { grid-column: 1 / -1; color: var(--color-muted); line-height: 1.4; }
@@ -556,6 +576,7 @@ button:disabled {
 .schedule-grid > article, .schedule-summary { padding: 14px; border: 1px solid var(--color-line); border-radius: 12px; background: rgba(16,45,65,.65); }
 .schedule-grid h2 { margin-bottom: 9px; font-size: .9rem; }
 .schedule-staff { display: flex; width: 100%; align-items: center; gap: 10px; padding: 10px; color: var(--color-text); border: 1px solid var(--color-line); border-radius: 10px; background: #0c2033; text-align: left; }
+.schedule-staff-list { display: grid; gap: 6px; max-height: 230px; overflow: auto; }
 .schedule-staff div { flex: 1; }
 .schedule-staff small, .type-card span { display: block; color: var(--color-muted); font-size: .68rem; }
 .schedule-staff em { color: var(--color-mint); font-size: .7rem; font-style: normal; }

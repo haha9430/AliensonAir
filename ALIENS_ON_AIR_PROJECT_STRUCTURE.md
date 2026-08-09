@@ -250,6 +250,7 @@ domain/
 | `facilities.json` | 시설 가격, 단계, 효과, 해금 조건 |
 | `events.json` | 스토리·직원·공연 이벤트의 조건과 선택 결과 |
 | `tutorial.json` | 컷신 이후 허브 튜토리얼 단계와 대상 메뉴·해금·안내 |
+| `scoutContracts.json` | 초기 무료 계약과 일반 스카우트의 provisional 계약 비용·유형 |
 
 모든 콘텐츠는 사람이 읽는 고정 ID를 사용한다.
 

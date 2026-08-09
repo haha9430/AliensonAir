@@ -4,6 +4,14 @@
   .scout-silhouette { width: 36px; height: 36px; }
   .scout-context { gap: 4px; margin-bottom: 5px; }.scout-context div { padding: 4px; }
   .scout-unlock-description,.scout-trait-preview { font-size: .56rem; }.scout-roster-card li { padding: 2px 4px; font-size: .52rem; }
+  .scout-stats { gap: 2px; }.scout-stats div { padding: 3px 2px; }.scout-stats dt,.scout-contract-reason { font-size: .5rem; }.scout-stats dd { font-size: .58rem; }
+  .scout-contract-cost { font-size: .58rem; }.scout-contract-button { min-height: 44px; font-size: .58rem; }
+  .recruitment-dialog-backdrop { padding: 4px; }.recruitment-dialog { width: min(680px,calc(100vw - 12px)); max-height: calc(100vh - 8px); padding: 10px; }
+  .recruitment-dialog h2 { margin: 1px 0 3px; font-size: 1rem; }.recruitment-dialog > p { margin: 3px 0; font-size: .62rem; }
+  .recruitment-character-summary,.recruitment-result-summary { gap: 4px; margin: 5px 0; }.recruitment-character-summary div,.recruitment-result-summary div,.recruitment-funds div { padding: 4px; }
+  .recruitment-character-summary dt,.recruitment-result-summary dt,.recruitment-funds dt { font-size: .5rem; }.recruitment-character-summary dd,.recruitment-result-summary dd,.recruitment-funds dd { font-size: .62rem; }
+  .recruitment-trait { padding: 5px; font-size: .55rem; }.recruitment-funds { gap: 3px; margin: 5px 0; }
+  .recruitment-dialog-actions { gap: 5px; }.recruitment-dialog-actions button,.recruitment-dialog > button { min-height: 44px; }
   .game-shell {
     grid-template-rows: 48px minmax(0, 1fr) 52px;
     gap: 6px;

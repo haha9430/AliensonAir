@@ -10,6 +10,7 @@ const ids = [
   ...initialContent.facilities.map((facility) => facility.id),
   initialContent.prologueCutscene.id,
   ...initialContent.prologueCutscene.nodes.map((node) => node.id),
+  ...initialContent.scoutContracts.map((contract) => contract.id),
 ];
 
 if (new Set(ids).size !== ids.length) {
@@ -43,6 +44,19 @@ if (unlockIds.join(",") !== officialIds.join(",") || initialContent.scoutUnlocks
   throw new Error("스카우트 해금 규칙은 공식 7명 순서로 존재하고 모두 provisional이어야 합니다.");
 }
 
+const expectedContractCosts = new Map([
+  ["initial_character_01", 0], ["initial_character_04", 0], ["initial_character_05", 0],
+  ["standard_character_01_return", 15000], ["standard_character_02", 5000],
+  ["standard_character_03", 75000], ["standard_character_04_return", 15000],
+  ["standard_character_05_return", 15000], ["standard_character_06", 30000],
+  ["standard_character_07", 35000],
+]);
+if (initialContent.scoutContracts.length !== expectedContractCosts.size
+  || initialContent.scoutContracts.some((contract) => expectedContractCosts.get(contract.id) !== contract.contractCost)
+  || initialContent.scoutContracts.some((contract) => contract.costStatus !== "provisional")) {
+  throw new Error("스카우트 계약 10개와 provisional 비용표가 기획 기준과 일치해야 합니다.");
+}
+
 const initialCandidates = initialContent.staff.filter((staff) => staff.availability === "initial_candidate").map((staff) => staff.id);
 if (initialCandidates.join(",") !== INITIAL_CANDIDATE_IDS.join(",")) throw new Error("초기 후보는 character_01, 04, 05여야 합니다.");
 if (initialContent.staff.filter((staff) => staff.availability === "first_scout").map((staff) => staff.id).join(",") !== FIRST_GENERAL_SCOUT_ID) {
@@ -54,4 +68,4 @@ if (initialContent.staff.some((staff) => staff.nameStatus !== "provisional" || s
 
 await Promise.all(officialIds.map((id) => access(new URL(`../art-source/characters/references/${id}.png`, import.meta.url))));
 
-console.log(`콘텐츠 검증 완료: 직원 ${initialContent.staff.length}명, 특성 ${initialContent.traits.length}개, 스카우트 규칙 ${initialContent.scoutUnlocks.length}개, 트렌드 ${initialContent.trends.length}개, 코너 ${initialContent.comedyActs.length}개, 시설 ${initialContent.facilities.length}개, 튜토리얼 ${initialContent.tutorial.steps.length}단계, 프롤로그 ${initialContent.prologueCutscene.nodes.length}노드`);
+console.log(`콘텐츠 검증 완료: 직원 ${initialContent.staff.length}명, 특성 ${initialContent.traits.length}개, 스카우트 규칙 ${initialContent.scoutUnlocks.length}개, 계약 ${initialContent.scoutContracts.length}개, 트렌드 ${initialContent.trends.length}개, 코너 ${initialContent.comedyActs.length}개, 시설 ${initialContent.facilities.length}개, 튜토리얼 ${initialContent.tutorial.steps.length}단계, 프롤로그 ${initialContent.prologueCutscene.nodes.length}노드`);

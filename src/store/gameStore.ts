@@ -1,8 +1,7 @@
 import { create } from "zustand";
-import { comedyActDefinitions, prologueCutsceneDefinition, staffDefinitions, traitDefinitions, trendDefinitions } from "@/content";
+import { comedyActDefinitions, prologueCutsceneDefinition, scoutContractDefinitions, scoutUnlockDefinitions, staffDefinitions, traitDefinitions, trendDefinitions } from "@/content";
 import { createInitialGameState, type GameState, type HubPanel, type HubSystem, type TutorialView } from "@/domain/models/GameState";
 import type { StatKey } from "@/domain/models/StaffStats";
-import { createInitialStaffCondition } from "@/domain/models/Staff";
 import { calculateExpectedRange, simulatePerformance } from "@/domain/services/performanceSimulator";
 import { createFirstFacilityGoal } from "@/domain/services/tutorialProgression";
 import { applySettlement } from "@/domain/systems/economySystem";
@@ -11,6 +10,8 @@ import { calculateEffectiveStats } from "@/domain/systems/trendSystem";
 import { applyMeetingTraitModifiers, applyPerformanceTraitModifiers, getTraitsByIds } from "@/domain/services/traitSystem";
 import { clearAutosave, loadAutosave, saveAutosave } from "@/persistence/saveRepository";
 import { getDefaultPanelForSystem, getHubSystemAccess, getSystemForPanel } from "./hubNavigation";
+import type { RecruitmentResult, ScoutContractType } from "@/domain/models/Recruitment";
+import { recruitCharacter } from "@/domain/services/recruitmentService";
 
 interface GameActions {
   hydrateFromAutosave: () => Promise<void>;
@@ -18,7 +19,8 @@ interface GameActions {
   advancePrologue: () => void;
   skipPrologue: () => void;
   completePrologue: () => void;
-  hireStaff: (staffId: string) => void;
+  hireStaff: (staffId: string) => RecruitmentResult;
+  recruitStaff: (staffId: string, contractType?: ScoutContractType) => RecruitmentResult;
   selectStaff: (staffId: string) => void;
   confirmStaffInfo: () => void;
   runMeeting: (activityId: MeetingActivityId, growthStat: StatKey) => void;
@@ -72,6 +74,13 @@ const canOpenView = (state: GameStore, view: TutorialView) => {
   return key ? state.unlocks[key] : false;
 };
 
+const recruitmentDependencies = {
+  staffDefinitions,
+  unlockDefinitions: scoutUnlockDefinitions,
+  contractDefinitions: scoutContractDefinitions,
+  capacity: null,
+} as const;
+
 const createPostPrologueState = (state: GameStore, skipped: boolean): Partial<GameStore> => {
   const shouldGrantFunds = !state.prologue.startingFundsGranted;
   return {
@@ -100,13 +109,19 @@ export const useGameStore = create<GameStore>((set, get) => ({
   hydrateFromAutosave: async () => {
     try {
       const saved = await loadAutosave();
-      if (saved) set({
-        ...saved,
-        hub: saved.hub ? { ...saved.hub } : { ...createInitialGameState().hub },
-        status: "running",
-        hydrated: true,
-        saveStatus: "saved",
-      });
+      if (saved) {
+        const generalScoutAlreadyCompleted = saved.tutorialStep === 9 && saved.staffRosterIds.includes("character_02");
+        set({
+          ...saved,
+          tutorialStep: generalScoutAlreadyCompleted ? 10 : saved.tutorialStep,
+          activeView: generalScoutAlreadyCompleted ? "office" : saved.activeView,
+          unlocks: generalScoutAlreadyCompleted ? { ...saved.unlocks, facilities: true } : saved.unlocks,
+          hub: saved.hub ? { ...saved.hub } : { ...createInitialGameState().hub },
+          status: "running",
+          hydrated: true,
+          saveStatus: "saved",
+        });
+      }
       else set({ hydrated: true });
     } catch (error) {
       console.warn("Autosave unavailable", error);
@@ -152,29 +167,15 @@ export const useGameStore = create<GameStore>((set, get) => ({
     get().skipPrologue();
   },
 
-  hireStaff: (staffId) => {
-    const state = get();
-    if (state.tutorialStep !== 2 || state.staffRosterIds.length > 0 || !state.staffCandidateIds.includes(staffId)) return;
-    const definition = staffDefinitions.find((staff) => staff.id === staffId);
-    if (!definition) return;
-    set((current) => ({
-      tutorialStep: 3,
-      activeView: "office",
-      hub: { ...current.hub, selectedSystem: null, openPanel: null, notice: null },
-      selectedStaffId: staffId,
-      staffRosterIds: [staffId],
-      staffById: {
-        [staffId]: {
-          id: staffId,
-          baseStats: { ...definition.initialStats },
-          maxStamina: definition.maxStamina,
-          condition: createInitialStaffCondition(),
-          experience: 0,
-        },
-      },
-      unlocks: { ...current.unlocks, staff: true },
-    }));
-    void persist(get, set);
+  hireStaff: (staffId) => get().recruitStaff(staffId, "initial"),
+
+  recruitStaff: (staffId, contractType = "standard") => {
+    const execution = recruitCharacter(get(), staffId, contractType, recruitmentDependencies);
+    if (execution.result.success) {
+      set(execution.nextState);
+      void persist(get, set);
+    }
+    return execution.result;
   },
 
   selectStaff: (staffId) => {
@@ -232,19 +233,19 @@ export const useGameStore = create<GameStore>((set, get) => ({
   },
 
   selectScheduleStaff: (staffId) => {
-    if (get().tutorialStep !== 6 || !get().staffRosterIds.includes(staffId)) return;
+    if ((get().tutorialStep !== 6 && get().tutorialStep < 10) || !get().staffRosterIds.includes(staffId)) return;
     set((state) => ({ performanceDraft: { ...state.performanceDraft, performerId: staffId } }));
   },
 
   selectScheduleAct: (actId) => {
-    if (get().tutorialStep !== 6 || !comedyActDefinitions.some((act) => act.id === actId)) return;
+    if ((get().tutorialStep !== 6 && get().tutorialStep < 10) || !comedyActDefinitions.some((act) => act.id === actId)) return;
     set((state) => ({ performanceDraft: { ...state.performanceDraft, actId } }));
   },
 
   confirmSchedule: () => {
     const state = get();
     const { performerId, actId } = state.performanceDraft;
-    if (state.tutorialStep !== 6 || !performerId || !actId) return;
+    if ((state.tutorialStep !== 6 && state.tutorialStep < 10) || !performerId || !actId) return;
     const staff = state.staffById[performerId];
     const act = comedyActDefinitions.find((item) => item.id === actId);
     const trend = trendDefinitions.find((item) => item.id === state.currentTrendId);
@@ -255,7 +256,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
     const effective = calculateEffectiveStats(staff.baseStats, staff.condition, trend, traits, traitContext);
     const expectedRange = calculateExpectedRange(effective.effective, act, trend);
     const plan = {
-      id: "performance_tutorial_internet_01",
+      id: state.tutorialStep === 6 ? "performance_tutorial_internet_01" : `performance_general_${state.completedPerformanceCount + 1}`,
       type: "internet_video" as const,
       theme: "외계인의 지구 첫 출근!",
       performerIds: [performerId],
@@ -271,7 +272,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
       { ...traitContext, expectedRange },
     );
     set((current) => ({
-      tutorialStep: 7,
+      tutorialStep: state.tutorialStep === 6 ? 7 : current.tutorialStep,
       activeView: "office",
       hub: { ...current.hub, selectedSystem: null, openPanel: null, notice: null },
       performancePlan: plan,
@@ -321,7 +322,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
   },
 
   confirmGeneralScoutingUnlock: () => {
-    if (get().tutorialStep !== 9 || !get().unlocks.generalScouting) return;
+    if (get().tutorialStep !== 9 || !get().unlocks.generalScouting || !get().staffRosterIds.includes("character_02")) return;
     set((state) => ({
       tutorialStep: 10,
       activeView: "facilities",
