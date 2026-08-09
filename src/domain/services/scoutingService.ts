@@ -11,7 +11,6 @@ import type {
 } from "../models/ScoutUnlock";
 import type { CalendarState, CompanyState } from "../models/GameState";
 
-export const INITIAL_CANDIDATE_IDS = ["character_01", "character_04", "character_05"] as const;
 export const FIRST_GENERAL_SCOUT_ID = "character_02" as const;
 
 export const createScoutUnlockContext = (
@@ -20,14 +19,12 @@ export const createScoutUnlockContext = (
     company: Pick<CompanyState, "fans">;
     completedPerformanceCount: number;
     staffRosterIds: readonly string[];
-    tutorialStep: number;
   },
 ): ScoutUnlockContext => ({
   day: state.calendar.day,
   fans: state.company.fans,
   uploads: state.completedPerformanceCount,
   hiredStaff: state.staffRosterIds.length,
-  tutorialStep: state.tutorialStep,
 });
 
 const METRIC_LABELS: Record<ScoutMetric, string> = {
@@ -35,7 +32,6 @@ const METRIC_LABELS: Record<ScoutMetric, string> = {
   fans: "팬",
   uploads: "업로드",
   hired_staff: "고용 직원",
-  tutorial_step: "튜토리얼 단계",
 };
 
 const metricValue = (type: ScoutMetric, context: ScoutUnlockContext) => ({
@@ -43,7 +39,6 @@ const metricValue = (type: ScoutMetric, context: ScoutUnlockContext) => ({
   fans: context.fans,
   uploads: context.uploads,
   hired_staff: context.hiredStaff,
-  tutorial_step: context.tutorialStep,
 })[type];
 
 const compare = (current: number, operator: ScoutOperator, required: number) => {
@@ -57,7 +52,7 @@ const compare = (current: number, operator: ScoutOperator, required: number) => 
 const isLeaf = (value: unknown): value is Extract<ScoutUnlockCondition, { type: ScoutMetric }> => {
   if (typeof value !== "object" || value === null) return false;
   const candidate = value as Record<string, unknown>;
-  return ["day", "fans", "uploads", "hired_staff", "tutorial_step"].includes(String(candidate.type))
+  return ["day", "fans", "uploads", "hired_staff"].includes(String(candidate.type))
     && [">=", ">", "<=", "<", "=="].includes(String(candidate.operator))
     && typeof candidate.value === "number";
 };
@@ -109,14 +104,6 @@ export const evaluateScoutUnlock = (
   };
 };
 
-export const getInitialCandidateDefinitions = (definitions: readonly StaffDefinition[]) => {
-  const byId = new Map(definitions.map((definition) => [definition.id, definition]));
-  return INITIAL_CANDIDATE_IDS.flatMap((id) => {
-    const definition = byId.get(id);
-    return definition ? [definition] : [];
-  });
-};
-
 export const getFirstGeneralScoutCandidates = (
   definitions: readonly StaffDefinition[],
   hiredIds: readonly string[],
@@ -140,13 +127,14 @@ export const getGeneralScoutingRoster = (
 ): ScoutingRosterEntry[] => {
   const rules = new Map(unlockDefinitions.map((definition) => [definition.characterId, definition]));
   return definitions
+    .filter((definition) => definition.availability !== "founder")
     .map((definition) => ({
       definition,
       evaluation: evaluateScoutUnlock(rules.get(definition.id)?.condition, context),
       hired: hiredIds.includes(definition.id),
     }))
     .sort((left, right) => {
-      const order = { first_scout: 0, initial_candidate: 1, mid_game: 2, late_game: 3 } as const;
+      const order = { first_scout: 0, founder: 1, mid_game: 2, late_game: 3 } as const;
       return order[left.definition.availability] - order[right.definition.availability]
         || left.definition.id.localeCompare(right.definition.id);
     });

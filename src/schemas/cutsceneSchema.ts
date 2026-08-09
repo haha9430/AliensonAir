@@ -1,53 +1,46 @@
 import { z } from "zod";
 import { contentIdSchema } from "./staffSchema";
 
-const cutsceneCharacterSchema = z.object({
+export const prologueCutSchema = z.object({
   id: contentIdSchema,
-  poseKey: contentIdSchema,
-  position: z.enum(["left", "center", "right"]),
-});
-
-export const cutsceneNodeSchema = z.object({
-  id: contentIdSchema,
-  sceneNumber: z.number().int().min(1).max(6),
-  sceneTitle: z.string().min(1),
+  cutNumber: z.number().int().min(1).max(16),
   backgroundKey: contentIdSchema,
-  characters: z.array(cutsceneCharacterSchema).max(3),
-  speaker: z.string().min(1).optional(),
+  characters: z.array(contentIdSchema).max(4),
+  speaker: z.string().min(1),
   text: z.string().min(1),
-  portraitKey: contentIdSchema.optional(),
+  mood: z.enum(["hopeful", "curious", "somber", "weary", "awkward", "comic", "determined", "focused", "triumphant"]),
+  colorKey: contentIdSchema,
   transition: z.enum(["fade", "cut", "slide"]),
-  audioKey: contentIdSchema.optional(),
-  nextNodeId: contentIdSchema.nullable(),
+  nextCutId: contentIdSchema.nullable(),
+  startPrompt: z.boolean().optional(),
 });
 
-export const cutsceneDefinitionSchema = z
-  .object({
-    id: contentIdSchema,
-    firstNodeId: contentIdSchema,
-    startingFunds: z.number().int().nonnegative(),
-    finalMessage: z.string().min(1),
-    nodes: z.array(cutsceneNodeSchema).min(6),
-  })
-  .superRefine((cutscene, context) => {
-    const nodeIds = new Set(cutscene.nodes.map((node) => node.id));
-    if (!nodeIds.has(cutscene.firstNodeId)) {
-      context.addIssue({ code: "custom", path: ["firstNodeId"], message: "첫 컷신 노드가 존재하지 않습니다." });
+export const cutsceneDefinitionSchema = z.object({
+  id: contentIdSchema,
+  firstCutId: contentIdSchema,
+  startingFunds: z.number().int().nonnegative(),
+  finalMessage: z.string().min(1),
+  cuts: z.array(prologueCutSchema).length(16),
+}).superRefine((definition, context) => {
+  const ids = new Set(definition.cuts.map((cut) => cut.id));
+  if (!ids.has(definition.firstCutId)) {
+    context.addIssue({ code: "custom", path: ["firstCutId"], message: "첫 프롤로그 컷이 존재하지 않습니다." });
+  }
+  definition.cuts.forEach((cut, index) => {
+    if (cut.cutNumber !== index + 1) {
+      context.addIssue({ code: "custom", path: ["cuts", index, "cutNumber"], message: "프롤로그 컷 번호는 1~16 순서여야 합니다." });
     }
-
-    cutscene.nodes.forEach((node, index) => {
-      if (node.nextNodeId && !nodeIds.has(node.nextNodeId)) {
-        context.addIssue({ code: "custom", path: ["nodes", index, "nextNodeId"], message: "다음 컷신 노드가 존재하지 않습니다." });
-      }
-    });
-
-    const scenes = new Set(cutscene.nodes.map((node) => node.sceneNumber));
-    for (let scene = 1; scene <= 6; scene += 1) {
-      if (!scenes.has(scene)) {
-        context.addIssue({ code: "custom", path: ["nodes"], message: `프롤로그 장면 ${scene}이 누락되었습니다.` });
-      }
+    if (cut.nextCutId && !ids.has(cut.nextCutId)) {
+      context.addIssue({ code: "custom", path: ["cuts", index, "nextCutId"], message: "다음 프롤로그 컷이 존재하지 않습니다." });
+    }
+    if (index < 15 && !cut.nextCutId) {
+      context.addIssue({ code: "custom", path: ["cuts", index, "nextCutId"], message: "컷 1~15에는 다음 컷이 필요합니다." });
+    }
+    if (index === 15 && (!cut.startPrompt || cut.nextCutId !== null)) {
+      context.addIssue({ code: "custom", path: ["cuts", index], message: "컷 16은 시작 입력으로 종료되어야 합니다." });
     }
   });
+});
 
+export type PrologueCut = z.infer<typeof prologueCutSchema>;
 export type CutsceneDefinition = z.infer<typeof cutsceneDefinitionSchema>;
-export type CutsceneNode = z.infer<typeof cutsceneNodeSchema>;

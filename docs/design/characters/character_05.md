@@ -3,7 +3,7 @@
 > Status: Draft · MVP 초기 직원  
 > Reference: `art-source/characters/references/character_05.png`
 
-> 콘텐츠 메타: `nameStatus: provisional` · `balanceStatus: provisional` · `availability: initial_candidate` · `assetKey: character_05`  
+> 콘텐츠 메타: `nameStatus: provisional` · `balanceStatus: provisional` · `availability: founder` · `assetKey: character_05`
 > 초기 수치: 인기 60 · 유머 60 · 카리스마 58 · 최대 체력 80
 
 ## 한 줄 소개
@@ -42,7 +42,7 @@
 
 촬영에서 가장 낮은 핵심 능력치 기여가 5 증가한다. 처음 만난 출연진 판정은 출연 이력 시스템 추가 후 연결한다.
 
-해금: 신규 게임 초기 후보. `character_01`, `character_04`와 함께 제시되며 한 명만 첫 직원으로 고용한다.
+합류: 신규 게임의 창립 멤버. Day 1에 `character_01`, `character_04`와 함께 자동 고용되며 스카우트·계약 대상이 아니다.
 
 ## 성장·서사
 

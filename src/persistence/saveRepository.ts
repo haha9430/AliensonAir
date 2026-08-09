@@ -22,7 +22,7 @@ export const saveAutosave = async (state: GameState) => {
   const now = new Date().toISOString();
   const previous = await loadAutosaveEnvelope();
   const envelope = saveEnvelopeSchema.parse({
-    version: 5,
+    version: 6,
     slotId: AUTOSAVE_ID,
     createdAt: previous?.createdAt ?? now,
     savedAt: now,

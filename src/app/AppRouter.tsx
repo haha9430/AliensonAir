@@ -6,7 +6,7 @@ import { GameShell } from "./GameShell";
 
 export function AppRouter() {
   const screen = useGameStore(selectScreen);
-  const isPlayingPrologue = useGameStore((state) => state.tutorialStep === 1 && !state.prologue.completed);
+  const isPlayingPrologue = useGameStore((state) => !state.prologue.completed || state.prologue.replaying);
   if (screen === "title") return <TitleScreen />;
   return isPlayingPrologue ? <PrologueCutscene /> : <GameShell />;
 }

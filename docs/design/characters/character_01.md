@@ -3,7 +3,7 @@
 > Status: Draft · MVP 초기 직원  
 > Reference: `art-source/characters/references/character_01.png`
 
-> 콘텐츠 메타: `nameStatus: provisional` · `balanceStatus: provisional` · `availability: initial_candidate` · `assetKey: character_01`  
+> 콘텐츠 메타: `nameStatus: provisional` · `balanceStatus: provisional` · `availability: founder` · `assetKey: character_01`
 > 초기 수치: 인기 55 · 유머 50 · 카리스마 72 · 최대 체력 70
 
 ## 한 줄 소개
@@ -42,7 +42,7 @@
 
 토크·상황극 콘텐츠에서 카리스마 기여가 8% 증가한다. 현재 수치와 대상 태그는 provisional이다.
 
-해금: 신규 게임 초기 후보. `character_04`, `character_05`와 함께 제시되며 한 명만 첫 직원으로 고용한다.
+합류: 신규 게임의 창립 멤버. Day 1에 `character_04`, `character_05`와 함께 자동 고용되며 스카우트·계약 대상이 아니다.
 
 ## 성장·서사
 

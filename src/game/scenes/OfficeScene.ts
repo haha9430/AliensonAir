@@ -11,6 +11,8 @@ import {
 import { StaffActor } from "@/game/entities/StaffActor";
 import type { OfficeStaffPlacement } from "@/domain/models/OfficeStaff";
 import { OFFICE_ANCHOR_DEFINITIONS } from "@/content/officeAnchors";
+import { getProtagonistAnchor } from "@/content/protagonistPresentation";
+import { ProtagonistActor } from "@/game/entities/ProtagonistActor";
 
 interface ZoneView {
   definition: OfficeZoneDefinition;
@@ -26,6 +28,7 @@ export class OfficeScene extends Phaser.Scene {
   private readonly staffActors = new Map<string, StaffActor>();
   private syncState: OfficeZoneSyncState | null = null;
   private debugZones = false;
+  private protagonistActor?: ProtagonistActor;
 
   constructor() {
     super("OfficeScene");
@@ -36,6 +39,7 @@ export class OfficeScene extends Phaser.Scene {
     this.debugZones = import.meta.env.DEV && new URLSearchParams(window.location.search).get("debugZones") === "1";
     this.createBackground();
     this.createZones();
+    this.protagonistActor = new ProtagonistActor(this, getProtagonistAnchor("managing"));
 
     gameEvents.on("performance:start", this.startPerformance);
     gameEvents.on("office-zone:sync", this.syncZones);
@@ -43,6 +47,8 @@ export class OfficeScene extends Phaser.Scene {
     gameEvents.on("office-staff:layout-sync", this.syncStaffLayout);
     gameEvents.on("office-staff:focus", this.focusStaff);
     gameEvents.on("office-staff:rest", this.playStaffRest);
+    gameEvents.on("office-protagonist:sync", this.syncProtagonist);
+    gameEvents.on("office-protagonist:focus", this.focusProtagonist);
     if (import.meta.env.DEV) this.input.keyboard?.on("keydown-F8", this.toggleDebugZones);
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       gameEvents.off("performance:start", this.startPerformance);
@@ -51,10 +57,14 @@ export class OfficeScene extends Phaser.Scene {
       gameEvents.off("office-staff:layout-sync", this.syncStaffLayout);
       gameEvents.off("office-staff:focus", this.focusStaff);
       gameEvents.off("office-staff:rest", this.playStaffRest);
+      gameEvents.off("office-protagonist:sync", this.syncProtagonist);
+      gameEvents.off("office-protagonist:focus", this.focusProtagonist);
       this.input.keyboard?.off("keydown-F8", this.toggleDebugZones);
       this.zoneViews.clear();
       this.staffActors.forEach((actor) => actor.destroy());
       this.staffActors.clear();
+      this.protagonistActor?.destroy();
+      this.protagonistActor = undefined;
     });
 
     gameEvents.emit("scene:ready", { scene: this.scene.key });
@@ -169,6 +179,12 @@ export class OfficeScene extends Phaser.Scene {
       window.matchMedia("(prefers-reduced-motion: reduce)").matches,
     );
   };
+
+  private syncProtagonist = ({ activity, anchor }: import("@/game/bridge/gameEvents").GameEventMap["office-protagonist:sync"]) => {
+    this.protagonistActor?.sync(activity, anchor, window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  };
+
+  private focusProtagonist = ({ focused }: { focused: boolean }) => this.protagonistActor?.setFocused(focused);
 
   private getVisualState(view: ZoneView): OfficeZoneVisualState {
     if (!this.syncState) return view.hovering ? "hover" : "default";

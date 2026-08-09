@@ -16,12 +16,12 @@ describe("Office Hub 공간 구역", () => {
     ]);
   });
 
-  it("잠긴 구역도 하단 메뉴와 같은 잠금 안내를 사용한다", () => {
+  it("기획 구역은 단계 잠금 없이 일반 편성 패널을 연다", () => {
     useGameStore.getState().startNewGame();
     useGameStore.getState().completePrologue();
     useGameStore.getState().openHubSystem("planning");
-    expect(useGameStore.getState().hub.openPanel).toBeNull();
-    expect(useGameStore.getState().hub.notice).toContain("개인 미팅");
+    expect(useGameStore.getState().hub.openPanel).toBe("performance-planning");
+    expect(useGameStore.getState().hub.notice).toBeNull();
   });
 
   it("회의 공간은 실제 외계인 시스템 패널을 연다", () => {
@@ -30,7 +30,7 @@ describe("Office Hub 공간 구역", () => {
     expect(getOfficeZoneTarget("zone_meeting")).toBe("staff");
     useGameStore.getState().openHubSystem("staff");
     expect(useGameStore.getState().hub.selectedSystem).toBe("staff");
-    expect(useGameStore.getState().hub.openPanel).toBe("scouting");
+    expect(useGameStore.getState().hub.openPanel).toBe("staff-detail");
   });
 
   it("내 책상은 시스템 메뉴 선택 없이 회사 현황 패널을 연다", () => {

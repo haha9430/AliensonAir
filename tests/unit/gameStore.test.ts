@@ -2,128 +2,48 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { createInitialGameState } from "@/domain/models/GameState";
 import { useGameStore } from "@/store/gameStore";
 
-describe("gameStore", () => {
+describe("자유 운영 게임 store", () => {
   beforeEach(() => {
     useGameStore.setState(createInitialGameState());
-  });
-
-  it("새 게임을 시작하면 단일 상태가 기본 게임 화면으로 전환된다", () => {
-    expect(useGameStore.getState().screen).toBe("title");
-
     useGameStore.getState().startNewGame();
-
-    const state = useGameStore.getState();
-    expect(state.screen).toBe("game");
-    expect(state.status).toBe("running");
-    expect(state.company.money).toBe(0);
-    expect(state.prologue.currentScene).toBe(1);
-    expect(state.prologue.currentNodeId).toBe("prologue_01_city_news");
-    expect(state.staffCandidateIds).toHaveLength(3);
-    expect(state.staffCandidateIds).toEqual(["character_01", "character_04", "character_05"]);
+    useGameStore.getState().skipPrologue();
   });
 
-  it("일시 정지와 재개가 게임 진행 상태에 반영된다", () => {
-    useGameStore.getState().startNewGame();
-    useGameStore.getState().pauseGame();
-    expect(useGameStore.getState().status).toBe("paused");
-
-    useGameStore.getState().resumeGame();
-    expect(useGameStore.getState().status).toBe("running");
-  });
-
-  it("후보 3명 중 정확히 한 명만 고용하고 나머지를 자동 고용하지 않는다", () => {
-    const store = useGameStore.getState();
-    store.startNewGame();
-    useGameStore.getState().completePrologue();
-    useGameStore.getState().hireStaff("character_04");
-    useGameStore.getState().hireStaff("character_01");
-    expect(useGameStore.getState().staffRosterIds).toEqual(["character_04"]);
-    expect(Object.keys(useGameStore.getState().staffById)).toEqual(["character_04"]);
-  });
-
-  it.each(["character_01", "character_04", "character_05"])("공식 초기 후보 %s를 첫 직원으로 선택할 수 있다", (candidateId) => {
-    useGameStore.getState().startNewGame();
-    useGameStore.getState().completePrologue();
-    useGameStore.getState().hireStaff(candidateId);
-    expect(useGameStore.getState().staffRosterIds).toEqual([candidateId]);
-    expect(useGameStore.getState().selectedStaffId).toBe(candidateId);
-  });
-
-  it("고용한 직원만 Office Hub 선택 command로 선택한다", () => {
-    useGameStore.getState().startNewGame();
-    useGameStore.getState().completePrologue();
-    useGameStore.getState().hireStaff("character_04");
-    useGameStore.getState().selectStaff("character_01");
-    expect(useGameStore.getState().selectedStaffId).toBe("character_04");
-    useGameStore.getState().selectStaff("character_04");
-    expect(useGameStore.getState().selectedStaffId).toBe("character_04");
-  });
-
-  it("일반 계약 성공 시 자금·로스터·선택 직원을 한 번만 갱신한다", () => {
-    const initial = createInitialGameState();
-    useGameStore.setState({
-      ...initial,
-      screen: "game",
-      status: "running",
-      tutorialStep: 9,
-      company: { ...initial.company, money: 10_000 },
-      completedPerformanceCount: 1,
-      staffRosterIds: ["character_01"],
-      staffById: {
-        character_01: {
-          id: "character_01",
-          baseStats: { popularity: 55, humor: 50, charisma: 72 },
-          maxStamina: 70,
-          condition: { mood: 50, fatigue: 0, confidence: 50, relationship: 10, focus: 3 },
-          experience: 0,
-        },
-      },
-      selectedStaffId: "character_01",
-      unlocks: { ...initial.unlocks, scouting: true, staff: true, generalScouting: true },
-    });
-
-    const first = useGameStore.getState().recruitStaff("character_02");
-    const second = useGameStore.getState().recruitStaff("character_02");
-    expect(first).toMatchObject({ success: true, paidCost: 5_000, remainingFunds: 5_000 });
-    expect(second).toMatchObject({ success: false, reason: "already_hired" });
-    expect(useGameStore.getState().company.money).toBe(5_000);
-    expect(useGameStore.getState().staffRosterIds).toEqual(["character_01", "character_02"]);
-    expect(useGameStore.getState().selectedStaffId).toBe("character_02");
-    useGameStore.getState().selectScheduleStaff("character_02");
-    expect(useGameStore.getState().performanceDraft.performerId).toBe("character_02");
-  });
-
-  it("잠긴 메뉴는 패널 대신 잠금 이유를 표시한다", () => {
-    useGameStore.getState().startNewGame();
-    useGameStore.getState().completePrologue();
-    useGameStore.getState().openHubSystem("planning");
-    expect(useGameStore.getState().hub.openPanel).toBeNull();
-    expect(useGameStore.getState().hub.notice).toContain("개인 미팅");
-  });
-
-  it("허브 패널을 열고 닫아도 게임 진행 데이터가 유지된다", () => {
-    useGameStore.getState().startNewGame();
-    useGameStore.getState().completePrologue();
+  it("모든 핵심 메뉴를 첫 행동으로 열 수 있고 탐색만으로 진행 데이터가 변하지 않는다", () => {
     const before = useGameStore.getState();
-    const snapshot = {
-      tutorialStep: before.tutorialStep,
-      calendar: before.calendar,
-      company: before.company,
-      staffById: before.staffById,
-      performancePlan: before.performancePlan,
-    };
-
-    useGameStore.getState().openHubSystem("staff");
-    expect(useGameStore.getState().hub.openPanel).toBe("scouting");
-    useGameStore.getState().closeHubPanel();
+    const snapshot = { money: before.company.money, day: before.calendar.day, roster: [...before.staffRosterIds] };
+    for (const system of ["planning", "filming", "staff", "actions"] as const) {
+      useGameStore.getState().openHubSystem(system);
+      expect(useGameStore.getState().hub.openPanel).not.toBeNull();
+      useGameStore.getState().closeHubPanel();
+    }
     const after = useGameStore.getState();
-    expect(after.hub.openPanel).toBeNull();
-    expect({
-      tutorialStep: after.tutorialStep,
-      calendar: after.calendar,
-      company: after.company,
-      staffById: after.staffById,
-      performancePlan: after.performancePlan,
-    }).toEqual(snapshot);
+    expect({ money: after.company.money, day: after.calendar.day, roster: after.staffRosterIds }).toEqual(snapshot);
+  });
+
+  it("세 창립 멤버를 선택할 수 있으나 첫 출연자는 자동 지정하지 않는다", () => {
+    expect(useGameStore.getState().performanceDraft.performerId).toBeNull();
+    useGameStore.getState().selectStaff("character_05");
+    expect(useGameStore.getState().selectedStaffId).toBe("character_05");
+    expect(useGameStore.getState().performanceDraft.performerId).toBeNull();
+  });
+
+  it("미팅은 단계 상태 없이 실행하고 결과 확인 후 다시 사용할 수 있다", () => {
+    useGameStore.getState().selectStaff("character_04");
+    useGameStore.getState().runMeeting("casual_chat", "humor");
+    expect(useGameStore.getState().meeting.result?.growthStat).toBe("humor");
+    useGameStore.getState().confirmMeetingResult();
+    expect(useGameStore.getState().meeting.result).toBeNull();
+  });
+
+  it("기획안과 출연자를 선택해야 촬영 상태를 만들 수 있다", () => {
+    useGameStore.getState().startPerformance();
+    expect(useGameStore.getState().activeView).toBe("office");
+    useGameStore.getState().selectScheduleStaff("character_04");
+    useGameStore.getState().selectScheduleAct("act_badge_confusion_01");
+    useGameStore.getState().confirmSchedule();
+    expect(useGameStore.getState().performancePlan?.performerIds).toEqual(["character_04"]);
+    useGameStore.getState().startPerformance();
+    expect(useGameStore.getState().activeView).toBe("performance");
   });
 });

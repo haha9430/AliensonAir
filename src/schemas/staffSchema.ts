@@ -14,7 +14,7 @@ export const staffDefinitionSchema = z.object({
   nameStatus: z.enum(["provisional", "final"]),
   species: z.string().min(1),
   biography: z.string().min(1),
-  availability: z.enum(["initial_candidate", "first_scout", "mid_game", "late_game"]),
+  availability: z.enum(["founder", "first_scout", "mid_game", "late_game"]),
   initialStats: staffStatsSchema,
   maxStamina: z.number().int().positive().max(100),
   balanceStatus: z.enum(["provisional", "final"]),

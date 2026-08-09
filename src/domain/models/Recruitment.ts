@@ -1,6 +1,6 @@
 import type { ScoutUnlockCondition } from "./ScoutUnlock";
 
-export type ScoutContractType = "initial" | "standard";
+export type ScoutContractType = "standard";
 export type ContractCostStatus = "provisional" | "final";
 
 export interface ScoutContractDefinition {
@@ -17,7 +17,6 @@ export type RecruitmentBlockReason =
   | "already_hired"
   | "insufficient_funds"
   | "capacity_full"
-  | "tutorial_restricted"
   | "invalid_character"
   | "invalid_contract";
 

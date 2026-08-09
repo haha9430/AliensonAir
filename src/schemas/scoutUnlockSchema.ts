@@ -2,7 +2,7 @@ import { z } from "zod";
 import type { ScoutUnlockCondition } from "../domain/models/ScoutUnlock";
 
 const leafSchema = z.object({
-  type: z.enum(["day", "fans", "uploads", "hired_staff", "tutorial_step"]),
+  type: z.enum(["day", "fans", "uploads", "hired_staff"]),
   operator: z.enum([">=", ">", "<=", "<", "=="]),
   value: z.number().int().nonnegative(),
 });
@@ -19,4 +19,4 @@ export const scoutUnlockDefinitionSchema = z.object({
   condition: scoutUnlockConditionSchema,
 });
 
-export const scoutUnlockDefinitionsSchema = z.array(scoutUnlockDefinitionSchema).length(7);
+export const scoutUnlockDefinitionsSchema = z.array(scoutUnlockDefinitionSchema).length(4);

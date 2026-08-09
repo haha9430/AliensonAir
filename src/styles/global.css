@@ -671,7 +671,7 @@ button:disabled {
 
 .office-zone-accessibility {
   position: absolute;
-  z-index: 3;
+  z-index: 1;
   inset: 0;
   pointer-events: none;
 }
@@ -695,7 +695,7 @@ button:disabled {
 
 .office-staff-accessibility {
   position: absolute;
-  z-index: 4;
+  z-index: 3;
   inset: 0;
   pointer-events: none;
 }
@@ -711,7 +711,7 @@ button:disabled {
   border-radius: 50%;
   background: transparent;
   transform: translate(-50%, -80%);
-  pointer-events: none;
+  pointer-events: auto;
 }
 
 .office-staff-accessibility__button:focus-visible {
@@ -719,6 +719,54 @@ button:disabled {
   outline-offset: 3px;
   background: rgba(255, 190, 85, .14);
 }
+
+.office-protagonist-accessibility {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  pointer-events: none;
+}
+
+.office-protagonist-accessibility button {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  transform: translate(-50%, -80%);
+  pointer-events: auto;
+}
+
+.office-protagonist-accessibility button:focus-visible {
+  outline: 3px dashed #fff4dd;
+  outline-offset: 3px;
+  background: rgba(255, 244, 221, .14);
+}
+
+.workspace-header {
+  position: sticky;
+  z-index: 8;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--color-line);
+  background: rgba(7, 24, 39, .96);
+}
+
+.workspace-header div { display: grid; gap: 2px; }
+.workspace-header span { color: var(--color-mint); font-size: .62rem; font-weight: 900; letter-spacing: .14em; }
+.workspace-header button,
+.workspace-tabs button { min-height: 44px; padding: 0 14px; color: var(--color-text); border: 1px solid var(--color-line); border-radius: 9px; background: #173c53; font-weight: 800; }
+.workspace-tabs { position: sticky; z-index: 7; top: 69px; display: flex; gap: 7px; padding: 8px 16px; overflow-x: auto; background: rgba(7, 24, 39, .94); }
+.workspace-tabs button.is-selected { color: #05241d; background: var(--color-mint); }
+.workspace-tabs button:disabled { opacity: .45; }
 
 .current-objective-panel {
   grid-area: objective;

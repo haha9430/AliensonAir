@@ -12,15 +12,13 @@ export const selectCalendar = (state: GameStore) => state.calendar;
 export const selectCurrentTrendId = (state: GameStore) => state.currentTrendId;
 export const selectStaffCandidateIds = (state: GameStore) => state.staffCandidateIds;
 export const selectStartNewGame = (state: GameStore) => state.startNewGame;
-export const selectTutorialStep = (state: GameStore) => state.tutorialStep;
 export const selectActiveView = (state: GameStore) => state.activeView;
 export const selectSelectedStaffId = (state: GameStore) => state.selectedStaffId;
-export const selectUnlocks = (state: GameStore) => state.unlocks;
 
 export const resolveOfficeStaffActivity = (state: GameState, staffId: string): OfficeStaffActivity => {
   if (state.activeView === "performance" && state.performancePlan?.performerIds.includes(staffId)) return "shooting";
   if (state.hub.openPanel === "personal-meeting" && state.selectedStaffId === staffId) return "meeting";
-  if (state.performanceDraft.performerId === staffId && (state.hub.openPanel === "performance-planning" || state.tutorialStep === 6)) return "planning";
+  if (state.performanceDraft.performerId === staffId && state.hub.openPanel === "performance-planning") return "planning";
   if (state.hub.openPanel === "facility" && state.selectedStaffId === staffId) return "managing";
   return "idle";
 };

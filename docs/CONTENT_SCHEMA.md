@@ -6,7 +6,7 @@
 
 ```ts
 type CharacterNameStatus = "provisional" | "final";
-type CharacterAvailability = "initial_candidate" | "first_scout" | "mid_game" | "late_game";
+type CharacterAvailability = "founder" | "first_scout" | "mid_game" | "late_game";
 
 interface StaffDefinition {
   id: `character_0${1 | 2 | 3 | 4 | 5 | 6 | 7}`;
@@ -32,7 +32,7 @@ interface StaffDefinition {
 
 - 공식 직원은 정확히 `character_01~07`의 7명
 - `id`와 `assetKey` 일치 및 중복 금지
-- 초기 후보는 01·04·05, 첫 일반 스카우트는 02
+- 창립 멤버는 01·04·05, 첫 일반 스카우트는 02
 - 06·07은 `mid_game`, 03은 `late_game`
 - 모든 이름과 초기 밸런스는 `provisional`
 - 원화 참조는 `art-source/characters/references/{character_id}.png`
@@ -60,11 +60,11 @@ interface TraitEffectDefinition {
 
 ## 스카우트 해금 콘텐츠
 
-`src/content/scoutUnlocks.json`은 캐릭터별 재귀 `all`/`any` 조건을 정의한다. leaf 조건은 `day`, `fans`, `uploads`, `hired_staff`, `tutorial_step`과 비교 연산자를 사용한다. 현재 세이브에 없는 값은 조건으로 추가하지 않는다.
+`src/content/scoutUnlocks.json`은 일반 스카우트 캐릭터별 재귀 `all`/`any` 조건을 정의한다. leaf 조건은 `day`, `fans`, `uploads`, `hired_staff`와 비교 연산자를 사용한다.
 
 ## 스카우트 계약 콘텐츠
 
-`src/content/scoutContracts.json`은 초기 무료 계약과 일반 계약의 비용을 정의한다. 초기 후보는 무료 계약과 튜토리얼 종료 후 재등장 계약이 모두 있어 캐릭터별 항목이 중복될 수 있으므로 안정적인 계약 ID를 별도로 사용한다.
+`src/content/scoutContracts.json`은 일반 계약 비용만 정의한다. 창립 멤버 3명은 계약 및 후보 데이터에서 제외한다.
 
 ```ts
 interface ScoutContractDefinition {
@@ -72,14 +72,13 @@ interface ScoutContractDefinition {
   characterId: `character_0${1 | 2 | 3 | 4 | 5 | 6 | 7}`;
   contractCost: number;
   costStatus: "provisional" | "final";
-  contractType: "initial" | "standard";
+  contractType: "standard";
   condition?: ScoutUnlockCondition;
 }
 ```
 
 - 계약 비용은 0 이상의 정수다.
-- 현재 계약 10개와 모든 `costStatus: provisional`을 빌드 전에 검증한다.
-- 재등장 초기 후보의 추가 조건처럼 캐릭터 해금과 별개인 조건만 `condition`에 둔다.
+- 현재 계약 4개와 모든 `costStatus: provisional`을 빌드 전에 검증한다.
 - 고용 여부, 계약 가능 여부와 자금 부족은 콘텐츠에 저장하지 않고 현재 게임 상태에서 계산한다.
 
 밸런스 조정은 `traits.json`, `scoutUnlocks.json`, `scoutContracts.json`만 수정하고 `npm run validate:content`와 관련 테스트를 실행한다.

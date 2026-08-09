@@ -1,59 +1,50 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { prologueCutsceneDefinition } from "@/content";
 import { createInitialGameState } from "@/domain/models/GameState";
+import { FOUNDER_STAFF_IDS } from "@/domain/services/founderBootstrap";
 import { useGameStore } from "@/store/gameStore";
 
-describe("프롤로그 컷신", () => {
+describe("16컷 프롤로그와 Day 1 시작", () => {
   beforeEach(() => useGameStore.setState(createInitialGameState()));
 
-  it("새 게임을 시작하면 프롤로그 장면 1의 첫 노드에서 시작한다", () => {
+  it("새 게임은 16컷 프롤로그에서 시작한다", () => {
     useGameStore.getState().startNewGame();
-    const state = useGameStore.getState();
-    expect(state.tutorialStep).toBe(1);
-    expect(state.activeView).toBe("prologue");
-    expect(state.prologue).toMatchObject({
-      currentScene: 1,
-      currentNodeId: prologueCutsceneDefinition.firstNodeId,
-      completed: false,
-      skipped: false,
-    });
+    expect(useGameStore.getState().activeView).toBe("prologue");
+    expect(useGameStore.getState().prologue).toEqual({ completed: false, skipped: false, replaying: false });
+    expect(prologueCutsceneDefinition.cuts.map((cut) => cut.cutNumber)).toEqual(Array.from({ length: 16 }, (_, index) => index + 1));
   });
 
-  it("장면 1부터 6까지 진행한 뒤 장면 7의 사무실 허브로 전환한다", () => {
+  it.each([false, true])("정상 완료와 건너뛰기가 같은 창립 멤버·자원·Day를 만든다 (skip=%s)", (skipped) => {
     useGameStore.getState().startNewGame();
-    const visitedScenes = [useGameStore.getState().prologue.currentScene];
-
-    for (let index = 0; index < prologueCutsceneDefinition.nodes.length; index += 1) {
-      useGameStore.getState().advancePrologue();
-      const state = useGameStore.getState();
-      if (!state.prologue.completed) visitedScenes.push(state.prologue.currentScene);
-    }
-
-    expect([...new Set(visitedScenes)]).toEqual([1, 2, 3, 4, 5, 6]);
+    useGameStore.getState().completePrologue(skipped);
     const state = useGameStore.getState();
-    expect(state.prologue.completed).toBe(true);
-    expect(state.prologue.companyFounded).toBe(true);
-    expect(state.tutorialStep).toBe(2);
+    expect(state.staffRosterIds).toEqual([...FOUNDER_STAFF_IDS]);
+    expect(Object.keys(state.staffById).sort()).toEqual([...FOUNDER_STAFF_IDS].sort());
+    expect(state.selectedStaffId).toBe("character_01");
+    expect(state.performanceDraft.performerId).toBeNull();
+    expect(state.company.money).toBe(prologueCutsceneDefinition.startingFunds);
+    expect(state.calendar.day).toBe(1);
     expect(state.activeView).toBe("office");
-    expect(state.hub.openPanel).toBeNull();
-    expect(state.staffCandidateIds).toHaveLength(3);
-    expect(state.staffRosterIds).toHaveLength(0);
-    useGameStore.getState().openHubSystem("staff");
-    expect(useGameStore.getState().hub.openPanel).toBe("scouting");
+    expect(state.prologue).toEqual({ completed: true, skipped, replaying: false });
   });
 
-  it("컷신을 건너뛰어도 실제 후보 선택 튜토리얼을 시작하고 기초 자금은 한 번만 지급한다", () => {
+  it("완료·건너뛰기 입력을 반복해도 자금과 창립 멤버를 중복 생성하지 않는다", () => {
+    useGameStore.getState().startNewGame();
+    useGameStore.getState().exitPrologueReplay();
+    useGameStore.getState().skipPrologue();
+    useGameStore.getState().completePrologue(false);
+    expect(useGameStore.getState().staffRosterIds).toEqual([...FOUNDER_STAFF_IDS]);
+    expect(useGameStore.getState().company.money).toBe(prologueCutsceneDefinition.startingFunds);
+  });
+
+  it("다시 보기는 현재 세이브를 초기화하지 않는다", () => {
     useGameStore.getState().startNewGame();
     useGameStore.getState().skipPrologue();
-    const afterSkip = useGameStore.getState();
-    expect(afterSkip.prologue.skipped).toBe(true);
-    expect(afterSkip.tutorialStep).toBe(2);
-    expect(afterSkip.activeView).toBe("office");
-    expect(afterSkip.hub.openPanel).toBeNull();
-    expect(afterSkip.company.money).toBe(prologueCutsceneDefinition.startingFunds);
-
-    useGameStore.getState().skipPrologue();
-    useGameStore.getState().completePrologue();
-    expect(useGameStore.getState().company.money).toBe(prologueCutsceneDefinition.startingFunds);
+    useGameStore.setState((state) => ({ company: { ...state.company, fans: 123 } }));
+    useGameStore.getState().replayPrologue();
+    expect(useGameStore.getState().prologue.replaying).toBe(true);
+    useGameStore.getState().completePrologue(false);
+    expect(useGameStore.getState().company.fans).toBe(123);
+    expect(useGameStore.getState().staffRosterIds).toEqual([...FOUNDER_STAFF_IDS]);
   });
 });

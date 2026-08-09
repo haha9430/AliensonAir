@@ -10,7 +10,6 @@ export function useOfficeStaffLayout() {
   const activeView = useGameStore((state) => state.activeView);
   const performancePlan = useGameStore((state) => state.performancePlan);
   const performanceDraft = useGameStore((state) => state.performanceDraft);
-  const tutorialStep = useGameStore((state) => state.tutorialStep);
   const hub = useGameStore((state) => state.hub);
 
   return useMemo(
@@ -23,7 +22,6 @@ export function useOfficeStaffLayout() {
         activeView,
         performancePlan,
         performanceDraft,
-        tutorialStep,
         hub,
       }),
     [
@@ -34,7 +32,6 @@ export function useOfficeStaffLayout() {
       selectedStaffId,
       staffById,
       staffRosterIds,
-      tutorialStep,
     ],
   );
 }

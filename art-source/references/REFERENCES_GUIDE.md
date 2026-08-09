@@ -12,6 +12,8 @@
 |---|---|---|---|
 | `ref_gdd_officehub_ui_01` | `art-source/references/gdd_officehub_ui_reference_01.png` | Office Hub HUD 배치와 정보 계층을 위한 기획 레퍼런스 | 사용하지 않음 |
 | `asset_officehub_background_01` | `art-source/backgrounds/officehub/officehub_background.png` | UI와 캐릭터가 올라오기 전 중앙 Office Scene의 기준 배경 | 승인본을 `public/assets`에 복사해 사용 |
+| `ref_gdd_prologue_01` | `art-source/references/gdd_prologue_reference_01.png` | 16컷 프롤로그의 분위기와 장면 구성 기준 | 사용하지 않음 |
+| `ref_character_main_01` | `art-source/characters/references/character_main.png` | 인간 주인공 외형 기준 원화 | 사용하지 않음 |
 
 ### Office Hub UI 레퍼런스에서 참고할 요소
 
@@ -30,7 +32,7 @@
 
 레퍼런스 전체를 한 장의 최종 UI로 사용하거나 일부를 잘라 런타임 에셋으로 사용하지 않는다.
 
-기존 미팅 UI 레퍼런스는 폐기되었으며 신규 UI, 프롬프트와 검수 기준으로 사용하지 않는다. 활성 UI 레퍼런스는 위 표의 Office Hub 이미지 하나다.
+기존 미팅 UI 레퍼런스는 폐기되었으며 신규 UI, 프롬프트와 검수 기준으로 사용하지 않는다. 프롤로그와 인간 주인공 레퍼런스도 직접 크롭·축소하거나 런타임에서 로드하지 않는다. 승인 에셋 전에는 교체 가능한 asset key와 도형·텍스트 fallback을 사용한다.
 
 ### Office Hub 기준 배경
 
@@ -56,6 +58,8 @@
 
 ```text
 art-source/references/gdd_officehub_ui_reference_01.png
+art-source/references/gdd_prologue_reference_01.png
+art-source/characters/references/character_main.png
 art-source/backgrounds/officehub/officehub_background.png
 public/assets/backgrounds/officehub/officehub_background.png
 ```

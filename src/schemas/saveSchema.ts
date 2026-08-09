@@ -98,9 +98,22 @@ export const persistedGameStateV4Schema = persistedGameStateV3Schema.extend({
   completedPerformanceCount: z.number().int().nonnegative(),
 });
 
-export const persistedGameStateSchema = persistedGameStateV4Schema.extend({
+export const persistedGameStateV5Schema = persistedGameStateV4Schema.extend({
   company: commonGameStateSchema.shape.company.extend({ energy: companyEnergySchema }),
 });
+
+const prologueStateV6Schema = z.object({
+  completed: z.boolean(),
+  skipped: z.boolean(),
+  replaying: z.boolean(),
+});
+
+export const persistedGameStateSchema = persistedGameStateV5Schema
+  .omit({ tutorialStep: true, unlocks: true, activeView: true, prologue: true })
+  .extend({
+    activeView: z.enum(["prologue", "office", "performance"]),
+    prologue: prologueStateV6Schema,
+  });
 
 const envelopeMetadataSchema = z.object({
   slotId: z.string(),
@@ -130,7 +143,12 @@ export const saveEnvelopeV4Schema = envelopeMetadataSchema.extend({
   gameState: persistedGameStateV4Schema,
 });
 
-export const saveEnvelopeSchema = envelopeMetadataSchema.extend({
+export const saveEnvelopeV5Schema = envelopeMetadataSchema.extend({
   version: z.literal(5),
+  gameState: persistedGameStateV5Schema,
+});
+
+export const saveEnvelopeSchema = envelopeMetadataSchema.extend({
+  version: z.literal(6),
   gameState: persistedGameStateSchema,
 });
