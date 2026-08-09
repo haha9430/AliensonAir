@@ -12,8 +12,8 @@ test("800px 이상 모바일 가로에서 전체 튜토리얼을 탭으로 완�
   await expect(page.getByRole("button", { name: "목표 보기" })).toBeVisible();
   await expect(page.getByRole("button", { name: "선택 외계인" })).toBeVisible();
   await systemMenu.getByRole("button", { name: /^외계인 / }).click();
-  await page.getByRole("button", { name: "선택: 모루" }).click();
-  const officeStaff = page.getByRole("button", { name: "모루, 대기 중, 선택" });
+  await page.getByRole("button", { name: "선택: 헤드폰 젤리형" }).click();
+  const officeStaff = page.getByRole("button", { name: "헤드폰 젤리형, 대기 중, 선택" });
   await expect(officeStaff).toBeVisible();
   await officeStaff.press("Space");
   await expect(officeStaff).toHaveAttribute("aria-pressed", "true");
@@ -21,7 +21,7 @@ test("800px 이상 모바일 가로에서 전체 튜토리얼을 탭으로 완�
   await page.getByRole("button", { name: "직원 정보 확인 완료" }).click();
   await systemMenu.getByRole("button", { name: /^외계인 / }).click();
   await page.getByRole("button", { name: "아이디어 교환" }).click();
-  await page.getByRole("button", { name: "똑똑함 +2" }).click();
+  await page.getByRole("button", { name: "인기 +2" }).click();
   await page.getByRole("button", { name: "미팅 진행" }).click();
   await page.getByRole("button", { name: "미팅 결과 확인 완료" }).click();
   await systemMenu.getByRole("button", { name: /기획/ }).click();
@@ -34,9 +34,10 @@ test("800px 이상 모바일 가로에서 전체 튜토리얼을 탭으로 완�
   await page.getByRole("button", { name: "인터넷 영상 촬영 시작" }).click();
   await expect(page.getByTestId("settlement-panel")).toBeVisible({ timeout: 7_000 });
   await expect(page.getByLabel("Phaser 게임 장면")).toHaveAttribute("data-scene", "OfficeScene");
-  await expect(page.getByRole("button", { name: /모루, .*선택/ })).toBeVisible();
+  await expect(page.getByRole("button", { name: /헤드폰 젤리형, .*선택/ })).toBeVisible();
   await page.getByRole("button", { name: "정산 반영" }).click();
   await systemMenu.getByRole("button", { name: /^외계인 / }).click();
+  await expect(page.getByTestId("general-scouting-panel")).toContainText("꽃 식물형");
   await page.getByRole("button", { name: "해금 안내 확인 완료" }).click();
   await systemMenu.getByRole("button", { name: /행동/ }).click();
   await expect(page.getByTestId("facility-goal-panel")).toBeVisible();

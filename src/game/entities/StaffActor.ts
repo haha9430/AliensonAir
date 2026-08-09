@@ -91,7 +91,8 @@ export class StaffActor extends Phaser.GameObjects.Container {
 
   private render() {
     const color = stableMarkerColor(this.staffId);
-    const tired = this.placement.fatigue >= 70;
+    const tired = this.placement.staminaMax > 0
+      && this.placement.staminaCurrent / this.placement.staminaMax <= 0.25;
     const working = WORKING_ACTIVITIES.has(this.placement.activity);
     const emphasized = this.placement.selected || this.hovering || this.focused;
     this.marker.clear();

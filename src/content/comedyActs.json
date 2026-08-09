@@ -7,7 +7,7 @@
     "performerCount": { "min": 1, "max": 1 },
     "durationSeconds": 25,
     "baseCost": 120,
-    "statWeights": { "physicalComedy": 0.48, "seriousness": 0.22, "intelligence": 0.2 },
+    "statWeights": { "popularity": 0.2, "humor": 0.48, "charisma": 0.22 },
     "baseQuality": 12,
     "baseRisk": 8
   },
@@ -19,7 +19,7 @@
     "performerCount": { "min": 1, "max": 1 },
     "durationSeconds": 35,
     "baseCost": 150,
-    "statWeights": { "physicalComedy": 0.25, "seriousness": 0.38, "intelligence": 0.27 },
+    "statWeights": { "popularity": 0.27, "humor": 0.25, "charisma": 0.38 },
     "baseQuality": 11,
     "baseRisk": 6
   },
@@ -31,7 +31,7 @@
     "performerCount": { "min": 1, "max": 1 },
     "durationSeconds": 40,
     "baseCost": 130,
-    "statWeights": { "physicalComedy": 0.18, "seriousness": 0.3, "intelligence": 0.42 },
+    "statWeights": { "popularity": 0.42, "humor": 0.18, "charisma": 0.3 },
     "baseQuality": 10,
     "baseRisk": 7
   }

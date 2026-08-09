@@ -1,6 +1,12 @@
 import { z } from "zod";
 import { staffStatsSchema } from "./staffSchema";
 
+const legacyStaffStatsSchema = z.object({
+  physicalComedy: z.number().min(0).max(100),
+  seriousness: z.number().min(0).max(100),
+  intelligence: z.number().min(0).max(100),
+});
+
 const conditionSchema = z.object({
   mood: z.number().min(0).max(100),
   fatigue: z.number().min(0).max(100),
@@ -9,14 +15,22 @@ const conditionSchema = z.object({
   focus: z.number().min(0),
 });
 
-const staffStateSchema = z.object({
+const legacyStaffStateSchema = z.object({
   id: z.string(),
-  baseStats: staffStatsSchema,
+  baseStats: legacyStaffStatsSchema,
   condition: conditionSchema,
   experience: z.number().nonnegative(),
 });
 
-export const persistedGameStateV1Schema = z.object({
+const staffStateSchema = z.object({
+  id: z.string(),
+  baseStats: staffStatsSchema,
+  maxStamina: z.number().positive().max(100),
+  condition: conditionSchema,
+  experience: z.number().nonnegative(),
+});
+
+const commonGameStateSchema = z.object({
   screen: z.enum(["title", "game"]),
   status: z.enum(["not_started", "running", "paused"]),
   company: z.object({
@@ -28,9 +42,7 @@ export const persistedGameStateV1Schema = z.object({
   activeView: z.enum(["prologue", "scouting", "staff", "meeting", "trends", "scheduling", "performance", "settlement", "general_scouting", "facilities", "office"]),
   staffCandidateIds: z.array(z.string()),
   staffRosterIds: z.array(z.string()),
-  staffById: z.record(z.string(), staffStateSchema),
   selectedStaffId: z.string().nullable(),
-  meeting: z.object({ activityId: z.string().nullable(), growthStat: z.enum(["physicalComedy", "seriousness", "intelligence"]).nullable(), result: z.unknown().nullable() }),
   performanceDraft: z.object({ performerId: z.string().nullable(), actId: z.string().nullable() }),
   performancePlan: z.unknown().nullable(),
   performanceResult: z.unknown().nullable(),
@@ -38,6 +50,11 @@ export const persistedGameStateV1Schema = z.object({
     scouting: z.boolean(), staff: z.boolean(), meetings: z.boolean(), trends: z.boolean(), scheduling: z.boolean(), performance: z.boolean(), settlement: z.boolean(), generalScouting: z.boolean(), facilities: z.boolean(),
   }),
   facilityGoal: z.unknown().nullable(),
+});
+
+export const persistedGameStateV1Schema = commonGameStateSchema.extend({
+  staffById: z.record(z.string(), legacyStaffStateSchema),
+  meeting: z.object({ activityId: z.string().nullable(), growthStat: z.enum(["physicalComedy", "seriousness", "intelligence"]).nullable(), result: z.unknown().nullable() }),
 });
 
 const prologueStateSchema = z.object({
@@ -52,43 +69,44 @@ const prologueStateSchema = z.object({
 const hubNavigationStateSchema = z.object({
   selectedSystem: z.enum(["planning", "filming", "staff", "actions", "shop"]).nullable(),
   openPanel: z.enum([
-    "scouting",
-    "staff-detail",
-    "personal-meeting",
-    "trend",
-    "performance-planning",
-    "filming",
-    "settlement",
-    "general-scouting",
-    "facility",
-    "company-summary",
-    "shop",
+    "scouting", "staff-detail", "personal-meeting", "trend", "performance-planning", "filming", "settlement",
+    "general-scouting", "facility", "company-summary", "shop",
   ]).nullable(),
   objectiveCollapsed: z.boolean(),
   notice: z.string().nullable(),
 });
 
-export const persistedGameStateSchema = persistedGameStateV1Schema.extend({
+export const persistedGameStateV2Schema = persistedGameStateV1Schema.extend({
   prologue: prologueStateSchema,
   hub: hubNavigationStateSchema.optional(),
 });
 
-export const saveEnvelopeV1Schema = z.object({
-  version: z.literal(1),
+export const persistedGameStateSchema = commonGameStateSchema.extend({
+  staffById: z.record(z.string(), staffStateSchema),
+  meeting: z.object({ activityId: z.string().nullable(), growthStat: z.enum(["popularity", "humor", "charisma"]).nullable(), result: z.unknown().nullable() }),
+  prologue: prologueStateSchema,
+  hub: hubNavigationStateSchema.optional(),
+});
+
+const envelopeMetadataSchema = z.object({
   slotId: z.string(),
   createdAt: z.string(),
   savedAt: z.string(),
   playTimeSeconds: z.number().nonnegative(),
   buildVersion: z.string(),
+});
+
+export const saveEnvelopeV1Schema = envelopeMetadataSchema.extend({
+  version: z.literal(1),
   gameState: persistedGameStateV1Schema,
 });
 
-export const saveEnvelopeSchema = z.object({
+export const saveEnvelopeV2Schema = envelopeMetadataSchema.extend({
   version: z.literal(2),
-  slotId: z.string(),
-  createdAt: z.string(),
-  savedAt: z.string(),
-  playTimeSeconds: z.number().nonnegative(),
-  buildVersion: z.string(),
+  gameState: persistedGameStateV2Schema,
+});
+
+export const saveEnvelopeSchema = envelopeMetadataSchema.extend({
+  version: z.literal(3),
   gameState: persistedGameStateSchema,
 });

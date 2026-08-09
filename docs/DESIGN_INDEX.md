@@ -65,6 +65,12 @@
 | [스카우트 및 고용](https://app.notion.com/p/3b53dd2dc19d81d3a9f8f1ccf01d5cc5) | `docs/system/SCOUTING_SYSTEM.md` |
 | [회사·시설 성장](https://app.notion.com/p/3b53dd2dc19d81c3838cead857e3e4e2) | `docs/system/COMPANY_FACILITY_SYSTEM.md` |
 
+## 공식 캐릭터 문서
+
+- [공식 캐릭터 로스터](design/characters/CHARACTER_ROSTER.md): `character_01~07`의 availability, provisional 상태와 공통 에셋 계약
+- `docs/design/characters/character_01.md`부터 `character_07.md`: 캐릭터별 외형·성향·게임플레이 기준
+- [Office 직원 스프라이트 규격](art/OFFICE_STAFF_SPRITE_SPEC.md): 원화와 런타임 스프라이트의 분리 및 제작 계약
+
 ## 허브 문서 관계
 
 - [UI 흐름](design/UI_FLOW.md): 허브와 시스템 패널의 탐색 규칙

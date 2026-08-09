@@ -9,14 +9,15 @@ const makeStaff = (staffId: string, activity: OfficeStaffActivity = "idle"): Off
   name: staffId,
   activity,
   mood: 50,
-  fatigue: 0,
+    staminaCurrent: 70,
+    staminaMax: 70,
   selected: false,
 });
 
 describe("Office Hub 직원 배치", () => {
   it("현재 행동을 튜토리얼 상태의 Office 활동으로 변환한다", () => {
     const initial = createInitialGameState();
-    const staffId = "staff_glim_001";
+    const staffId = "character_01";
     expect(resolveOfficeStaffActivity(initial, staffId)).toBe("idle");
     expect(resolveOfficeStaffActivity({
       ...initial,

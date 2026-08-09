@@ -62,6 +62,8 @@ SVG는 직접 검수한 단순 UI 도형과 로고에만 사용한다. 생성된
 
 ## 캐릭터 일관성
 
+공식 로스터 원화는 `art-source/characters/references/character_01.png`부터 `character_07.png`까지다. 이 파일은 외형·실루엣 기준이며 Vite 런타임 입력이 아니다. 승인된 초상화와 Office 스프라이트는 각각 `public/assets/characters/portraits/{character_id}/`, `public/assets/characters/office/{character_id}/`에 별도로 제작한다.
+
 캐릭터마다 다음 기준 자료를 먼저 만든다.
 
 - 정면 전신
@@ -84,10 +86,10 @@ SVG는 직접 검수한 단순 UI 도형과 로고에만 사용한다. 생성된
 - 아틀라스 키는 `캐릭터_동작_프레임` 형식 사용
 
 ```text
-staff_glim_idle_01
-staff_glim_idle_02
-staff_glim_talk_01
-staff_glim_laugh_01
+character_01_idle_front_01
+character_01_idle_front_02
+character_01_talk_front_01
+character_01_work_front_01
 ```
 
 ## UI 에셋 규칙
@@ -117,7 +119,7 @@ staff_glim_laugh_01
 예시:
 
 ```text
-staff_glim_portrait_happy_v01.png
+character_01_portrait_happy_v01.png
 bg_office_rental_night_v02.webp
 ui_button_primary_pressed_v01.png
 sfx_audience_laugh_small_01.ogg

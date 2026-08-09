@@ -2,6 +2,7 @@ import { create } from "zustand";
 import { comedyActDefinitions, prologueCutsceneDefinition, staffDefinitions, trendDefinitions } from "@/content";
 import { createInitialGameState, type GameState, type HubPanel, type HubSystem, type TutorialView } from "@/domain/models/GameState";
 import type { StatKey } from "@/domain/models/StaffStats";
+import { createInitialStaffCondition } from "@/domain/models/Staff";
 import { calculateExpectedRange, simulatePerformance } from "@/domain/services/performanceSimulator";
 import { createFirstFacilityGoal } from "@/domain/services/tutorialProgression";
 import { applySettlement } from "@/domain/systems/economySystem";
@@ -165,7 +166,8 @@ export const useGameStore = create<GameStore>((set, get) => ({
         [staffId]: {
           id: staffId,
           baseStats: { ...definition.initialStats },
-          condition: { ...definition.startingCondition },
+          maxStamina: definition.maxStamina,
+          condition: createInitialStaffCondition(),
           experience: 0,
         },
       },

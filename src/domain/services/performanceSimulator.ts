@@ -22,9 +22,9 @@ export const calculateExpectedRange = (
   trend: TrendRule,
 ) => {
   const weighted =
-    effectiveStats.physicalComedy * act.statWeights.physicalComedy +
-    effectiveStats.seriousness * act.statWeights.seriousness +
-    effectiveStats.intelligence * act.statWeights.intelligence;
+    effectiveStats.popularity * act.statWeights.popularity +
+    effectiveStats.humor * act.statWeights.humor +
+    effectiveStats.charisma * act.statWeights.charisma;
   const tagWeight = Math.max(1, ...act.tags.map((tag) => trend.actTagWeights[tag] ?? 1));
   const center = clamp(weighted * tagWeight + act.baseQuality);
   return { min: clamp(center - 8), max: clamp(center + 8) };
@@ -41,15 +41,15 @@ export const simulatePerformance = ({
   const variance = () => (random() - 0.5) * 14;
   const tagWeight = Math.max(1, ...act.tags.map((tag) => trend.actTagWeights[tag] ?? 1));
   const weighted =
-    effectiveStats.physicalComedy * act.statWeights.physicalComedy +
-    effectiveStats.seriousness * act.statWeights.seriousness +
-    effectiveStats.intelligence * act.statWeights.intelligence;
+    effectiveStats.popularity * act.statWeights.popularity +
+    effectiveStats.humor * act.statWeights.humor +
+    effectiveStats.charisma * act.statWeights.charisma;
   const quality = clamp(weighted * tagWeight + act.baseQuality + variance());
   const stability = clamp(
-    effectiveStats.seriousness * 0.62 + effectiveStats.intelligence * 0.25 + 24 - act.baseRisk - trend.risk + variance(),
+    effectiveStats.charisma * 0.62 + effectiveStats.popularity * 0.25 + 24 - act.baseRisk - trend.risk + variance(),
   );
   const laughter = clamp(
-    effectiveStats.physicalComedy * 0.48 + effectiveStats.intelligence * 0.24 + quality * 0.38 + variance(),
+    effectiveStats.humor * 0.48 + effectiveStats.popularity * 0.24 + quality * 0.38 + variance(),
   );
   const buzz = clamp(laughter * 0.45 + quality * 0.35 + tagWeight * 12 + variance());
   const fanConversion = clamp((laughter + quality + stability) / 3 + variance() * 0.35);
@@ -60,7 +60,7 @@ export const simulatePerformance = ({
 
   const causes = [
     tagWeight > 1 ? `트렌드와 코너 태그가 맞아 반응이 ${Math.round((tagWeight - 1) * 100)}% 강화됨` : "트렌드 기본 보정 적용",
-    stability >= 65 ? "진지함과 준비가 촬영 흐름을 안정시킴" : "첫 촬영이라 안정성에 변동이 있었음",
+    stability >= 65 ? "카리스마와 준비가 촬영 흐름을 안정시킴" : "첫 촬영이라 안정성에 변동이 있었음",
     condition.confidence >= 55 ? "미팅으로 높아진 자신감이 표현에 도움" : "아직 자신감을 더 키울 여지가 있음",
   ].slice(0, 3);
 

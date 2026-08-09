@@ -19,6 +19,7 @@ export default defineConfig({
       "tests/unit/hubNavigation.test.ts",
       "tests/unit/officeZones.test.ts",
       "tests/unit/officeStaffLayout.test.ts",
+      "tests/unit/scoutingService.test.ts",
       "tests/integration/contentValidation.test.ts",
       "tests/integration/tutorialFlow.test.ts",
       "tests/integration/saveLoad.test.ts"

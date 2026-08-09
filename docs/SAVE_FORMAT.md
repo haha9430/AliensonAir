@@ -98,6 +98,32 @@ const migrations: Record<number, Migration> = {
 - 제거된 콘텐츠 ID에는 대체 규칙을 둔다.
 - 복구할 수 없으면 오류 원인과 세이브 내보내기를 제공한다.
 
+현재 세이브 버전은 `3`이다. 버전 3에서는 공식 캐릭터 ID와 `인기·유머·카리스마·최대 체력` 모델을 사용한다.
+
+### 프로토타입 직원 호환 변환
+
+프로토타입 ID는 신규 콘텐츠에 남기지 않고 마이그레이션에서만 다음처럼 변환한다.
+
+```text
+staff_glim_001 → character_01
+staff_moru_001 → character_04
+staff_podo_001 → character_05
+```
+
+이는 설정상 동일 인물이라는 뜻이 아니라 기존 진행을 살리기 위한 기술적 대응이다. 로스터, `staffById`, 선택 직원, 후보, 미팅 대상과 공연 편성 등 중첩 참조에도 같은 변환을 적용한다. 충돌 시 고용 상태를 유지하고 성장 경험치가 높은 상태를 우선하며 로스터 ID는 중복 제거한다. 알 수 없는 ID는 전체 세이브를 실패시키지 않고 보존한다.
+
+구 능력치는 다음 결정론적 호환식으로 한 번만 변환한다.
+
+```text
+humor = physicalComedy
+charisma = seriousness
+popularity = round((seriousness + intelligence) / 2)
+stamina.max = 100
+stamina.current = clamp(100 - fatigue, 0, 100)
+```
+
+현재 체력은 저장된 `fatigue`와 `maxStamina`에서 계산하므로 두 값을 별도 저장해 불일치시키지 않는다.
+
 ## 설정 저장
 
 localStorage에는 다음과 같은 가벼운 설정만 저장한다.

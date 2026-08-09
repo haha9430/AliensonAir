@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import { createInitialGameState } from "@/domain/models/GameState";
 import { loadAutosave, saveAutosave } from "@/persistence/saveRepository";
 import { migrateLegacyHubNavigation, migrateSaveEnvelope } from "@/persistence/migrations";
+import { getStaffStamina } from "@/domain/models/Staff";
+import type { GameState } from "@/domain/models/GameState";
 
 describe("자동 저장", () => {
   it("저장 후 새로고침에 해당하는 재로드에서도 튜토리얼 단계가 유지된다", async () => {
@@ -69,7 +71,7 @@ describe("자동 저장", () => {
     expect(loaded?.activeView).toBe("scouting");
   });
 
-  it("버전 1 세이브를 컷신 완료 상태가 포함된 버전 2로 마이그레이션한다", () => {
+  it("버전 1 세이브를 컷신 완료 상태가 포함된 최신 버전으로 마이그레이션한다", () => {
     const { prologue: _prologue, saveStatus: _saveStatus, hydrated: _hydrated, ...legacyState } = {
       ...createInitialGameState(),
       screen: "game" as const,
@@ -91,10 +93,74 @@ describe("자동 저장", () => {
       gameState: legacyState,
     });
 
-    expect(migrated.version).toBe(2);
+    expect(migrated.version).toBe(3);
     expect(migrated.gameState.prologue.completed).toBe(true);
     expect(migrated.gameState.prologue.startingFundsGranted).toBe(true);
     expect(migrated.gameState.tutorialStep).toBe(5);
+  });
+
+  it("버전 2의 레거시 직원 ID·능력치와 모든 공연 참조를 공식 로스터로 변환한다", async () => {
+    const initial = createInitialGameState();
+    const { saveStatus: _saveStatus, hydrated: _hydrated, ...gameState } = initial;
+    void _saveStatus;
+    void _hydrated;
+    const legacyStaff = (id: string, physicalComedy: number, seriousness: number, intelligence: number, experience: number, fatigue = 8) => ({
+      id,
+      baseStats: { physicalComedy, seriousness, intelligence },
+      condition: { mood: 44, fatigue, confidence: 56, relationship: 22, focus: 2 },
+      experience,
+    });
+    const migrated = migrateSaveEnvelope({
+      version: 2,
+      slotId: "autosave_tutorial",
+      createdAt: "2026-08-08T00:00:00.000Z",
+      savedAt: "2026-08-08T00:00:00.000Z",
+      playTimeSeconds: 0,
+      buildVersion: "legacy",
+      gameState: {
+        ...gameState,
+        staffCandidateIds: ["staff_glim_001", "staff_moru_001", "staff_podo_001"],
+        staffRosterIds: ["staff_glim_001", "character_01", "custom_unknown"],
+        staffById: {
+          staff_glim_001: legacyStaff("staff_glim_001", 60, 40, 50, 12),
+          character_01: legacyStaff("character_01", 55, 34, 43, 3),
+          custom_unknown: legacyStaff("custom_unknown", 33, 44, 55, 7),
+        },
+        selectedStaffId: "staff_glim_001",
+        meeting: { activityId: "idea_exchange", growthStat: "intelligence", result: { targetStaffId: "staff_glim_001", growthStat: "intelligence" } },
+        performanceDraft: { performerId: "staff_moru_001", actId: "act_badge_confusion_01" },
+        performancePlan: { id: "legacy_plan", type: "internet_video", theme: "legacy", performerIds: ["staff_podo_001"], actIds: [], seed: 1, expectedRange: { min: 1, max: 2 }, trendEffectIds: [] },
+      },
+    });
+
+    expect(migrated.version).toBe(3);
+    expect(migrated.gameState.staffCandidateIds).toEqual(["character_01", "character_04", "character_05"]);
+    expect(migrated.gameState.staffRosterIds).toEqual(["character_01", "custom_unknown"]);
+    expect(migrated.gameState.selectedStaffId).toBe("character_01");
+    expect(migrated.gameState.staffById.character_01).toMatchObject({
+      id: "character_01",
+      baseStats: { popularity: 45, humor: 60, charisma: 40 },
+      maxStamina: 100,
+      experience: 12,
+    });
+    expect(getStaffStamina(migrated.gameState.staffById.character_01)).toEqual({ current: 92, max: 100 });
+    expect(migrated.gameState.staffById.custom_unknown.baseStats).toEqual({ popularity: 50, humor: 33, charisma: 44 });
+    expect(migrated.gameState.meeting.growthStat).toBe("popularity");
+    expect(migrated.gameState.performanceDraft.performerId).toBe("character_04");
+    expect((migrated.gameState.performancePlan as { performerIds: string[] }).performerIds).toEqual(["character_05"]);
+    expect((migrated.gameState.meeting.result as { targetStaffId: string }).targetStaffId).toBe("character_01");
+
+    await saveAutosave({
+      ...initial,
+      ...migrated.gameState,
+      hub: initial.hub,
+      saveStatus: "idle",
+      hydrated: true,
+    } as GameState);
+    const reloaded = await loadAutosave();
+    expect(reloaded?.staffRosterIds).toEqual(["character_01", "custom_unknown"]);
+    expect(reloaded?.selectedStaffId).toBe("character_01");
+    expect(reloaded?.staffById.character_01.baseStats).toEqual({ popularity: 45, humor: 60, charisma: 40 });
   });
   it("기존 information 선택값은 직원 상세 패널일 때만 staff로 복원한다", () => {
     expect(migrateLegacyHubNavigation({

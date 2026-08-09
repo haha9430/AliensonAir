@@ -15,7 +15,8 @@ Office Hub 직원은 초상화나 캐릭터 원화를 축소한 이미지가 아
 - 머리·촉수·팔 등 체형 차이는 셀 내부 위쪽·좌우 여백으로 처리하고 발 기준점을 바꾸지 않는다.
 - 초상화와 Office 스프라이트는 별도 에셋이며 서로 대체하지 않는다.
 - 그림자는 캐릭터 프레임에 굽지 않고 Phaser 오브젝트 또는 별도 공용 texture로 렌더링한다.
-- 직원 ID와 에셋 키는 기존 `staff.json`의 안정적인 영문 ID를 사용한다. 캐릭터 기획 문서 이름을 임의로 매핑하지 않는다.
+- 직원 ID와 에셋 키는 공식 로스터의 `character_01~07`을 동일하게 사용한다. 작업명은 provisional이며 파일 키에 포함하지 않는다.
+- `art-source/characters/references/{character_id}.png`는 실루엣·색상 검수용 원화다. 원화를 런타임 스프라이트로 직접 축소하지 않는다.
 
 ### 파일명과 atlas 키
 
@@ -24,8 +25,8 @@ public/assets/characters/office/{staff_id}/{staff_id}_office.png
 public/assets/characters/office/{staff_id}/{staff_id}_office.json
 
 {staff_id}_{state}_{direction}_{frame}
-staff_glim_001_idle_front_01
-staff_glim_001_walk_left_03
+character_01_idle_front_01
+character_01_walk_left_03
 ```
 
 최종 승인 전 임시 이미지를 위 런타임 경로에 저장하지 않는다.
@@ -65,6 +66,7 @@ staff_glim_001_walk_left_03
 - [ ] 프레임 전환 중 발 바닥선과 중심이 흔들리지 않는다.
 - [ ] 1280×720과 800×360에서 직원과 시설이 구분된다.
 - [ ] 초상화나 원본 캐릭터 일러스트를 직접 축소하지 않았다.
+- [ ] 런타임 파일은 `public/assets/characters/office/{character_id}/` 계약을 따른다.
 - [ ] 투명 가장자리, 그림자와 FX가 교체 가능한 레이어로 분리됐다.
 - [ ] `idle`, `walk`, `talk`, `work`, `shoot`, `rest` 키가 런타임 계약과 일치한다.
 - [ ] 상태가 색상 외의 outline·아이콘·동작으로도 전달된다.

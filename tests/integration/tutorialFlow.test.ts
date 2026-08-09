@@ -5,14 +5,15 @@ import { useGameStore } from "@/store/gameStore";
 const reachSettlement = () => {
   useGameStore.getState().startNewGame();
   useGameStore.getState().completePrologue();
-  useGameStore.getState().hireStaff("staff_glim_001");
+  useGameStore.getState().hireStaff("character_01");
   useGameStore.getState().confirmStaffInfo();
-  useGameStore.getState().runMeeting("casual_chat", "physicalComedy");
+  useGameStore.getState().runMeeting("casual_chat", "humor");
   useGameStore.getState().confirmMeetingResult();
   useGameStore.getState().confirmTrend();
-  useGameStore.getState().selectScheduleStaff("staff_glim_001");
+  useGameStore.getState().selectScheduleStaff("character_01");
   useGameStore.getState().selectScheduleAct("act_badge_confusion_01");
   useGameStore.getState().confirmSchedule();
+  expect(useGameStore.getState().performancePlan?.performerIds).toEqual(["character_01"]);
   useGameStore.getState().finishPerformance();
 };
 
