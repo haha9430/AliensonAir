@@ -28,7 +28,13 @@ aliens-on-air/
 │  ├─ GAME_FLOW.md
 │  ├─ MOBILE_LANDSCAPE.md
 │  ├─ SAVE_FORMAT.md
-│  └─ TESTING.md
+│  ├─ TESTING.md
+│  └─ art/
+│     ├─ ASSET_PRODUCTION_SPEC.md
+│     ├─ ASSET_PRODUCTION_CHECKLIST.md
+│     ├─ ASSET_MANIFEST.md
+│     ├─ OFFICE_HUB_BACKGROUND_SPEC.md
+│     └─ OFFICE_STAFF_SPRITE_SPEC.md
 ├─ public/
 │  ├─ assets/
 │  │  ├─ characters/
@@ -44,6 +50,9 @@ aliens-on-air/
 │  ├─ manifest.webmanifest
 │  └─ robots.txt
 ├─ art-source/
+│  ├─ start/
+│  ├─ protagonist/
+│  ├─ prologue/
 │  ├─ characters/
 │  ├─ backgrounds/
 │  ├─ ui/
@@ -442,6 +451,9 @@ public/assets/
 
 ```text
 art-source/
+├─ start/                       # 시작 화면 배경·로고·캐릭터 레이어 원본
+├─ protagonist/                 # 직원과 분리된 인간 주인공 초상·Office 원본
+├─ prologue/                    # 16컷 공통 세트·소품·컷신 캐릭터 원본
 ├─ characters/
 │  ├─ references/
 │  ├─ expressions/
@@ -517,6 +529,9 @@ tests/
 |---|---|
 | `ARCHITECTURE.md` | React, Phaser, Zustand, 도메인 로직의 연결 방식 |
 | `ASSET_GUIDE.md` | 해상도, 파일 형식, 이름 규칙, 아트 스타일 |
+| `art/ASSET_PRODUCTION_SPEC.md` | 시작 화면·16컷·주인공·창립 멤버의 제작 규격과 프롬프트 |
+| `art/ASSET_PRODUCTION_CHECKLIST.md` | 제작, 승인, export와 런타임 연결 상태 |
+| `art/ASSET_MANIFEST.md` | asset key, source/runtime 경로, 크기, 알파와 fallback |
 | `CONTENT_SCHEMA.md` | JSON 필드, 고정 ID와 Zod 검증 규칙 |
 | `GAME_FLOW.md` | 첫 플레이 및 일·주·시즌 루프 |
 | `design/UI_FLOW.md` | `OfficeHub`와 시스템 패널 탐색 규칙 |

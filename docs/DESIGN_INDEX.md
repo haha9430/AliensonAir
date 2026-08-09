@@ -39,6 +39,7 @@
 13. `docs/SAVE_FORMAT.md`
 14. `docs/TESTING.md`
 15. 그래픽 작업 시 `docs/ASSET_GUIDE.md`와 `art-source/references/REFERENCES_GUIDE.md`
+16. 시작 화면·프롤로그·캐릭터 제작 시 `docs/art/ASSET_PRODUCTION_SPEC.md`, `ASSET_PRODUCTION_CHECKLIST.md`, `ASSET_MANIFEST.md`
 
 ## Game Info 대응표
 
@@ -71,6 +72,13 @@
 - [공식 캐릭터 로스터](design/characters/CHARACTER_ROSTER.md): `character_01~07`의 availability, provisional 상태와 공통 에셋 계약
 - `docs/design/characters/character_01.md`부터 `character_07.md`: 캐릭터별 외형·성향·게임플레이 기준
 - [Office 직원 스프라이트 규격](art/OFFICE_STAFF_SPRITE_SPEC.md): 원화와 런타임 스프라이트의 분리 및 제작 계약
+
+## 그래픽 제작 패키지
+
+- [에셋 제작 규격](art/ASSET_PRODUCTION_SPEC.md): 시작 화면 레이어, 16컷 프롤로그, 주인공·창립 멤버 초상화와 Office atlas의 공통 계약
+- [에셋 제작 체크리스트](art/ASSET_PRODUCTION_CHECKLIST.md): 미착수부터 런타임 연결 완료까지 제작 상태 관리
+- [에셋 제작 매니페스트](art/ASSET_MANIFEST.md): asset key, source/runtime 경로, 크기, 알파, fallback과 승인 상태
+- [참조 이미지 가이드](../art-source/references/REFERENCES_GUIDE.md): 시작 화면·프롤로그·Office Hub·캐릭터 원화의 참고 범위와 금지 사항
 
 ## 허브 문서 관계
 
