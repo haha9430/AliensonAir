@@ -38,11 +38,20 @@ Codex와 작업자는 다음 순서를 지킨다.
 현재 프롤로그와 인간 주인공 디자인 기준은 다음과 같다.
 
 ```text
+art-source/references/gdd_start_reference_01.png
 art-source/references/gdd_prologue_reference_01.png
 art-source/characters/references/character_main.png
 ```
 
 이 이미지를 사용하는 구체적인 참고 범위는 `REFERENCES_GUIDE.md`를 기준으로 한다. 프롤로그 레퍼런스 한 장을 컷별로 잘라 쓰거나 인간 주인공 원화를 Office 스프라이트로 축소하지 않는다. 컷신 대사·번호·시작 입력은 React UI로 렌더링하고 승인 에셋 전에는 Phaser 도형·색상·텍스트 fallback을 사용한다.
+
+시작 화면, 16컷 프롤로그와 우선 제작 캐릭터 4명의 상세 제작 계약은 다음 문서를 단일 패키지로 사용한다.
+
+- [에셋 제작 규격](art/ASSET_PRODUCTION_SPEC.md): 해상도, 레이어, asset key, 컷별 프롬프트와 검수 기준
+- [제작 체크리스트](art/ASSET_PRODUCTION_CHECKLIST.md): 제작·승인·export·연결 상태 관리
+- [제작 매니페스트](art/ASSET_MANIFEST.md): 예정 파일, runtime 경로, fallback과 승인 여부
+
+현재 Phaser 기준 해상도는 1280×720이다. 배경·컷신의 640×360 논리 픽셀 마스터와 2배 nearest-neighbor export, Office 셀 128×128은 제작 초안이며 첫 샘플 승인 후 최종 확정한다. 이 수치를 근거로 런타임 설정을 자동 변경하지 않는다.
 
 참조 이미지에서는 사무실 배경이 유지되는 허브, 상단 상태 바, 좌측 진행 정보, 우측 시스템 메뉴, 하단 회사 현황과 중앙 작업 패널의 정보 계층을 참고한다. 참조 이미지를 최종 에셋으로 직접 사용하거나 일부를 잘라 사용하지 않으며, 임시 수치·버튼명·캐릭터·고정 역할 표현도 복제하지 않는다.
 

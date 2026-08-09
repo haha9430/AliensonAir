@@ -10,10 +10,20 @@
 
 | ID | 파일 경로 | 역할 | 런타임 사용 |
 |---|---|---|---|
+| `ref_gdd_start_01` | `art-source/references/gdd_start_reference_01.png` | 시작 화면 구도, 색감, 조명, 로고 크기와 메뉴 배치를 위한 기획 레퍼런스 | 사용하지 않음 |
 | `ref_gdd_officehub_ui_01` | `art-source/references/gdd_officehub_ui_reference_01.png` | Office Hub HUD 배치와 정보 계층을 위한 기획 레퍼런스 | 사용하지 않음 |
 | `asset_officehub_background_01` | `art-source/backgrounds/officehub/officehub_background.png` | UI와 캐릭터가 올라오기 전 중앙 Office Scene의 기준 배경 | 승인본을 `public/assets`에 복사해 사용 |
 | `ref_gdd_prologue_01` | `art-source/references/gdd_prologue_reference_01.png` | 16컷 프롤로그의 분위기와 장면 구성 기준 | 사용하지 않음 |
 | `ref_character_main_01` | `art-source/characters/references/character_main.png` | 인간 주인공 외형 기준 원화 | 사용하지 않음 |
+
+### 시작 화면 레퍼런스 사용 범위
+
+- `gdd_start_reference_01.png`에서는 따뜻한 방송 준비실 구도, 중앙 인물군, 상단 로고 크기, 하단 메뉴 안전 영역과 네온 조명 분위기만 참고한다.
+- 실제 공식 시작 화면 등장 인물은 `character_main`, `character_01`, `character_04`, `character_05`다.
+- 레퍼런스에 다른 외계인이 있더라도 최신 공식 로스터와 창립 멤버 결정보다 우선하지 않는다. 특히 `character_06`을 창립 멤버로 취급하지 않는다.
+- `게임 시작`, `설정`, `크레딧`, `아무 키나 누르세요` 등 이미지 속 UI 문구는 재사용하지 않고 React에서 렌더링한다.
+- 배경, 로고, 네 캐릭터, 접지 그림자, 네온 FX와 아이콘을 교체 가능한 개별 레이어로 제작한다.
+- 레퍼런스 원본을 자르거나 캐릭터를 지워 런타임 배경으로 만들지 않는다.
 
 ### Office Hub UI 레퍼런스에서 참고할 요소
 
@@ -32,7 +42,7 @@
 
 레퍼런스 전체를 한 장의 최종 UI로 사용하거나 일부를 잘라 런타임 에셋으로 사용하지 않는다.
 
-기존 미팅 UI 레퍼런스는 폐기되었으며 신규 UI, 프롬프트와 검수 기준으로 사용하지 않는다. 프롤로그와 인간 주인공 레퍼런스도 직접 크롭·축소하거나 런타임에서 로드하지 않는다. 승인 에셋 전에는 교체 가능한 asset key와 도형·텍스트 fallback을 사용한다.
+기존 미팅 UI 레퍼런스는 폐기되었으며 신규 UI, 프롬프트와 검수 기준으로 사용하지 않는다. 시작 화면, 프롤로그와 인간 주인공 레퍼런스도 직접 크롭·축소하거나 런타임에서 로드하지 않는다. 승인 에셋 전에는 교체 가능한 asset key와 도형·텍스트 fallback을 사용한다.
 
 ### Office Hub 기준 배경
 
@@ -54,9 +64,12 @@
 
 파일이 없거나 열리지 않으면 보지 않은 상태로 대체 이미지를 만들지 않는다.
 
+시작 화면·16컷 프롤로그·주인공·창립 멤버의 실제 제작 크기, asset key, 프롬프트와 승인 기준은 [`docs/art/ASSET_PRODUCTION_SPEC.md`](../../docs/art/ASSET_PRODUCTION_SPEC.md)를 따른다.
+
 ## 파일과 경로 규칙
 
 ```text
+art-source/references/gdd_start_reference_01.png
 art-source/references/gdd_officehub_ui_reference_01.png
 art-source/references/gdd_prologue_reference_01.png
 art-source/characters/references/character_main.png
