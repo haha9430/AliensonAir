@@ -84,6 +84,10 @@ interface ScoutContractDefinition {
 
 밸런스 조정은 `traits.json`, `scoutUnlocks.json`, `scoutContracts.json`만 수정하고 `npm run validate:content`와 관련 테스트를 실행한다.
 
+## 직원 행동 콘텐츠
+
+`staffActions.json`은 즉시 행동의 비용과 기본 효과를 정의한다. 현재 `rest`는 `status`, `companyEnergyCost`, `baseStaminaRecovery`, `target`을 가지며 provisional 기준은 에너지 5와 체력 20이다. 특성 보정은 `traits.json`의 `rest_recovery / rest.staminaRecovery` 효과로 분리하고 UI에 수치를 복제하지 않는다.
+
 ## 능력치와 체력
 
 기본 능력치는 인기·유머·카리스마다. 체력 최대값은 캐릭터 정의와 런타임 직원 상태에 저장하고 현재값은 피로에서 계산한다. 트렌드와 공연 코너의 `statWeights`도 같은 세 키를 사용한다.

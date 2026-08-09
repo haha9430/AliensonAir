@@ -89,5 +89,10 @@ test("프롤로그부터 첫 시설 업그레이드 목표까지 완료하고 �
   await expect(page.locator('[data-character-id="character_02"]').getByRole("button", { name: "고용 완료" })).toBeDisabled();
   await page.getByRole("button", { name: "패널 닫기" }).click();
   await page.getByRole("navigation", { name: "시스템 메뉴" }).getByRole("button", { name: /행동/ }).click();
+  await expect(page.getByTestId("rest-action-panel")).toBeVisible();
+  await page.getByTestId("rest-action-panel").getByRole("button", { name: /외눈 마술사형.*체력/ }).click();
+  const restButton = page.getByTestId("rest-action-panel").getByRole("button", { name: "휴식시키기 ⚡ -5" });
+  await restButton.dblclick();
+  await expect(page.getByTestId("rest-action-panel").getByRole("status")).toContainText("회사 에너지 5가 남았습니다");
   await expect(page.getByTestId("facility-goal-panel")).toContainText("촬영 공간 2단계 만들기");
 });

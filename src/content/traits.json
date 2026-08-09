@@ -37,9 +37,21 @@
         "priority": 30,
         "uiDescription": "미팅의 긍정적인 기분 회복 +10%",
         "implementationStatus": "active"
+      },
+      {
+        "id": "effect_photosynthesis_rest_recovery",
+        "trigger": "rest_recovery",
+        "condition": { "type": "always" },
+        "target": "rest.staminaRecovery",
+        "scope": "self",
+        "operation": "multiply",
+        "value": 1.1,
+        "priority": 30,
+        "uiDescription": "휴식 체력 회복 +10%",
+        "implementationStatus": "active"
       }
     ],
-    "deferredEffectDescriptions": ["휴식 시스템이 추가되면 휴식 체력 회복 +10%를 연결할 예정입니다."]
+    "deferredEffectDescriptions": []
   },
   {
     "id": "trait_star_aura",

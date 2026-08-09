@@ -40,6 +40,10 @@ export interface CompanyState {
   fans: number;
   level: number;
   experience: number;
+  energy: {
+    current: number;
+    max: number;
+  };
 }
 
 export interface CalendarState {
@@ -139,6 +143,7 @@ export const createInitialGameState = (): GameState => ({
     fans: 0,
     level: 1,
     experience: 0,
+    energy: { current: 10, max: 10 },
   },
   calendar: {
     year: 1,

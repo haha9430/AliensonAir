@@ -49,6 +49,10 @@ test("800px 이상 모바일 가로에서 전체 튜토리얼을 탭으로 완�
   await page.getByRole("button", { name: "사무실에서 새 직원 확인" }).click();
   await expect(page.getByRole("button", { name: /꽃 식물형, 대기 중, 선택/ })).toBeVisible();
   await systemMenu.getByRole("button", { name: /행동/ }).click();
+  await expect(page.getByTestId("rest-action-panel")).toBeVisible();
+  await page.getByTestId("rest-action-panel").getByRole("button", { name: /헤드폰 젤리형.*체력/ }).click();
+  await page.getByTestId("rest-action-panel").getByRole("button", { name: "휴식시키기 ⚡ -5" }).press("Enter");
+  await expect(page.getByTestId("rest-action-panel").getByRole("status")).toContainText("회사 에너지 5가 남았습니다");
   await expect(page.getByTestId("facility-goal-panel")).toBeVisible();
   await expect(page.getByText("기기를 가로로 돌려주세요")).toBeHidden();
 });

@@ -28,7 +28,7 @@
     "maxStamina": 85,
     "balanceStatus": "provisional",
     "traitName": "광합성 회복",
-    "traitDescription": "미팅의 긍정적인 기분 회복량이 10% 증가합니다. 휴식 효과는 후속 시스템에서 연결합니다.",
+    "traitDescription": "미팅의 긍정적인 기분과 휴식 체력 회복량이 10% 증가합니다.",
     "preferredContentTags": ["healing", "reaction", "skit"],
     "traitIds": ["trait_photosynthesis_recovery"],
     "meetingEventIds": [],

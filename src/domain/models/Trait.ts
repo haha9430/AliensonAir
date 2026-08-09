@@ -1,7 +1,7 @@
 import type { StaffStats, StatKey } from "./StaffStats";
 
 export type ModifierOperation = "add" | "multiply";
-export type TraitTrigger = "effective_stats" | "meeting_result" | "performance_result";
+export type TraitTrigger = "effective_stats" | "meeting_result" | "performance_result" | "rest_recovery";
 export type TraitEffectScope = "self" | "team";
 export type TraitEffectTarget =
   | `stat.${StatKey}`
@@ -12,7 +12,8 @@ export type TraitEffectTarget =
   | "performance.fansGained"
   | "performance.fatigueChange"
   | "performance.stability"
-  | "performance.staffExperienceGained";
+  | "performance.staffExperienceGained"
+  | "rest.staminaRecovery";
 
 export type TraitCondition =
   | { type: "always" }

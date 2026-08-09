@@ -1,0 +1,9 @@
+[
+  {
+    "id": "rest",
+    "status": "provisional",
+    "companyEnergyCost": 5,
+    "baseStaminaRecovery": 20,
+    "target": "selected_staff"
+  }
+]

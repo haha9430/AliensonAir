@@ -1,27 +1,52 @@
-import { useEffect, useState } from "react";
-import { staffDefinitions, traitDefinitions } from "@/content";
+import { useEffect, useRef, useState } from "react";
+import { staffActionDefinitions, staffDefinitions, traitDefinitions } from "@/content";
 import { getStaffStamina } from "@/domain/models/Staff";
 import { STAT_LABELS, type StatKey } from "@/domain/models/StaffStats";
 import { useGameStore } from "@/store/gameStore";
 import { getOfficeActivityLabel } from "@/domain/services/officeStaffLayout";
 import { resolveOfficeStaffActivity } from "@/store/selectors";
 import { getTraitsByIds } from "@/domain/services/traitSystem";
+import { getRestPreview, REST_BLOCKED_REASON_LABELS } from "@/domain/services/restService";
+import type { RestResult } from "@/domain/models/Rest";
 
 const STAT_KEYS: StatKey[] = ["popularity", "humor", "charisma"];
+const restDependencies = {
+  actionDefinition: staffActionDefinitions.find((action) => action.id === "rest"),
+  staffDefinitions,
+  traitDefinitions,
+} as const;
 
 export function SelectedAlienPanel() {
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [restResult, setRestResult] = useState<RestResult | null>(null);
+  const submittingRef = useRef(false);
+  const restReleaseTimerRef = useRef<number | null>(null);
   const staffId = useGameStore((state) => state.selectedStaffId);
   const runtime = useGameStore((state) => staffId ? state.staffById[staffId] : undefined);
   const meetingsUnlocked = useGameStore((state) => state.unlocks.meetings);
   const openPanel = useGameStore((state) => state.openHubPanel);
+  const restStaff = useGameStore((state) => state.restStaff);
+  const companyEnergy = useGameStore((state) => state.company.energy);
   const currentPanel = useGameStore((state) => state.hub.openPanel);
   const definition = staffDefinitions.find((staff) => staff.id === staffId);
   const activity = useGameStore((state) => staffId ? resolveOfficeStaffActivity(state, staffId) : "idle");
   const stamina = runtime ? getStaffStamina(runtime) : null;
   const traits = definition ? getTraitsByIds(definition.traitIds, traitDefinitions) : [];
+  const restPreview = staffId
+    ? getRestPreview(useGameStore.getState(), staffId, restDependencies)
+    : null;
+
+  const executeRest = () => {
+    if (!staffId || submittingRef.current) return;
+    submittingRef.current = true;
+    setRestResult(restStaff(staffId));
+    restReleaseTimerRef.current = window.setTimeout(() => { submittingRef.current = false; }, 1_000);
+  };
 
   useEffect(() => { if (currentPanel) setDrawerOpen(false); }, [currentPanel]);
+  useEffect(() => () => {
+    if (restReleaseTimerRef.current !== null) window.clearTimeout(restReleaseTimerRef.current);
+  }, []);
 
   return (
     <>
@@ -54,7 +79,25 @@ export function SelectedAlienPanel() {
             <div className="selected-alien-actions">
               <button type="button" onClick={() => openPanel("staff-detail")}>상세 정보</button>
               <button type="button" disabled={!meetingsUnlocked} onClick={() => openPanel("personal-meeting")}>{meetingsUnlocked ? "개인 미팅" : "행동 준비 중"}</button>
+              <button
+                type="button"
+                className="selected-alien-rest"
+                disabled={!restPreview?.canRest}
+                aria-describedby="selected-alien-rest-description"
+                onClick={executeRest}
+              >{restPreview?.canRest ? `휴식시키기 ⚡ -${restPreview.energyCost}` : restPreview?.blockedReason === "full_stamina" ? "체력 최대" : restPreview?.blockedReason === "insufficient_company_energy" ? "에너지 부족" : "현재 휴식 불가"}</button>
             </div>
+            <p id="selected-alien-rest-description" className="selected-alien-rest-preview">
+              {restPreview?.canRest
+                ? `예상 체력 ${restPreview.currentStamina} → ${restPreview.staminaAfter} · 회사 에너지 ${companyEnergy.current}`
+                : restPreview?.blockedReason ? REST_BLOCKED_REASON_LABELS[restPreview.blockedReason] : ""}
+              {restPreview?.modifiers.map((modifier) => ` · ${modifier.label} ${modifier.before}→${modifier.after}`)}
+            </p>
+            <p className="selected-alien-rest-result" role="status" aria-live="polite">
+              {restResult?.success
+                ? `${definition.name}가 체력 ${restResult.staminaRecovered}을 회복했습니다. 회사 에너지 ${restResult.remainingCompanyEnergy}가 남았습니다.`
+                : restResult ? REST_BLOCKED_REASON_LABELS[restResult.reason] : ""}
+            </p>
           </div>
         )}
       </aside>

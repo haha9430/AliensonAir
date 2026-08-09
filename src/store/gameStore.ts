@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import { comedyActDefinitions, prologueCutsceneDefinition, scoutContractDefinitions, scoutUnlockDefinitions, staffDefinitions, traitDefinitions, trendDefinitions } from "@/content";
+import { comedyActDefinitions, prologueCutsceneDefinition, scoutContractDefinitions, scoutUnlockDefinitions, staffActionDefinitions, staffDefinitions, traitDefinitions, trendDefinitions } from "@/content";
 import { createInitialGameState, type GameState, type HubPanel, type HubSystem, type TutorialView } from "@/domain/models/GameState";
 import type { StatKey } from "@/domain/models/StaffStats";
 import { calculateExpectedRange, simulatePerformance } from "@/domain/services/performanceSimulator";
@@ -12,6 +12,9 @@ import { clearAutosave, loadAutosave, saveAutosave } from "@/persistence/saveRep
 import { getDefaultPanelForSystem, getHubSystemAccess, getSystemForPanel } from "./hubNavigation";
 import type { RecruitmentResult, ScoutContractType } from "@/domain/models/Recruitment";
 import { recruitCharacter } from "@/domain/services/recruitmentService";
+import type { RestResult } from "@/domain/models/Rest";
+import { performStaffRest } from "@/domain/services/restService";
+import { gameEvents } from "@/game/bridge/gameEvents";
 
 interface GameActions {
   hydrateFromAutosave: () => Promise<void>;
@@ -21,6 +24,7 @@ interface GameActions {
   completePrologue: () => void;
   hireStaff: (staffId: string) => RecruitmentResult;
   recruitStaff: (staffId: string, contractType?: ScoutContractType) => RecruitmentResult;
+  restStaff: (staffId: string) => RestResult;
   selectStaff: (staffId: string) => void;
   confirmStaffInfo: () => void;
   runMeeting: (activityId: MeetingActivityId, growthStat: StatKey) => void;
@@ -79,6 +83,12 @@ const recruitmentDependencies = {
   unlockDefinitions: scoutUnlockDefinitions,
   contractDefinitions: scoutContractDefinitions,
   capacity: null,
+} as const;
+
+const restDependencies = {
+  actionDefinition: staffActionDefinitions.find((action) => action.id === "rest"),
+  staffDefinitions,
+  traitDefinitions,
 } as const;
 
 const createPostPrologueState = (state: GameStore, skipped: boolean): Partial<GameStore> => {
@@ -173,6 +183,19 @@ export const useGameStore = create<GameStore>((set, get) => ({
     const execution = recruitCharacter(get(), staffId, contractType, recruitmentDependencies);
     if (execution.result.success) {
       set(execution.nextState);
+      void persist(get, set);
+    }
+    return execution.result;
+  },
+
+  restStaff: (staffId) => {
+    const execution = performStaffRest(get(), staffId, restDependencies);
+    if (execution.result.success) {
+      set(execution.nextState);
+      gameEvents.emit("office-staff:rest", {
+        staffId,
+        staminaRecovered: execution.result.staminaRecovered,
+      });
       void persist(get, set);
     }
     return execution.result;
