@@ -464,6 +464,7 @@ button:disabled {
 .candidate-title p, .candidate-bio { color: var(--color-muted); font-size: .78rem; }
 .candidate-title p { margin: 4px 0 0; }
 .candidate-bio { min-height: 2.6em; line-height: 1.5; }
+.candidate-stamina, .meeting-stamina { color: var(--color-mint); font-size: .76rem; font-weight: 800; }
 .trait-line { display: grid; grid-template-columns: auto 1fr; gap: 3px 8px; margin: 12px 0; padding: 10px; border-radius: 9px; background: rgba(140,116,255,.12); }
 .trait-line span { color: #bfb3ff; font-size: .68rem; }
 .trait-line small { grid-column: 1 / -1; color: var(--color-muted); line-height: 1.4; }

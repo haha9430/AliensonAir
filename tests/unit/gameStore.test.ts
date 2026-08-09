@@ -19,6 +19,7 @@ describe("gameStore", () => {
     expect(state.prologue.currentScene).toBe(1);
     expect(state.prologue.currentNodeId).toBe("prologue_01_city_news");
     expect(state.staffCandidateIds).toHaveLength(3);
+    expect(state.staffCandidateIds).toEqual(["character_01", "character_04", "character_05"]);
   });
 
   it("일시 정지와 재개가 게임 진행 상태에 반영된다", () => {
@@ -34,20 +35,28 @@ describe("gameStore", () => {
     const store = useGameStore.getState();
     store.startNewGame();
     useGameStore.getState().completePrologue();
-    useGameStore.getState().hireStaff("staff_moru_001");
-    useGameStore.getState().hireStaff("staff_glim_001");
-    expect(useGameStore.getState().staffRosterIds).toEqual(["staff_moru_001"]);
-    expect(Object.keys(useGameStore.getState().staffById)).toEqual(["staff_moru_001"]);
+    useGameStore.getState().hireStaff("character_04");
+    useGameStore.getState().hireStaff("character_01");
+    expect(useGameStore.getState().staffRosterIds).toEqual(["character_04"]);
+    expect(Object.keys(useGameStore.getState().staffById)).toEqual(["character_04"]);
+  });
+
+  it.each(["character_01", "character_04", "character_05"])("공식 초기 후보 %s를 첫 직원으로 선택할 수 있다", (candidateId) => {
+    useGameStore.getState().startNewGame();
+    useGameStore.getState().completePrologue();
+    useGameStore.getState().hireStaff(candidateId);
+    expect(useGameStore.getState().staffRosterIds).toEqual([candidateId]);
+    expect(useGameStore.getState().selectedStaffId).toBe(candidateId);
   });
 
   it("고용한 직원만 Office Hub 선택 command로 선택한다", () => {
     useGameStore.getState().startNewGame();
     useGameStore.getState().completePrologue();
-    useGameStore.getState().hireStaff("staff_moru_001");
-    useGameStore.getState().selectStaff("staff_glim_001");
-    expect(useGameStore.getState().selectedStaffId).toBe("staff_moru_001");
-    useGameStore.getState().selectStaff("staff_moru_001");
-    expect(useGameStore.getState().selectedStaffId).toBe("staff_moru_001");
+    useGameStore.getState().hireStaff("character_04");
+    useGameStore.getState().selectStaff("character_01");
+    expect(useGameStore.getState().selectedStaffId).toBe("character_04");
+    useGameStore.getState().selectStaff("character_04");
+    expect(useGameStore.getState().selectedStaffId).toBe("character_04");
   });
 
   it("잠긴 메뉴는 패널 대신 잠금 이유를 표시한다", () => {

@@ -4,6 +4,7 @@ import { staffDefinitions } from "@/content";
 import { OFFICE_STAFF_DEFAULT_VISIBLE_LIMIT } from "@/content/officeAnchors";
 import type { OfficeStaffActivity } from "@/domain/models/OfficeStaff";
 import { assignOfficeStaffAnchors } from "@/domain/services/officeStaffLayout";
+import { getStaffStamina } from "@/domain/models/Staff";
 
 export const selectScreen = (state: GameStore) => state.screen;
 export const selectCompany = (state: GameStore) => state.company;
@@ -34,12 +35,14 @@ export function selectOfficeStaffLayout(
     const runtime = state.staffById[staffId];
     const definition = definitions.get(staffId);
     if (!runtime || !definition) return [];
+    const stamina = getStaffStamina(runtime);
     return [{
       staffId,
       name: definition.name,
       activity: activityOverrides[staffId] ?? resolveOfficeStaffActivity(state, staffId),
       mood: runtime.condition.mood,
-      fatigue: runtime.condition.fatigue,
+      staminaCurrent: stamina.current,
+      staminaMax: stamina.max,
       selected: state.selectedStaffId === staffId,
     }];
   });

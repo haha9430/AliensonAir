@@ -10,9 +10,9 @@ export const comedyActSchema = z.object({
   durationSeconds: z.number().positive(),
   baseCost: z.number().nonnegative(),
   statWeights: z.object({
-    physicalComedy: z.number().nonnegative(),
-    seriousness: z.number().nonnegative(),
-    intelligence: z.number().nonnegative(),
+    popularity: z.number().nonnegative(),
+    humor: z.number().nonnegative(),
+    charisma: z.number().nonnegative(),
   }),
   baseQuality: z.number(),
   baseRisk: z.number().nonnegative(),

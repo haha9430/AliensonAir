@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { contentIdSchema, staffStatsSchema } from "./staffSchema";
 
-const statKeySchema = z.enum(["physicalComedy", "seriousness", "intelligence"]);
+const statKeySchema = z.enum(["popularity", "humor", "charisma"]);
 
 export const trendDefinitionSchema = z.object({
   id: contentIdSchema,
@@ -9,9 +9,9 @@ export const trendDefinitionSchema = z.object({
   theme: z.string().min(1),
   durationSeasons: z.number().int().positive(),
   statWeights: staffStatsSchema.extend({
-    physicalComedy: z.number().positive(),
-    seriousness: z.number().positive(),
-    intelligence: z.number().positive(),
+    popularity: z.number().positive(),
+    humor: z.number().positive(),
+    charisma: z.number().positive(),
   }),
   actTagWeights: z.record(contentIdSchema, z.number().positive()),
   conditionalBonus: z.object({

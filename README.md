@@ -2,6 +2,8 @@
 
 외계인 직원과 한 사무실에서 생활하며 영상 콘텐츠를 제작하는 캐릭터 중심 경영 시뮬레이션 웹 게임이다.
 
+공식 캐릭터 콘텐츠는 `character_01`부터 `character_07`까지 7명으로 구성한다. 신규 게임의 첫 후보는 `character_01`, `character_04`, `character_05`이며 첫 일반 스카우트 후보는 `character_02`다. 현재 이름과 초기 밸런스는 모두 provisional이다.
+
 ## 핵심
 
 - 자유 행동형 Office Hub

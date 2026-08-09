@@ -17,9 +17,9 @@ export const calculateEffectiveStats = (
 ): EffectiveStatsResult => {
   const conditionModifier = (condition.mood - 50) * 0.04 + (condition.confidence - 50) * 0.05 - condition.fatigue * 0.06;
   const effective = {
-    physicalComedy: clamp(base.physicalComedy * trend.statWeights.physicalComedy + conditionModifier),
-    seriousness: clamp(base.seriousness * trend.statWeights.seriousness + conditionModifier),
-    intelligence: clamp(base.intelligence * trend.statWeights.intelligence + conditionModifier),
+    popularity: clamp(base.popularity * trend.statWeights.popularity + conditionModifier),
+    humor: clamp(base.humor * trend.statWeights.humor + conditionModifier),
+    charisma: clamp(base.charisma * trend.statWeights.charisma + conditionModifier),
   };
 
   if (base[trend.conditionalBonus.stat] >= trend.conditionalBonus.threshold) {

@@ -1,15 +1,15 @@
-export const STAT_KEYS = ["physicalComedy", "seriousness", "intelligence"] as const;
+export const STAT_KEYS = ["popularity", "humor", "charisma"] as const;
 
 export type StatKey = (typeof STAT_KEYS)[number];
 
 export interface StaffStats {
-  physicalComedy: number;
-  seriousness: number;
-  intelligence: number;
+  popularity: number;
+  humor: number;
+  charisma: number;
 }
 
 export const STAT_LABELS: Record<StatKey, string> = {
-  physicalComedy: "몸개그",
-  seriousness: "진지함",
-  intelligence: "똑똑함",
+  popularity: "인기",
+  humor: "유머",
+  charisma: "카리스마",
 };

@@ -1,33 +1,113 @@
-import { saveEnvelopeSchema, saveEnvelopeV1Schema } from "@/schemas/saveSchema";
+import { saveEnvelopeSchema, saveEnvelopeV1Schema, saveEnvelopeV2Schema } from "@/schemas/saveSchema";
+
+export const LEGACY_CHARACTER_ID_MAP = {
+  staff_glim_001: "character_01",
+  staff_moru_001: "character_04",
+  staff_podo_001: "character_05",
+} as const;
+
+const LEGACY_STAT_KEY_MAP = {
+  physicalComedy: "humor",
+  seriousness: "charisma",
+  intelligence: "popularity",
+} as const;
 
 const hubPanels = new Set([
-  "scouting",
-  "staff-detail",
-  "personal-meeting",
-  "trend",
-  "performance-planning",
-  "filming",
-  "settlement",
-  "general-scouting",
-  "facility",
-  "company-summary",
-  "shop",
+  "scouting", "staff-detail", "personal-meeting", "trend", "performance-planning", "filming", "settlement",
+  "general-scouting", "facility", "company-summary", "shop",
 ]);
+
+const mapLegacyId = (value: unknown) => typeof value === "string"
+  ? LEGACY_CHARACTER_ID_MAP[value as keyof typeof LEGACY_CHARACTER_ID_MAP] ?? value
+  : value;
+
+const mapLegacyStatKey = (value: unknown) => typeof value === "string"
+  ? LEGACY_STAT_KEY_MAP[value as keyof typeof LEGACY_STAT_KEY_MAP] ?? value
+  : value;
+
+const remapLegacyValues = (value: unknown): unknown => {
+  if (Array.isArray(value)) return value.map(remapLegacyValues);
+  if (typeof value !== "object" || value === null) return mapLegacyId(mapLegacyStatKey(value));
+  return Object.fromEntries(Object.entries(value).map(([key, nested]) => [key, remapLegacyValues(nested)]));
+};
+
+const convertLegacyStats = (value: unknown) => {
+  const stats = typeof value === "object" && value !== null ? value as Record<string, unknown> : {};
+  if (["popularity", "humor", "charisma"].every((key) => typeof stats[key] === "number")) {
+    return { popularity: Number(stats.popularity), humor: Number(stats.humor), charisma: Number(stats.charisma) };
+  }
+  const physicalComedy = Number(stats.physicalComedy ?? 0);
+  const seriousness = Number(stats.seriousness ?? 0);
+  const intelligence = Number(stats.intelligence ?? 0);
+  return {
+    popularity: Math.round((seriousness + intelligence) / 2),
+    humor: physicalComedy,
+    charisma: seriousness,
+  };
+};
+
+const mergeStaffStates = (existing: Record<string, unknown> | undefined, incoming: Record<string, unknown>) => {
+  if (!existing) return incoming;
+  const existingExperience = Number(existing.experience ?? 0);
+  const incomingExperience = Number(incoming.experience ?? 0);
+  const preferred = incomingExperience > existingExperience ? incoming : existing;
+  const existingStats = convertLegacyStats(existing.baseStats);
+  const incomingStats = convertLegacyStats(incoming.baseStats);
+  return {
+    ...preferred,
+    baseStats: {
+      popularity: Math.max(existingStats.popularity, incomingStats.popularity),
+      humor: Math.max(existingStats.humor, incomingStats.humor),
+      charisma: Math.max(existingStats.charisma, incomingStats.charisma),
+    },
+    maxStamina: Math.max(Number(existing.maxStamina ?? 100), Number(incoming.maxStamina ?? 100)),
+    experience: Math.max(existingExperience, incomingExperience),
+  };
+};
+
+export const migrateLegacyStaffReferences = (input: Record<string, unknown>) => {
+  const remapped = remapLegacyValues(input) as Record<string, unknown>;
+  const rawStaffById = typeof input.staffById === "object" && input.staffById !== null
+    ? input.staffById as Record<string, unknown>
+    : {};
+  const staffById: Record<string, unknown> = {};
+
+  for (const [legacyKey, rawStaff] of Object.entries(rawStaffById)) {
+    if (typeof rawStaff !== "object" || rawStaff === null) continue;
+    const mappedId = String(mapLegacyId(legacyKey));
+    const state = rawStaff as Record<string, unknown>;
+    const converted = {
+      ...remapLegacyValues(state) as Record<string, unknown>,
+      id: mappedId,
+      baseStats: convertLegacyStats(state.baseStats),
+      maxStamina: typeof state.maxStamina === "number" ? state.maxStamina : 100,
+    };
+    staffById[mappedId] = mergeStaffStates(staffById[mappedId] as Record<string, unknown> | undefined, converted);
+  }
+
+  const uniqueIds = (value: unknown) => [...new Set((Array.isArray(value) ? value : []).map(mapLegacyId).filter((id): id is string => typeof id === "string"))];
+  const meeting = typeof remapped.meeting === "object" && remapped.meeting !== null
+    ? remapped.meeting as Record<string, unknown>
+    : {};
+
+  return {
+    ...remapped,
+    staffCandidateIds: uniqueIds(input.staffCandidateIds),
+    staffRosterIds: uniqueIds(input.staffRosterIds),
+    staffById,
+    selectedStaffId: mapLegacyId(input.selectedStaffId),
+    meeting: { ...meeting, growthStat: mapLegacyStatKey(meeting.growthStat) },
+  };
+};
 
 export const migrateLegacyHubNavigation = (value: unknown) => {
   if (typeof value !== "object" || value === null) return undefined;
-
   const legacy = value as Record<string, unknown>;
-  const openPanel = typeof legacy.openPanel === "string" && hubPanels.has(legacy.openPanel)
-    ? legacy.openPanel
-    : null;
+  const openPanel = typeof legacy.openPanel === "string" && hubPanels.has(legacy.openPanel) ? legacy.openPanel : null;
   const legacySystem = legacy.selectedSystem;
   const selectedSystem = legacySystem === "information"
     ? openPanel === "staff-detail" ? "staff" : null
-    : ["planning", "filming", "staff", "actions", "shop"].includes(String(legacySystem))
-      ? legacySystem
-      : null;
-
+    : ["planning", "filming", "staff", "actions", "shop"].includes(String(legacySystem)) ? legacySystem : null;
   return {
     selectedSystem,
     openPanel,
@@ -36,52 +116,41 @@ export const migrateLegacyHubNavigation = (value: unknown) => {
   };
 };
 
-const normalizeCurrentEnvelope = (input: unknown) => {
-  if (typeof input !== "object" || input === null) return input;
-  const envelope = input as Record<string, unknown>;
-  if (typeof envelope.gameState !== "object" || envelope.gameState === null) return input;
-  const gameState = envelope.gameState as Record<string, unknown>;
+const migrateGameStateToV3 = (gameState: Record<string, unknown>) => {
+  const migrated = migrateLegacyStaffReferences(gameState);
   const hub = migrateLegacyHubNavigation(gameState.hub);
-  return {
-    ...envelope,
-    gameState: {
-      ...gameState,
-      ...(hub ? { hub } : {}),
-    },
-  };
+  return { ...migrated, ...(hub ? { hub } : {}) };
 };
 
 export const migrateSaveEnvelope = (input: unknown) => {
   const version = typeof input === "object" && input !== null && "version" in input ? input.version : undefined;
 
-  if (version === 2) return saveEnvelopeSchema.parse(normalizeCurrentEnvelope(input));
-  if (version !== 1) throw new Error(`지원하지 않는 세이브 버전입니다: ${String(version)}`);
+  if (version === 3) {
+    const envelope = input as Record<string, unknown>;
+    const gameState = envelope.gameState as Record<string, unknown>;
+    return saveEnvelopeSchema.parse({ ...envelope, gameState: migrateGameStateToV3(gameState) });
+  }
 
+  if (version === 2) {
+    const legacy = saveEnvelopeV2Schema.parse(input);
+    return saveEnvelopeSchema.parse({
+      ...legacy,
+      version: 3,
+      gameState: migrateGameStateToV3(legacy.gameState),
+    });
+  }
+
+  if (version !== 1) throw new Error(`지원하지 않는 세이브 버전입니다: ${String(version)}`);
   const legacy = saveEnvelopeV1Schema.parse(input);
   const tutorialStarted = legacy.gameState.tutorialStep >= 2;
-
   return saveEnvelopeSchema.parse({
     ...legacy,
-    version: 2,
-    gameState: {
+    version: 3,
+    gameState: migrateGameStateToV3({
       ...legacy.gameState,
       prologue: tutorialStarted
-        ? {
-            currentScene: 6,
-            currentNodeId: null,
-            completed: true,
-            skipped: false,
-            companyFounded: true,
-            startingFundsGranted: true,
-          }
-        : {
-            currentScene: 1,
-            currentNodeId: "prologue_01_city_news",
-            completed: false,
-            skipped: false,
-            companyFounded: false,
-            startingFundsGranted: legacy.gameState.company.money > 0,
-          },
-    },
+        ? { currentScene: 6, currentNodeId: null, completed: true, skipped: false, companyFounded: true, startingFundsGranted: true }
+        : { currentScene: 1, currentNodeId: "prologue_01_city_news", completed: false, skipped: false, companyFounded: false, startingFundsGranted: legacy.gameState.company.money > 0 },
+    }),
   });
 };

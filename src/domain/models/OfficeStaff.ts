@@ -12,7 +12,8 @@ export interface OfficeStaffPresentation {
   name: string;
   activity: OfficeStaffActivity;
   mood: number;
-  fatigue: number;
+  staminaCurrent: number;
+  staminaMax: number;
   selected: boolean;
 }
 

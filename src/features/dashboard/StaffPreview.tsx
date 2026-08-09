@@ -1,10 +1,8 @@
 import { staffDefinitions } from "@/content";
+import { getInitialCandidateDefinitions } from "@/domain/services/scoutingService";
+import { STAT_LABELS, type StatKey } from "@/domain/models/StaffStats";
 
-const statLabels = {
-  physicalComedy: "몸개그",
-  seriousness: "진지함",
-  intelligence: "똑똑함",
-} as const;
+const candidates = getInitialCandidateDefinitions(staffDefinitions);
 
 export function StaffPreview() {
   return (
@@ -14,7 +12,7 @@ export function StaffPreview() {
         <strong>초기 후보 3명</strong>
       </div>
       <div className="staff-preview__cards">
-        {staffDefinitions.map((staff, index) => (
+        {candidates.map((staff, index) => (
           <article className="staff-mini-card" key={staff.id}>
             <span className={`staff-avatar staff-avatar--${index + 1}`} aria-hidden="true" />
             <div>
@@ -24,7 +22,7 @@ export function StaffPreview() {
             <dl>
               {Object.entries(staff.initialStats).map(([key, value]) => (
                 <div key={key}>
-                  <dt>{statLabels[key as keyof typeof statLabels]}</dt>
+                  <dt>{STAT_LABELS[key as StatKey]}</dt>
                   <dd>{value}</dd>
                 </div>
               ))}

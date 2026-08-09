@@ -153,7 +153,7 @@ export const createInitialGameState = (): GameState => ({
     objectiveCollapsed: true,
     notice: null,
   },
-  staffCandidateIds: ["staff_glim_001", "staff_moru_001", "staff_podo_001"],
+  staffCandidateIds: ["character_01", "character_04", "character_05"],
   staffRosterIds: [],
   staffById: {},
   selectedStaffId: null,
