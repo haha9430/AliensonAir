@@ -15,7 +15,7 @@ export default defineConfig({
   projects: [
     {
       name: "desktop-chromium",
-      testMatch: ["firstPlay.desktop.spec.ts", "prologue.desktop.spec.ts"],
+      testMatch: ["firstPlay.desktop.spec.ts", "prologue.desktop.spec.ts", "officeHub.desktop.spec.ts"],
       use: { ...devices["Desktop Chrome"], viewport: { width: 1280, height: 720 } },
     },
     {

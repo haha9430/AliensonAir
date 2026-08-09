@@ -1,8 +1,9 @@
 import type { RefObject } from "react";
 import { ResourceBar } from "@/features/dashboard/ResourceBar";
 import { TutorialWorkspace } from "@/features/tutorial/TutorialWorkspace";
-import { CompanySummaryBar } from "./CompanySummaryBar";
 import { CurrentObjectivePanel } from "./CurrentObjectivePanel";
+import { OfficeZoneAccessibilityLayer } from "./OfficeZoneAccessibilityLayer";
+import { SelectedAlienPanel } from "./SelectedAlienPanel";
 import { SystemNavigation } from "./SystemNavigation";
 
 interface OfficeHubProps {
@@ -20,11 +21,14 @@ export function OfficeHub({ phaserParentRef, sceneLabel }: OfficeHubProps) {
           <div><span>OFFICE HUB</span><strong>외코클 임시 사무실</strong></div>
           <small>{sceneLabel}</small>
         </div>
-        <div className="phaser-frame" ref={phaserParentRef} aria-label="Phaser 게임 장면" />
+        <div className="phaser-stage">
+          <div className="phaser-frame" ref={phaserParentRef} aria-label="Phaser 게임 장면" data-scene={sceneLabel} />
+          <OfficeZoneAccessibilityLayer />
+        </div>
         <TutorialWorkspace />
       </section>
+      <SelectedAlienPanel />
       <SystemNavigation />
-      <CompanySummaryBar />
     </div>
   );
 }

@@ -5,6 +5,8 @@ import { gameEvents } from "@/game/bridge/gameEvents";
 import { useGameStore } from "@/store/gameStore";
 import { OfficeHub } from "@/features/hub/OfficeHub";
 import { staffDefinitions, comedyActDefinitions } from "@/content";
+import type { HubSystem } from "@/domain/models/GameState";
+import { getHubSystemAccess, HUB_SYSTEMS, TUTORIAL_TARGET_SYSTEM } from "@/store/hubNavigation";
 
 const portraitQuery = "(orientation: portrait) and (max-width: 1024px)";
 
@@ -20,19 +22,38 @@ export function GameShell() {
   const result = useGameStore((state) => state.performanceResult);
   const finishPerformance = useGameStore((state) => state.finishPerformance);
   const activeView = useGameStore((state) => state.activeView);
+  const unlocks = useGameStore((state) => state.unlocks);
+  const selectedSystem = useGameStore((state) => state.hub.selectedSystem);
   const openPanel = useGameStore((state) => state.hub.openPanel);
+  const openHubSystem = useGameStore((state) => state.openHubSystem);
+  const openHubPanel = useGameStore((state) => state.openHubPanel);
   const closeHubPanel = useGameStore((state) => state.closeHubPanel);
   const performanceStartedRef = useRef<string | null>(null);
   const panelHistoryRef = useRef(false);
 
   const startPerformanceScene = useCallback(() => {
     if (activeView !== "performance" || tutorialStep !== 7 || !plan || !result || performanceStartedRef.current === plan.id) return;
+    if (!gameRef.current?.scene.isActive("OfficeScene")) return;
     const staff = staffDefinitions.find((item) => item.id === plan.performerIds[0]);
     const act = comedyActDefinitions.find((item) => item.id === plan.actIds[0]);
     if (!staff || !act) return;
     performanceStartedRef.current = plan.id;
     gameEvents.emit("performance:start", { performanceId: plan.id, staffName: staff.name, actName: act.name, score: Math.round((result.laughter + result.quality + result.stability + result.buzz) / 4) });
   }, [activeView, plan, result, tutorialStep]);
+
+  const syncOfficeZones = useCallback(() => {
+    const unlockedSystems = Object.fromEntries(
+      HUB_SYSTEMS.map((system) => [system, getHubSystemAccess({ tutorialStep, unlocks }, system).unlocked]),
+    ) as Record<HubSystem, boolean>;
+    const tutorialComplete = tutorialStep === 10 && activeView === "office";
+    gameEvents.emit("office-zone:sync", {
+      selectedSystem,
+      unlockedSystems,
+      alertSystem: tutorialComplete ? null : (TUTORIAL_TARGET_SYSTEM[tutorialStep] ?? null),
+      workingSystem: activeView === "performance" ? "filming" : null,
+      openPanel,
+    });
+  }, [activeView, openPanel, selectedSystem, tutorialStep, unlocks]);
 
   useEffect(() => {
     const media = window.matchMedia(portraitQuery);
@@ -42,20 +63,39 @@ export function GameShell() {
   }, []);
 
   useEffect(() => {
-    const handleReady = ({ scene }: { scene: string }) => { setSceneLabel(scene); if (scene === "PreloadScene") startPerformanceScene(); };
-    const handleFinished = () => finishPerformance();
+    const handleReady = ({ scene }: { scene: string }) => {
+      setSceneLabel(scene);
+      if (scene === "OfficeScene") {
+        syncOfficeZones();
+        startPerformanceScene();
+      }
+    };
+    const handleFinished = () => {
+      performanceStartedRef.current = null;
+      finishPerformance();
+    };
+    const handleHubSystemOpen = ({ system }: { system: HubSystem; source: "office-zone" }) => openHubSystem(system);
+    const handleHubPanelOpen = ({ panel }: { panel: "company-summary"; source: "office-zone" }) => openHubPanel(panel);
     gameEvents.on("scene:ready", handleReady);
     gameEvents.on("performance:finished", handleFinished);
-    return () => { gameEvents.off("scene:ready", handleReady); gameEvents.off("performance:finished", handleFinished); };
-  }, [finishPerformance, startPerformanceScene]);
+    gameEvents.on("hub-system:open", handleHubSystemOpen);
+    gameEvents.on("hub-panel:open", handleHubPanelOpen);
+    return () => {
+      gameEvents.off("scene:ready", handleReady);
+      gameEvents.off("performance:finished", handleFinished);
+      gameEvents.off("hub-system:open", handleHubSystemOpen);
+      gameEvents.off("hub-panel:open", handleHubPanelOpen);
+    };
+  }, [finishPerformance, openHubPanel, openHubSystem, startPerformanceScene, syncOfficeZones]);
 
   useEffect(() => { startPerformanceScene(); }, [startPerformanceScene]);
+  useEffect(() => { syncOfficeZones(); }, [syncOfficeZones]);
 
   useEffect(() => {
     if (activeView !== "office" || !gameRef.current) return;
     const activeScene = gameRef.current.scene.getScenes(true)[0];
-    if (activeScene && activeScene.scene.key !== "PreloadScene" && activeScene.scene.key !== "BootScene") {
-      gameRef.current.scene.start("PreloadScene");
+    if (activeScene && !["OfficeScene", "PreloadScene", "BootScene"].includes(activeScene.scene.key)) {
+      gameRef.current.scene.start("OfficeScene");
       performanceStartedRef.current = null;
     }
   }, [activeView]);

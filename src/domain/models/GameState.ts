@@ -1,6 +1,6 @@
 export type AppScreen = "title" | "game";
 export type GameStatus = "not_started" | "running" | "paused";
-export type HubSystem = "planning" | "filming" | "staff" | "actions" | "information";
+export type HubSystem = "planning" | "filming" | "staff" | "actions" | "shop";
 export type HubPanel =
   | "scouting"
   | "staff-detail"
@@ -11,6 +11,8 @@ export type HubPanel =
   | "settlement"
   | "general-scouting"
   | "facility"
+  | "company-summary"
+  | "shop"
   | null;
 export type TutorialView =
   | "prologue"
@@ -148,7 +150,7 @@ export const createInitialGameState = (): GameState => ({
   hub: {
     selectedSystem: null,
     openPanel: null,
-    objectiveCollapsed: false,
+    objectiveCollapsed: true,
     notice: null,
   },
   staffCandidateIds: ["staff_glim_001", "staff_moru_001", "staff_podo_001"],

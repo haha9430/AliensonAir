@@ -3,7 +3,9 @@ import { saveEnvelopeSchema } from "@/schemas/saveSchema";
 import { AUTOSAVE_STORE, openGameDatabase } from "./database";
 import { migrateSaveEnvelope } from "./migrations";
 
-export type PersistedGameState = Omit<GameState, "saveStatus" | "hydrated" | "hub">;
+export type PersistedGameState = Omit<GameState, "saveStatus" | "hydrated" | "hub"> & {
+  hub?: GameState["hub"];
+};
 
 const AUTOSAVE_ID = "autosave_tutorial";
 

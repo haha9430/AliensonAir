@@ -99,7 +99,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
       const saved = await loadAutosave();
       if (saved) set({
         ...saved,
-        hub: { ...createInitialGameState().hub },
+        hub: saved.hub ? { ...saved.hub } : { ...createInitialGameState().hub },
         status: "running",
         hydrated: true,
         saveStatus: "saved",
@@ -338,6 +338,10 @@ export const useGameStore = create<GameStore>((set, get) => ({
 
   openHubPanel: (panel) => {
     const state = get();
+    if (panel === "company-summary") {
+      set({ activeView: "office", hub: { ...state.hub, selectedSystem: null, openPanel: panel, notice: null } });
+      return;
+    }
     const system = getSystemForPanel(panel);
     if (!system || !getHubSystemAccess(state, system).unlocked) return;
     set({ hub: { ...state.hub, selectedSystem: system, openPanel: panel, notice: null } });

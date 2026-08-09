@@ -9,6 +9,8 @@ import { SchedulingPanel } from "@/features/scheduling/SchedulingPanel";
 import { SettlementPanel } from "@/features/settlement/SettlementPanel";
 import { StaffDetailScreen } from "@/features/staff/StaffDetailScreen";
 import { TrendPanel } from "@/features/trends/TrendPanel";
+import { CompanySummaryPanel } from "@/features/hub/CompanySummaryPanel";
+import { ShopPanel } from "@/features/shop/ShopPanel";
 import type { HubPanel } from "@/domain/models/GameState";
 import { useGameStore } from "@/store/gameStore";
 
@@ -22,6 +24,8 @@ const PANELS: Record<Exclude<HubPanel, null>, { title: string; content: React.Re
   settlement: { title: "촬영 · 결과 정산", content: <SettlementPanel /> },
   "general-scouting": { title: "직원 · 일반 스카우트", content: <GeneralScoutingPanel /> },
   facility: { title: "행동 · 시설 목표", content: <FacilityGoalPanel /> },
+  "company-summary": { title: "내 책상 · 회사 현황", content: <CompanySummaryPanel /> },
+  shop: { title: "상점 · 준비 중", content: <ShopPanel /> },
 };
 
 export function TutorialWorkspace() {
@@ -37,7 +41,15 @@ export function TutorialWorkspace() {
   const selected = PANELS[panel];
 
   return (
-    <div className="tutorial-workspace" ref={workspaceRef} data-testid="system-panel">
+    <div
+      className="tutorial-workspace"
+      ref={workspaceRef}
+      data-testid="system-panel"
+      onMouseDown={(event) => event.stopPropagation()}
+      onMouseUp={(event) => event.stopPropagation()}
+      onTouchStart={(event) => event.stopPropagation()}
+      onTouchEnd={(event) => event.stopPropagation()}
+    >
       <section className="system-panel" role="dialog" aria-modal="false" aria-label={selected.title}>
         <header className="system-panel__header">
           <div><span>SYSTEM PANEL</span><strong>{selected.title}</strong></div>

@@ -9,28 +9,29 @@ export function ResourceBar() {
 
   return (
     <header className="resource-bar">
-      <div className="brand-chip" aria-label="회사 이름">
+      <div className="brand-chip" aria-label="Aliens on Air 로고">
         <span className="live-dot" aria-hidden="true" />
-        {company.name}
+        <strong>ALIENS ON AIR</strong><small>{company.name}</small>
       </div>
       <dl className="resource-list">
         <div>
-          <dt>진행</dt>
-          <dd>{calendar.year}년 {calendar.month}월</dd>
+          <dt>DAY</dt>
+          <dd>{calendar.day}<small>{calendar.year}년 {calendar.month}월</small></dd>
         </div>
         <div>
           <dt>자금</dt>
           <dd>{formatNumber.format(company.money)} G</dd>
         </div>
-        <div className="desktop-resource">
-          <dt>평판</dt>
-          <dd>{company.reputation}</dd>
-        </div>
-        <div className="desktop-resource">
+        <div>
           <dt>팬</dt>
           <dd>{formatNumber.format(company.fans)}</dd>
         </div>
+        <div className="desktop-resource">
+          <dt>회사 에너지</dt>
+          <dd>--<small>시스템 준비 중</small></dd>
+        </div>
       </dl>
+      <button type="button" className="settings-button" aria-label="설정 준비 중" title="설정 기능 준비 중" disabled>⚙</button>
     </header>
   );
 }

@@ -16,6 +16,8 @@ export default defineConfig({
       "tests/unit/statGrowthSystem.test.ts",
       "tests/unit/trendSystem.test.ts",
       "tests/unit/performanceSystem.test.ts",
+      "tests/unit/hubNavigation.test.ts",
+      "tests/unit/officeZones.test.ts",
       "tests/integration/contentValidation.test.ts",
       "tests/integration/tutorialFlow.test.ts",
       "tests/integration/saveLoad.test.ts"
