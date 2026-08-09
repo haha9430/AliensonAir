@@ -40,6 +40,16 @@ describe("gameStore", () => {
     expect(Object.keys(useGameStore.getState().staffById)).toEqual(["staff_moru_001"]);
   });
 
+  it("고용한 직원만 Office Hub 선택 command로 선택한다", () => {
+    useGameStore.getState().startNewGame();
+    useGameStore.getState().completePrologue();
+    useGameStore.getState().hireStaff("staff_moru_001");
+    useGameStore.getState().selectStaff("staff_glim_001");
+    expect(useGameStore.getState().selectedStaffId).toBe("staff_moru_001");
+    useGameStore.getState().selectStaff("staff_moru_001");
+    expect(useGameStore.getState().selectedStaffId).toBe("staff_moru_001");
+  });
+
   it("잠긴 메뉴는 패널 대신 잠금 이유를 표시한다", () => {
     useGameStore.getState().startNewGame();
     useGameStore.getState().completePrologue();

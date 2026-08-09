@@ -3,6 +3,7 @@ import { ResourceBar } from "@/features/dashboard/ResourceBar";
 import { TutorialWorkspace } from "@/features/tutorial/TutorialWorkspace";
 import { CurrentObjectivePanel } from "./CurrentObjectivePanel";
 import { OfficeZoneAccessibilityLayer } from "./OfficeZoneAccessibilityLayer";
+import { OfficeStaffAccessibilityLayer } from "./OfficeStaffAccessibilityLayer";
 import { SelectedAlienPanel } from "./SelectedAlienPanel";
 import { SystemNavigation } from "./SystemNavigation";
 
@@ -24,6 +25,7 @@ export function OfficeHub({ phaserParentRef, sceneLabel }: OfficeHubProps) {
         <div className="phaser-stage">
           <div className="phaser-frame" ref={phaserParentRef} aria-label="Phaser 게임 장면" data-scene={sceneLabel} />
           <OfficeZoneAccessibilityLayer />
+          <OfficeStaffAccessibilityLayer />
         </div>
         <TutorialWorkspace />
       </section>

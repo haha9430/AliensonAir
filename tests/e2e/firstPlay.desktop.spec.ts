@@ -27,6 +27,7 @@ test("프롤로그부터 첫 시설 업그레이드 목표까지 완료하고 �
   await expect(page.getByTestId("system-panel")).toBeHidden();
   await systemMenu.getByRole("button", { name: /^외계인 / }).click();
   await page.getByRole("button", { name: "선택: 글림" }).click();
+  await expect(page.getByRole("button", { name: "글림, 대기 중, 선택" })).toBeVisible();
   await expect(page.getByTestId("system-panel")).toBeHidden();
   await systemMenu.getByRole("button", { name: /^외계인 / }).click();
   await expect(page.getByTestId("staff-detail-panel")).toBeVisible();
@@ -46,7 +47,7 @@ test("프롤로그부터 첫 시설 업그레이드 목표까지 완료하고 �
   await page.getByRole("navigation", { name: "시스템 메뉴" }).getByRole("button", { name: /기획/ }).click();
   await page.getByRole("button", { name: "트렌드 확인 완료" }).click();
   await page.getByRole("navigation", { name: "시스템 메뉴" }).getByRole("button", { name: /기획/ }).click();
-  await page.getByRole("button", { name: /글림.*선택/ }).click();
+  await page.locator(".schedule-staff").click();
   await page.getByRole("button", { name: /출입증은 왜 목에 거나요/ }).click();
   await page.getByRole("button", { name: "편성 확정" }).click();
   await page.getByRole("navigation", { name: "시스템 메뉴" }).getByRole("button", { name: /촬영/ }).click();
@@ -55,6 +56,7 @@ test("프롤로그부터 첫 시설 업그레이드 목표까지 완료하고 �
   await expect(page.getByTestId("performance-panel")).toBeVisible();
   await expect(page.getByTestId("settlement-panel")).toBeVisible({ timeout: 7_000 });
   await expect(page.getByLabel("Phaser 게임 장면")).toHaveAttribute("data-scene", "OfficeScene");
+  await expect(page.getByRole("button", { name: /글림, .*선택/ })).toBeVisible();
   await page.getByRole("button", { name: "정산 반영" }).click();
   await page.getByRole("navigation", { name: "시스템 메뉴" }).getByRole("button", { name: /^외계인 / }).click();
   await expect(page.getByTestId("general-scouting-panel")).toBeVisible();

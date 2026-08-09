@@ -51,7 +51,19 @@ test("최종 HUD 메뉴, 내 책상, 상점과 선택 외계인 패널이 연결
   await menu.getByRole("button", { name: /^외계인 / }).click();
   await page.getByRole("button", { name: "선택: 글림" }).click();
   const selectedAlien = page.getByTestId("selected-alien-panel");
+  const staffShortcut = page.getByRole("button", { name: "글림, 대기 중, 선택" });
+  await expect(staffShortcut).toBeVisible();
+  await staffShortcut.press("Enter");
   await expect(selectedAlien).toContainText("글림");
   await expect(selectedAlien).toContainText("몸개그");
   await expect(selectedAlien).toContainText("체력-- / --");
+
+  const canvas = page.getByLabel("Phaser 게임 장면").locator("canvas");
+  await clickScenePoint(page, canvas, 455, 410);
+  await expect(page.getByTestId("company-summary-panel")).toHaveCount(0);
+  await expect(staffShortcut).toHaveAttribute("aria-pressed", "true");
+
+  await selectedAlien.getByRole("button", { name: "상세 정보" }).click();
+  await page.getByRole("button", { name: "패널 닫기" }).click();
+  await expect(staffShortcut).toHaveAttribute("aria-pressed", "true");
 });

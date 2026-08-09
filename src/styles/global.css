@@ -650,6 +650,33 @@ button:disabled {
   background: rgba(255, 190, 85, .12);
 }
 
+.office-staff-accessibility {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  pointer-events: none;
+}
+
+.office-staff-accessibility__button {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  transform: translate(-50%, -80%);
+  pointer-events: none;
+}
+
+.office-staff-accessibility__button:focus-visible {
+  outline: 3px solid var(--color-gold);
+  outline-offset: 3px;
+  background: rgba(255, 190, 85, .14);
+}
+
 .current-objective-panel {
   grid-area: objective;
   min-width: 0;

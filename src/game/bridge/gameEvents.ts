@@ -1,6 +1,7 @@
 import Phaser from "phaser";
 import type { HubPanel, HubSystem } from "@/domain/models/GameState";
 import type { OfficeZoneId, OfficeZoneTarget } from "@/content/officeZones";
+import type { OfficeStaffPlacement } from "@/domain/models/OfficeStaff";
 
 export interface OfficeZoneSyncState {
   selectedSystem: HubSystem | null;
@@ -21,6 +22,10 @@ export type GameEventMap = {
   "office-zone:sync": OfficeZoneSyncState;
   "hub-system:open": { system: HubSystem; source: "office-zone" };
   "hub-panel:open": { panel: "company-summary"; source: "office-zone" };
+  "office-staff:hover": { staffId: string; hovering: boolean };
+  "office-staff:focus": { staffId: string; focused: boolean };
+  "office-staff:select": { staffId: string; source: "office-actor" };
+  "office-staff:layout-sync": { placements: readonly OfficeStaffPlacement[] };
 };
 
 type GameEventName = keyof GameEventMap;
