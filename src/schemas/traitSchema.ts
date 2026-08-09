@@ -11,12 +11,13 @@ const conditionSchema = z.discriminatedUnion("type", [
 
 export const traitEffectSchema = z.object({
   id: contentIdSchema,
-  trigger: z.enum(["effective_stats", "meeting_result", "performance_result"]),
+  trigger: z.enum(["effective_stats", "meeting_result", "performance_result", "rest_recovery"]),
   condition: conditionSchema,
   target: z.enum([
     "stat.popularity", "stat.humor", "stat.charisma", "stat.lowest",
     "meeting.moodChange", "meeting.confidenceChange", "meeting.relationshipChange",
     "performance.fansGained", "performance.fatigueChange", "performance.stability", "performance.staffExperienceGained",
+    "rest.staminaRecovery",
   ]),
   scope: z.enum(["self", "team"]),
   operation: z.enum(["add", "multiply"]),

@@ -3,9 +3,10 @@ import { createInitialGameState } from "@/domain/models/GameState";
 import { loadAutosave, saveAutosave } from "@/persistence/saveRepository";
 import { migrateLegacyHubNavigation, migrateSaveEnvelope } from "@/persistence/migrations";
 import { getStaffStamina } from "@/domain/models/Staff";
-import { scoutContractDefinitions, scoutUnlockDefinitions, staffDefinitions } from "@/content";
+import { scoutContractDefinitions, scoutUnlockDefinitions, staffActionDefinitions, staffDefinitions, traitDefinitions } from "@/content";
 import { createScoutUnlockContext, getGeneralScoutingRoster } from "@/domain/services/scoutingService";
 import { checkRecruitment, recruitCharacter } from "@/domain/services/recruitmentService";
+import { performStaffRest } from "@/domain/services/restService";
 import type { GameState } from "@/domain/models/GameState";
 import { useGameStore } from "@/store/gameStore";
 
@@ -97,7 +98,7 @@ describe("자동 저장", () => {
       gameState: legacyState,
     });
 
-    expect(migrated.version).toBe(4);
+    expect(migrated.version).toBe(5);
     expect(migrated.gameState.prologue.completed).toBe(true);
     expect(migrated.gameState.prologue.startingFundsGranted).toBe(true);
     expect(migrated.gameState.tutorialStep).toBe(5);
@@ -137,7 +138,7 @@ describe("자동 저장", () => {
       },
     });
 
-    expect(migrated.version).toBe(4);
+    expect(migrated.version).toBe(5);
     expect(migrated.gameState.staffCandidateIds).toEqual(["character_01", "character_04", "character_05"]);
     expect(migrated.gameState.staffRosterIds).toEqual(["character_01", "custom_unknown"]);
     expect(migrated.gameState.selectedStaffId).toBe("character_01");
@@ -182,7 +183,7 @@ describe("자동 저장", () => {
     }).reasons[0]).toBe("already_hired");
   });
 
-  it("일반 계약 후에도 세이브 v4로 자금·공식 ID·직원 상태를 재로드한다", async () => {
+  it("일반 계약 후에도 세이브 v5로 자금·공식 ID·직원 상태를 재로드한다", async () => {
     const initial = createInitialGameState();
     const runtime: GameState = {
       ...initial,
@@ -251,7 +252,7 @@ describe("자동 저장", () => {
       buildVersion: "official-roster",
       gameState: { ...gameState, tutorialStep: 9 },
     });
-    expect(migrated.version).toBe(4);
+    expect(migrated.version).toBe(5);
     expect(migrated.gameState.completedPerformanceCount).toBe(1);
     const context = createScoutUnlockContext(migrated.gameState);
     const firstGeneralScout = getGeneralScoutingRoster(
@@ -276,5 +277,61 @@ describe("자동 저장", () => {
       objectiveCollapsed: true,
       notice: null,
     })).toMatchObject({ selectedSystem: null, openPanel: null, objectiveCollapsed: true });
+  });
+
+  it("세이브 v4에 회사 에너지 기본값을 추가하고 v5 round-trip에서 유지한다", async () => {
+    const initial = createInitialGameState();
+    const { energy: _energy, ...legacyCompany } = initial.company;
+    const { saveStatus: _saveStatus, hydrated: _hydrated, ...gameState } = initial;
+    void _energy;
+    void _saveStatus;
+    void _hydrated;
+    const migrated = migrateSaveEnvelope({
+      version: 4,
+      slotId: "autosave_tutorial",
+      createdAt: "2026-08-09T00:00:00.000Z",
+      savedAt: "2026-08-09T00:00:00.000Z",
+      playTimeSeconds: 0,
+      buildVersion: "scouting-contract",
+      gameState: { ...gameState, company: legacyCompany },
+    });
+    expect(migrated.version).toBe(5);
+    expect(migrated.gameState.company.energy).toEqual({ current: 10, max: 10 });
+
+    await saveAutosave({ ...initial, ...migrated.gameState, saveStatus: "idle", hydrated: true } as GameState);
+    const loaded = await loadAutosave();
+    expect(loaded?.company.energy).toEqual({ current: 10, max: 10 });
+  });
+
+  it("휴식 후 감소한 회사 에너지와 fatigue를 v5에서 재로드한다", async () => {
+    const initial = createInitialGameState();
+    const definition = staffDefinitions.find((staff) => staff.id === "character_05")!;
+    const state: GameState = {
+      ...initial,
+      company: { ...initial.company, energy: { current: 10, max: 10 } },
+      staffRosterIds: [definition.id],
+      selectedStaffId: definition.id,
+      staffById: {
+        [definition.id]: {
+          id: definition.id,
+          baseStats: { ...definition.initialStats },
+          maxStamina: definition.maxStamina,
+          condition: { mood: 50, fatigue: 30, confidence: 50, relationship: 10, focus: 3 },
+          experience: 0,
+        },
+      },
+      hydrated: true,
+    };
+    const rested = performStaffRest(state, definition.id, {
+      actionDefinition: staffActionDefinitions[0],
+      staffDefinitions,
+      traitDefinitions,
+    });
+    expect(rested.result.success).toBe(true);
+    await saveAutosave(rested.nextState);
+    const loaded = await loadAutosave();
+    expect(loaded?.company.energy.current).toBe(5);
+    expect(loaded?.staffById[definition.id].condition.fatigue).toBe(10);
+    expect(loaded?.staffById[definition.id]).not.toHaveProperty("currentStamina");
   });
 });

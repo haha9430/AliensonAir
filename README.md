@@ -4,7 +4,7 @@
 
 공식 캐릭터 콘텐츠는 `character_01`부터 `character_07`까지 7명으로 구성한다. 신규 게임의 첫 후보는 `character_01`, `character_04`, `character_05`이며 첫 일반 스카우트 후보는 `character_02`다. 현재 이름과 초기 밸런스는 모두 provisional이다.
 
-캐릭터 특성, 중·후반 스카우트 해금 조건과 provisional 계약 비용은 각각 `src/content/traits.json`, `src/content/scoutUnlocks.json`, `src/content/scoutContracts.json`에서 관리한다. 계산식은 공용 도메인 서비스가 적용하며 UI는 modifier breakdown, 해금 진행도와 계약 가능 사유를 표시한다.
+캐릭터 특성, 중·후반 스카우트 해금 조건, provisional 계약 비용과 휴식 행동은 각각 `src/content/traits.json`, `src/content/scoutUnlocks.json`, `src/content/scoutContracts.json`, `src/content/staffActions.json`에서 관리한다. 계산식은 공용 도메인 서비스가 적용하며 UI는 modifier breakdown, 해금 진행도와 행동 가능 사유를 표시한다. 휴식은 회사 에너지 5로 기본 체력 20을 즉시 회복한다.
 
 ## 핵심
 
@@ -32,12 +32,13 @@
 4. `GAMEPLAY.md`
 5. `SYSTEM_OVERVIEW.md`
 6. `OFFICE_HUB_SYSTEM.md`
-7. `DAY_AND_ENERGY_SYSTEM.md`
-8. 관련 세부 시스템
-9. `ARCHITECTURE.md`
-10. `CONTENT_SCHEMA.md`
-11. `SAVE_FORMAT.md`
-12. `TESTING.md`
+7. `STAFF_REST_SYSTEM.md`
+8. `DAY_AND_ENERGY_SYSTEM.md`
+9. 관련 세부 시스템
+10. `ARCHITECTURE.md`
+11. `CONTENT_SCHEMA.md`
+12. `SAVE_FORMAT.md`
+13. `TESTING.md`
 
 ## 기준 문서
 

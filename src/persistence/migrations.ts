@@ -1,4 +1,4 @@
-import { saveEnvelopeSchema, saveEnvelopeV1Schema, saveEnvelopeV2Schema, saveEnvelopeV3Schema } from "@/schemas/saveSchema";
+import { saveEnvelopeSchema, saveEnvelopeV1Schema, saveEnvelopeV2Schema, saveEnvelopeV3Schema, saveEnvelopeV4Schema } from "@/schemas/saveSchema";
 
 export const LEGACY_CHARACTER_ID_MAP = {
   staff_glim_001: "character_01",
@@ -154,21 +154,43 @@ const migrateGameStateToV4 = (gameState: Record<string, unknown>) => {
   };
 };
 
+const migrateGameStateToV5 = (gameState: Record<string, unknown>) => {
+  const migrated = migrateGameStateToV4(gameState) as Record<string, unknown>;
+  const company = typeof migrated.company === "object" && migrated.company !== null
+    ? migrated.company as Record<string, unknown>
+    : {};
+  const rawEnergy = typeof company.energy === "object" && company.energy !== null
+    ? company.energy as Record<string, unknown>
+    : null;
+  const max = Math.max(1, Math.floor(Number(rawEnergy?.max ?? 10)) || 10);
+  const current = Math.max(0, Math.min(max, Math.floor(Number(rawEnergy?.current ?? max)) || 0));
+  return { ...migrated, company: { ...company, energy: { current, max } } };
+};
+
 export const migrateSaveEnvelope = (input: unknown) => {
   const version = typeof input === "object" && input !== null && "version" in input ? input.version : undefined;
 
-  if (version === 4) {
+  if (version === 5) {
     const envelope = input as Record<string, unknown>;
     const gameState = envelope.gameState as Record<string, unknown>;
-    return saveEnvelopeSchema.parse({ ...envelope, gameState: migrateGameStateToV4(gameState) });
+    return saveEnvelopeSchema.parse({ ...envelope, gameState: migrateGameStateToV5(gameState) });
+  }
+
+  if (version === 4) {
+    const legacy = saveEnvelopeV4Schema.parse(input);
+    return saveEnvelopeSchema.parse({
+      ...legacy,
+      version: 5,
+      gameState: migrateGameStateToV5(legacy.gameState),
+    });
   }
 
   if (version === 3) {
     const legacy = saveEnvelopeV3Schema.parse(input);
     return saveEnvelopeSchema.parse({
       ...legacy,
-      version: 4,
-      gameState: migrateGameStateToV4(legacy.gameState),
+      version: 5,
+      gameState: migrateGameStateToV5(legacy.gameState),
     });
   }
 
@@ -176,8 +198,8 @@ export const migrateSaveEnvelope = (input: unknown) => {
     const legacy = saveEnvelopeV2Schema.parse(input);
     return saveEnvelopeSchema.parse({
       ...legacy,
-      version: 4,
-      gameState: migrateGameStateToV4(legacy.gameState),
+      version: 5,
+      gameState: migrateGameStateToV5(legacy.gameState),
     });
   }
 
@@ -186,8 +208,8 @@ export const migrateSaveEnvelope = (input: unknown) => {
   const tutorialStarted = legacy.gameState.tutorialStep >= 2;
   return saveEnvelopeSchema.parse({
     ...legacy,
-    version: 4,
-    gameState: migrateGameStateToV4({
+    version: 5,
+    gameState: migrateGameStateToV5({
       ...legacy.gameState,
       prologue: tutorialStarted
         ? { currentScene: 6, currentNodeId: null, completed: true, skipped: false, companyFounded: true, startingFundsGranted: true }

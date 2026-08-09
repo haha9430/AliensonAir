@@ -903,6 +903,24 @@ button:disabled {
 .filming-ready-card .primary-button { width: 100%; }
 .locked-filming-card { opacity: .55; filter: grayscale(.35); }.locked-filming-card > span { color: var(--color-danger); }.locked-filming-card p { color: var(--color-muted); line-height: 1.55; }
 
+.company-energy-chip { display:inline-flex; align-items:center; min-height:44px; padding:8px 12px; border:1px solid rgba(255,209,102,.5); border-radius:999px; color:var(--color-gold); background:rgba(7,19,35,.78); }
+.action-system-panel,.rest-action-panel { display:grid; gap:18px; }
+.action-system-divider { height:1px; background:rgba(255,255,255,.14); }
+.rest-action-panel > header { display:flex; align-items:center; justify-content:space-between; gap:16px; }
+.rest-action-panel h1,.rest-action-panel p { margin:0; }
+.rest-staff-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; }
+.rest-staff-list button { display:grid; gap:4px; min-height:64px; padding:10px 12px; border:1px solid rgba(255,255,255,.18); border-radius:12px; color:var(--color-text); text-align:left; background:rgba(7,19,35,.72); }
+.rest-staff-list button.is-selected { border-color:var(--color-mint); box-shadow:inset 0 0 0 2px rgba(82,240,195,.24); }
+.rest-staff-list span,.rest-preview .fine-print,.selected-alien-rest-preview { color:var(--color-muted); }
+.rest-preview { display:grid; gap:12px; padding:14px; border:1px solid rgba(82,240,195,.24); border-radius:14px; background:rgba(7,19,35,.66); }
+.rest-preview dl { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin:0; }
+.rest-preview dl div { display:grid; gap:4px; }.rest-preview dt { color:var(--color-muted); font-size:.78rem; }.rest-preview dd { margin:0; font-weight:800; }
+.rest-modifier { color:var(--color-mint); font-size:.86rem; }.rest-execute-button { width:100%; min-height:48px; }
+.rest-result,.selected-alien-rest-result { min-height:1.4em; color:var(--color-mint); font-weight:700; }
+.selected-alien-actions .selected-alien-rest { grid-column:1/-1; min-height:44px; color:#071323; background:var(--color-gold); }
+.selected-alien-actions .selected-alien-rest:disabled { color:var(--color-muted); background:rgba(255,255,255,.08); }
+.selected-alien-rest-preview,.selected-alien-rest-result { margin:8px 0 0; font-size:.78rem; }
+
 @media (prefers-reduced-motion: reduce) {
   .system-button.is-tutorial-target { animation: none; border-color: var(--color-gold); box-shadow: inset 0 0 0 2px rgba(255,190,85,.35); }
 }

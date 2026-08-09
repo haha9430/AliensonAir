@@ -165,3 +165,21 @@ export const applyPerformanceTraitModifiers = (
   }
   return modified;
 };
+
+export const applyRestTraitModifiers = (
+  baseRecovery: number,
+  traits: readonly TraitDefinition[],
+) => {
+  let value = baseRecovery;
+  const modifiers: ModifierBreakdown[] = [];
+  const context: TraitCalculationContext = { contentTags: [], performerCount: 1 };
+  for (const { trait, effect } of orderedEffects(traits, "rest_recovery")) {
+    if (effect.target !== "rest.staminaRecovery" || !conditionMatches(effect.condition, context, value)) continue;
+    const before = value;
+    value = modify(before, effect);
+    modifiers.push(record(before, value, trait, effect));
+  }
+  const finalValue = Math.max(0, Math.round(value));
+  if (modifiers.length > 0) modifiers[modifiers.length - 1].after = finalValue;
+  return { value: finalValue, modifiers };
+};

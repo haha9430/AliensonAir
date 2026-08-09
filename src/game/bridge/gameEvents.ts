@@ -1,4 +1,3 @@
-import Phaser from "phaser";
 import type { HubPanel, HubSystem } from "@/domain/models/GameState";
 import type { OfficeZoneId, OfficeZoneTarget } from "@/content/officeZones";
 import type { OfficeStaffPlacement } from "@/domain/models/OfficeStaff";
@@ -26,24 +25,29 @@ export type GameEventMap = {
   "office-staff:focus": { staffId: string; focused: boolean };
   "office-staff:select": { staffId: string; source: "office-actor" };
   "office-staff:layout-sync": { placements: readonly OfficeStaffPlacement[] };
+  "office-staff:rest": { staffId: string; staminaRecovered: number };
 };
 
 type GameEventName = keyof GameEventMap;
 type GameEventHandler<K extends GameEventName> = (payload: GameEventMap[K]) => void;
 
 class TypedGameEvents {
-  private readonly emitter = new Phaser.Events.EventEmitter();
+  private readonly handlers = new Map<GameEventName, Set<(payload: unknown) => void>>();
 
   emit<K extends GameEventName>(event: K, payload: GameEventMap[K]) {
-    this.emitter.emit(event, payload);
+    this.handlers.get(event)?.forEach((handler) => handler(payload));
   }
 
   on<K extends GameEventName>(event: K, handler: GameEventHandler<K>) {
-    this.emitter.on(event, handler);
+    const handlers = this.handlers.get(event) ?? new Set<(payload: unknown) => void>();
+    handlers.add(handler as (payload: unknown) => void);
+    this.handlers.set(event, handlers);
   }
 
   off<K extends GameEventName>(event: K, handler: GameEventHandler<K>) {
-    this.emitter.off(event, handler);
+    const handlers = this.handlers.get(event);
+    handlers?.delete(handler as (payload: unknown) => void);
+    if (handlers?.size === 0) this.handlers.delete(event);
   }
 }
 

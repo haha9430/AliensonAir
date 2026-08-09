@@ -30,11 +30,17 @@ const staffStateSchema = z.object({
   experience: z.number().nonnegative(),
 });
 
+const companyEnergySchema = z.object({
+  current: z.number().int().nonnegative(),
+  max: z.number().int().positive(),
+}).refine((energy) => energy.current <= energy.max, "회사 에너지는 최대값을 넘을 수 없습니다.");
+
 const commonGameStateSchema = z.object({
   screen: z.enum(["title", "game"]),
   status: z.enum(["not_started", "running", "paused"]),
   company: z.object({
     name: z.string(), money: z.number(), reputation: z.number(), fans: z.number(), level: z.number(), experience: z.number(),
+    energy: companyEnergySchema.optional(),
   }),
   calendar: z.object({ year: z.number(), month: z.number(), day: z.number(), season: z.number() }),
   currentTrendId: z.string(),
@@ -88,8 +94,12 @@ export const persistedGameStateV3Schema = commonGameStateSchema.extend({
   hub: hubNavigationStateSchema.optional(),
 });
 
-export const persistedGameStateSchema = persistedGameStateV3Schema.extend({
+export const persistedGameStateV4Schema = persistedGameStateV3Schema.extend({
   completedPerformanceCount: z.number().int().nonnegative(),
+});
+
+export const persistedGameStateSchema = persistedGameStateV4Schema.extend({
+  company: commonGameStateSchema.shape.company.extend({ energy: companyEnergySchema }),
 });
 
 const envelopeMetadataSchema = z.object({
@@ -115,7 +125,12 @@ export const saveEnvelopeV3Schema = envelopeMetadataSchema.extend({
   gameState: persistedGameStateV3Schema,
 });
 
-export const saveEnvelopeSchema = envelopeMetadataSchema.extend({
+export const saveEnvelopeV4Schema = envelopeMetadataSchema.extend({
   version: z.literal(4),
+  gameState: persistedGameStateV4Schema,
+});
+
+export const saveEnvelopeSchema = envelopeMetadataSchema.extend({
+  version: z.literal(5),
   gameState: persistedGameStateSchema,
 });

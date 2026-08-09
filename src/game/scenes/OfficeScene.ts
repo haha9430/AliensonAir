@@ -10,6 +10,7 @@ import {
 } from "@/content/officeZones";
 import { StaffActor } from "@/game/entities/StaffActor";
 import type { OfficeStaffPlacement } from "@/domain/models/OfficeStaff";
+import { OFFICE_ANCHOR_DEFINITIONS } from "@/content/officeAnchors";
 
 interface ZoneView {
   definition: OfficeZoneDefinition;
@@ -41,6 +42,7 @@ export class OfficeScene extends Phaser.Scene {
     gameEvents.on("office-zone:focus", this.focusZone);
     gameEvents.on("office-staff:layout-sync", this.syncStaffLayout);
     gameEvents.on("office-staff:focus", this.focusStaff);
+    gameEvents.on("office-staff:rest", this.playStaffRest);
     if (import.meta.env.DEV) this.input.keyboard?.on("keydown-F8", this.toggleDebugZones);
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       gameEvents.off("performance:start", this.startPerformance);
@@ -48,6 +50,7 @@ export class OfficeScene extends Phaser.Scene {
       gameEvents.off("office-zone:focus", this.focusZone);
       gameEvents.off("office-staff:layout-sync", this.syncStaffLayout);
       gameEvents.off("office-staff:focus", this.focusStaff);
+      gameEvents.off("office-staff:rest", this.playStaffRest);
       this.input.keyboard?.off("keydown-F8", this.toggleDebugZones);
       this.zoneViews.clear();
       this.staffActors.forEach((actor) => actor.destroy());
@@ -148,6 +151,23 @@ export class OfficeScene extends Phaser.Scene {
 
   private focusStaff = ({ staffId, focused }: { staffId: string; focused: boolean }) => {
     this.staffActors.get(staffId)?.setFocused(focused);
+  };
+
+  private playStaffRest = ({ staffId, staminaRecovered }: { staffId: string; staminaRecovered: number }) => {
+    const actor = this.staffActors.get(staffId);
+    if (!actor) return;
+    const restAnchors = OFFICE_ANCHOR_DEFINITIONS
+      .filter((anchor) => anchor.activity === "resting")
+      .sort((left, right) => right.priority - left.priority || left.id.localeCompare(right.id));
+    if (restAnchors.length === 0) return;
+    const index = [...staffId].reduce((value, character) => value + character.charCodeAt(0), 0) % restAnchors.length;
+    const anchor = restAnchors[index];
+    actor.playRest(
+      anchor.x,
+      anchor.y,
+      staminaRecovered,
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+    );
   };
 
   private getVisualState(view: ZoneView): OfficeZoneVisualState {

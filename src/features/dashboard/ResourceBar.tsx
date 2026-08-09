@@ -28,7 +28,7 @@ export function ResourceBar() {
         </div>
         <div className="desktop-resource">
           <dt>회사 에너지</dt>
-          <dd>--<small>시스템 준비 중</small></dd>
+          <dd>{company.energy.current}<small>/ {company.energy.max}</small></dd>
         </div>
       </dl>
       <button type="button" className="settings-button" aria-label="설정 준비 중" title="설정 기능 준비 중" disabled>⚙</button>

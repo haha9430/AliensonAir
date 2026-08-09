@@ -70,3 +70,5 @@ Office Hub는 모든 일상 행동의 공통 진입점이며, 직원과 시설�
 - Phaser `StaffActor`는 위치, Tween, fallback 마커와 포인터 입력만 담당한다. 직원 상태와 선택의 기준은 Zustand다.
 - React 접근성 버튼과 Phaser 직원 엔티티는 같은 `office-staff:layout-sync` 배치 결과를 사용한다.
 - 직원 좌표, 포커스와 Tween 진행률은 세이브하지 않는다.
+
+휴식 성공 시 `office-staff:rest`가 실제 회복량만 전달하고 `StaffActor`가 임시 휴식 앵커 연출을 담당한다. 결과 계산과 자원 변경은 Phaser에서 하지 않는다. 세부 규칙은 [직원 휴식 시스템](STAFF_REST_SYSTEM.md)을 따른다.

@@ -78,6 +78,7 @@
 - [튜토리얼 흐름](design/TUTORIAL_FLOW.md): 컷신 이후 목표·강조·해금 순서
 - [화면 명세](design/SCREEN_SPEC.md): 영역, 메뉴 상태, 개인 미팅과 반응형 배치
 - [시스템 개요](system/SYSTEM_OVERVIEW.md): 메뉴별 책임과 확정 행동의 데이터 변경
+- [직원 휴식 시스템](system/STAFF_REST_SYSTEM.md): 회사 에너지 비용, 체력 회복, 특성·저장·Office 연출 계약
 - [아키텍처](ARCHITECTURE.md): UI 탐색 상태와 게임 진행 상태의 구현 경계
 
 ## 문서 변경 규칙

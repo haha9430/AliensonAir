@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { FacilityGoalPanel } from "@/features/facilities/FacilityGoalPanel";
+import { ActionPanel } from "@/features/actions/ActionPanel";
 import { MeetingPanel } from "@/features/meetings/MeetingPanel";
 import { FilmingPanel } from "@/features/performance/FilmingPanel";
 import { PerformanceOverlay } from "@/features/performance/PerformanceOverlay";
@@ -23,7 +23,7 @@ const PANELS: Record<Exclude<HubPanel, null>, { title: string; content: React.Re
   filming: { title: "촬영 · 인터넷 영상", content: <FilmingPanel /> },
   settlement: { title: "촬영 · 결과 정산", content: <SettlementPanel /> },
   "general-scouting": { title: "직원 · 일반 스카우트", content: <GeneralScoutingPanel /> },
-  facility: { title: "행동 · 시설 목표", content: <FacilityGoalPanel /> },
+  facility: { title: "행동 · 휴식과 시설", content: <ActionPanel /> },
   "company-summary": { title: "내 책상 · 회사 현황", content: <CompanySummaryPanel /> },
   shop: { title: "상점 · 준비 중", content: <ShopPanel /> },
 };
