@@ -169,7 +169,29 @@
   .system-button strong { font-size: .68rem; }.system-button small { display: none; }.system-button em, .system-button b { top: 1px; right: 2px; }
   .hub-notice { right: 4px; bottom: calc(100% + 6px); width: min(360px, 72vw); }
   .company-summary-bar { display: none; }
+  .company-summary-bar--panel { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .selected-alien-toggle { position: absolute; z-index: 13; top: 49px; right: 5px; display: block; min-width: 116px; min-height: 44px; padding: 0 10px; color: var(--color-mint); border: 1px solid rgba(82,240,195,.3); border-radius: 8px; background: #11283a; font-size: .67rem; font-weight: 900; }
+  .selected-alien-toggle.is-system-open { display: none; }
+  .selected-alien-panel { position: absolute; z-index: 12; top: 98px; right: 5px; display: none; width: min(320px, 72vw); max-height: calc(100% - 157px); padding: 10px; }
+  .selected-alien-panel.is-open { display: block; }
+  .selected-alien-content { max-height: calc(100vh - 175px); padding: 4px; overflow: auto; }
+  .selected-alien-identity { grid-template-columns: 52px minmax(0,1fr); margin: 6px 0; }
+  .alien-portrait-placeholder { width: 52px; height: 52px; }
+  .selected-alien-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px; }
+  .selected-alien-stats div { padding: 4px 6px; }
+  .selected-alien-status, .selected-alien-todo { display: none; }
+  .office-zone-accessibility__button { min-width: 44px; min-height: 44px; }
   .flow-panel { padding: 9px 11px; }
   .filming-layout { grid-template-columns: 1.25fr .75fr .75fr; gap: 6px; }.filming-layout article { padding: 8px; }.filming-ready-card h2,.locked-filming-card h2 { margin: 4px 0 7px; font-size: .85rem; }.filming-ready-card dl { gap: 4px; margin-bottom: 8px; font-size: .58rem; }.locked-filming-card p { font-size: .55rem; }.filming-ready-card .primary-button { min-height: 38px; }
   .meeting-person .stat-display { margin: 4px 0; }.meeting-person .stat-display > div { grid-template-columns: 38px 35px 1fr; }.meeting-condition { margin-top: 3px; }.meeting-preview { margin-bottom: 4px; padding: 4px 6px; }
+  .scouting-panel .flow-header { margin-bottom: 3px; }
+  .scouting-panel .flow-header > p, .scouting-panel .candidate-portrait, .scouting-panel .candidate-bio, .scouting-panel .temporary-badge, .scouting-panel .candidate-title p { display: none; }
+  .scouting-panel .flow-header h1 { font-size: .9rem; }
+  .scouting-panel .candidate-card { padding: 4px; }
+  .scouting-panel .candidate-title { justify-content: center; text-align: center; }
+  .scouting-panel .candidate-title h2 { font-size: .74rem; }
+  .scouting-panel .stat-display { gap: 1px; margin: 2px 0; }
+  .scouting-panel .stat-display > div { grid-template-columns: 36px 28px 1fr; gap: 2px; }
+  .scouting-panel .stat-display dt, .scouting-panel .stat-display dd { font-size: .5rem; }
+  .scouting-panel .card-action { min-height: 36px; font-size: .58rem; }
 }

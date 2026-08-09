@@ -31,6 +31,7 @@ export class InternetVideoScene extends Phaser.Scene {
     this.time.delayedCall(3_250, () => {
       cue.setText(`완료 · ${data.score}점`);
       gameEvents.emit("performance:finished", { performanceId: data.performanceId });
+      this.scene.start("OfficeScene");
     });
     gameEvents.emit("scene:ready", { scene: this.scene.key });
   }

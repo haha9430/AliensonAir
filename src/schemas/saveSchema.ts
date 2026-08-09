@@ -49,8 +49,28 @@ const prologueStateSchema = z.object({
   startingFundsGranted: z.boolean(),
 });
 
+const hubNavigationStateSchema = z.object({
+  selectedSystem: z.enum(["planning", "filming", "staff", "actions", "shop"]).nullable(),
+  openPanel: z.enum([
+    "scouting",
+    "staff-detail",
+    "personal-meeting",
+    "trend",
+    "performance-planning",
+    "filming",
+    "settlement",
+    "general-scouting",
+    "facility",
+    "company-summary",
+    "shop",
+  ]).nullable(),
+  objectiveCollapsed: z.boolean(),
+  notice: z.string().nullable(),
+});
+
 export const persistedGameStateSchema = persistedGameStateV1Schema.extend({
   prologue: prologueStateSchema,
+  hub: hubNavigationStateSchema.optional(),
 });
 
 export const saveEnvelopeV1Schema = z.object({

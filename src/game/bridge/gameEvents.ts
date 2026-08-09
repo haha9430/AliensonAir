@@ -1,10 +1,26 @@
 import Phaser from "phaser";
+import type { HubPanel, HubSystem } from "@/domain/models/GameState";
+import type { OfficeZoneId, OfficeZoneTarget } from "@/content/officeZones";
+
+export interface OfficeZoneSyncState {
+  selectedSystem: HubSystem | null;
+  unlockedSystems: Record<HubSystem, boolean>;
+  alertSystem: HubSystem | null;
+  workingSystem: HubSystem | null;
+  openPanel: HubPanel;
+}
 
 export type GameEventMap = {
   "scene:ready": { scene: string };
   "scene:error": { scene: string; message: string };
   "performance:start": { performanceId: string; staffName: string; actName: string; score: number };
   "performance:finished": { performanceId: string };
+  "office-zone:hover": { zoneId: OfficeZoneId; target: OfficeZoneTarget; label: string; hovering: boolean };
+  "office-zone:focus": { zoneId: OfficeZoneId; focused: boolean };
+  "office-zone:select": { zoneId: OfficeZoneId; target: OfficeZoneTarget };
+  "office-zone:sync": OfficeZoneSyncState;
+  "hub-system:open": { system: HubSystem; source: "office-zone" };
+  "hub-panel:open": { panel: "company-summary"; source: "office-zone" };
 };
 
 type GameEventName = keyof GameEventMap;

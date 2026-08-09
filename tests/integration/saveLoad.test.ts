@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { createInitialGameState } from "@/domain/models/GameState";
 import { loadAutosave, saveAutosave } from "@/persistence/saveRepository";
-import { migrateSaveEnvelope } from "@/persistence/migrations";
+import { migrateLegacyHubNavigation, migrateSaveEnvelope } from "@/persistence/migrations";
 
 describe("자동 저장", () => {
   it("저장 후 새로고침에 해당하는 재로드에서도 튜토리얼 단계가 유지된다", async () => {
@@ -95,5 +95,20 @@ describe("자동 저장", () => {
     expect(migrated.gameState.prologue.completed).toBe(true);
     expect(migrated.gameState.prologue.startingFundsGranted).toBe(true);
     expect(migrated.gameState.tutorialStep).toBe(5);
+  });
+  it("기존 information 선택값은 직원 상세 패널일 때만 staff로 복원한다", () => {
+    expect(migrateLegacyHubNavigation({
+      selectedSystem: "information",
+      openPanel: "staff-detail",
+      objectiveCollapsed: false,
+      notice: null,
+    })).toMatchObject({ selectedSystem: "staff", openPanel: "staff-detail" });
+
+    expect(migrateLegacyHubNavigation({
+      selectedSystem: "information",
+      openPanel: null,
+      objectiveCollapsed: true,
+      notice: null,
+    })).toMatchObject({ selectedSystem: null, openPanel: null, objectiveCollapsed: true });
   });
 });

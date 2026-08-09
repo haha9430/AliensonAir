@@ -1,14 +1,13 @@
-import type { HubSystem } from "@/domain/models/GameState";
 import { useGameStore } from "@/store/gameStore";
-import { getHubSystemAccess, HUB_SYSTEM_LABELS, TUTORIAL_TARGET_SYSTEM } from "@/store/hubNavigation";
+import { getHubSystemAccess, HUB_SYSTEM_LABELS, HUB_SYSTEMS, TUTORIAL_TARGET_SYSTEM } from "@/store/hubNavigation";
 
-const SYSTEMS: Array<{ id: HubSystem; icon: string; description: string }> = [
-  { id: "planning", icon: "▤", description: "트렌드와 공연 편성" },
-  { id: "filming", icon: "●", description: "촬영과 결과 확인" },
-  { id: "staff", icon: "☻", description: "스카우트와 미팅" },
-  { id: "actions", icon: "◆", description: "훈련과 시설" },
-  { id: "information", icon: "i", description: "직원과 회사 정보" },
-];
+const SYSTEM_DETAILS = {
+  planning: { icon: "▤", description: "트렌드와 공연 편성" },
+  filming: { icon: "●", description: "촬영과 결과" },
+  staff: { icon: "☻", description: "스카우트와 미팅" },
+  actions: { icon: "◆", description: "훈련과 시설" },
+  shop: { icon: "▣", description: "준비 중" },
+} as const;
 
 export function SystemNavigation() {
   const step = useGameStore((state) => state.tutorialStep);
@@ -25,28 +24,31 @@ export function SystemNavigation() {
     <nav className="system-navigation" aria-label="시스템 메뉴">
       <div className="system-navigation__heading"><span>SYSTEM</span><strong>업무 선택</strong></div>
       <div className="system-navigation__buttons">
-        {SYSTEMS.map((system) => {
-          const access = getHubSystemAccess({ tutorialStep: step, unlocks }, system.id);
-          const tutorialTarget = target === system.id;
-          const hasNotification = !tutorialComplete && ((step === 9 && system.id === "staff") || (step === 10 && system.id === "actions"));
+        {HUB_SYSTEMS.map((systemId) => {
+          const system = SYSTEM_DETAILS[systemId];
+          const access = getHubSystemAccess({ tutorialStep: step, unlocks }, systemId);
+          const tutorialTarget = target === systemId;
+          const hasNotification = !tutorialComplete && ((step === 9 && systemId === "staff") || (step === 10 && systemId === "actions"));
           return (
             <button
               type="button"
-              key={system.id}
+              key={systemId}
               className={[
                 "system-button",
-                selected === system.id ? "is-selected" : "",
+                selected === systemId ? "is-selected" : "",
                 tutorialTarget ? "is-tutorial-target" : "",
                 !access.unlocked ? "is-locked" : "",
+                access.status === "coming-soon" ? "is-coming-soon" : "",
               ].filter(Boolean).join(" ")}
-              aria-pressed={selected === system.id}
+              aria-pressed={selected === systemId}
               aria-disabled={!access.unlocked}
-              onClick={() => openSystem(system.id)}
+              onClick={() => openSystem(systemId)}
             >
               <span className="system-button__icon" aria-hidden="true">{access.unlocked ? system.icon : "×"}</span>
-              <span><strong>{HUB_SYSTEM_LABELS[system.id]}</strong><small>{access.unlocked ? system.description : "해금 조건 확인"}</small></span>
+              <span><strong>{HUB_SYSTEM_LABELS[systemId]}</strong><small>{access.unlocked ? system.description : "해금 조건 확인"}</small></span>
               {tutorialTarget && <em>목표</em>}
               {hasNotification && <b aria-label="새 콘텐츠">NEW</b>}
+              {access.status === "coming-soon" && <b className="coming-soon-badge">준비 중</b>}
             </button>
           );
         })}

@@ -1,0 +1,55 @@
+import { useEffect, useState } from "react";
+import { staffDefinitions } from "@/content";
+import { STAT_LABELS, type StatKey } from "@/domain/models/StaffStats";
+import { useGameStore } from "@/store/gameStore";
+
+const STAT_KEYS: StatKey[] = ["physicalComedy", "seriousness", "intelligence"];
+
+export function SelectedAlienPanel() {
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const staffId = useGameStore((state) => state.selectedStaffId);
+  const runtime = useGameStore((state) => staffId ? state.staffById[staffId] : undefined);
+  const meetingsUnlocked = useGameStore((state) => state.unlocks.meetings);
+  const openPanel = useGameStore((state) => state.openHubPanel);
+  const currentPanel = useGameStore((state) => state.hub.openPanel);
+  const definition = staffDefinitions.find((staff) => staff.id === staffId);
+
+  useEffect(() => { if (currentPanel) setDrawerOpen(false); }, [currentPanel]);
+
+  return (
+    <>
+      <button
+        type="button"
+        className={`selected-alien-toggle ${currentPanel ? "is-system-open" : ""}`}
+        aria-expanded={drawerOpen}
+        onClick={() => setDrawerOpen((open) => !open)}
+      >선택 외계인</button>
+      <aside className={`selected-alien-panel ${drawerOpen ? "is-open" : ""} ${currentPanel ? "is-system-open" : ""}`} aria-label="선택한 외계인" data-testid="selected-alien-panel">
+        <header><span>SELECTED ALIEN</span><strong>선택한 외계인</strong></header>
+        {!definition || !runtime ? (
+          <div className="selected-alien-empty"><div aria-hidden="true">?</div><p>사무실의 외계인을 선택해 주세요.</p></div>
+        ) : (
+          <div className="selected-alien-content">
+            <div className="selected-alien-identity">
+              <div className="alien-portrait-placeholder" aria-label="초상화 준비 중"><span aria-hidden="true">{definition.name.slice(0, 1)}</span></div>
+              <div><h2>{definition.name}</h2><p>{definition.species}</p><small>레벨 --</small></div>
+            </div>
+            <dl className="selected-alien-stats">
+              {STAT_KEYS.map((key) => <div key={key}><dt>{STAT_LABELS[key]}</dt><dd>{runtime.baseStats[key]}</dd></div>)}
+              <div><dt>체력</dt><dd>-- / --</dd></div>
+            </dl>
+            <div className="selected-alien-status">
+              <p><span>현재 상태</span><strong>기분 {runtime.condition.mood} · 피로 {runtime.condition.fatigue}</strong></p>
+              <p><span>현재 행동</span><strong>행동 정보 준비 중</strong></p>
+            </div>
+            <p className="selected-alien-todo">인기·유머·카리스마·체력 모델은 조정 예정이며 현재 능력치를 그대로 표시합니다.</p>
+            <div className="selected-alien-actions">
+              <button type="button" onClick={() => openPanel("staff-detail")}>상세 정보</button>
+              <button type="button" disabled={!meetingsUnlocked} onClick={() => openPanel("personal-meeting")}>{meetingsUnlocked ? "개인 미팅" : "행동 준비 중"}</button>
+            </div>
+          </div>
+        )}
+      </aside>
+    </>
+  );
+}
