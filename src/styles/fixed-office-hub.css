@@ -33,37 +33,50 @@
 .office-hub-viewport .office-hub > .resource-bar {
   top: 0;
   right: auto;
-  left: 3.5px;
-  width: 1593px;
+  left: 0;
+  width: 1600px;
   height: 184px;
   min-height: 0;
 }
 
 .office-hub-viewport .resource-bar {
-  display: grid;
-  grid-template-columns: 166px 134px minmax(0, 1fr);
+  display: block;
   padding: 0;
   border: 0;
   border-image: none;
+  background: transparent;
+}
+
+.office-hub-viewport .resource-bar__frame {
+  position: absolute;
+  top: 6.75px;
+  left: 120px;
+  display: grid;
+  width: 1476px;
+  height: 170.5px;
+  grid-template-columns: 154px 124px minmax(0, 1fr);
   background: transparent url("/assets/ui/game/ui_office_hud_frame.png") center / 100% 100% no-repeat;
 }
 
 .office-hub-viewport .status-badge {
   display: grid;
-  width: 166px;
-  height: 184px;
+  width: 154px;
+  height: 170.5px;
   place-items: center;
 }
 
 .office-hub-viewport .status-badge img {
-  width: 82px;
-  height: 82px;
+  width: 76px;
+  height: 76px;
   object-fit: contain;
   filter: drop-shadow(0 4px 3px rgba(0, 0, 0, .4));
-  transform: translate(7px, -1px);
+  transform: translate(6px, -1px);
 }
 
 .office-hub-viewport .settings-button {
+  position: absolute;
+  top: 45px;
+  left: 14px;
   display: grid;
   width: 94px;
   height: 94px;
@@ -76,13 +89,39 @@
   background: transparent;
 }
 
+.office-hub-viewport .day-skip-button {
+  display: grid;
+  width: 88px;
+  height: 88px;
+  min-width: 88px;
+  min-height: 88px;
+  place-items: center;
+  justify-self: center;
+  align-self: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.office-hub-viewport .day-skip-button img {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+}
+
+.office-hub-viewport .day-skip-button:disabled {
+  cursor: not-allowed;
+  filter: grayscale(.45) brightness(.72);
+  opacity: .72;
+}
+
 .office-hub-viewport .resource-list {
   display: grid;
   width: 100%;
-  height: 184px;
+  height: 170.5px;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0;
-  padding: 48px 31px 38px 10px;
+  padding: 44px 29px 35px 9px;
 }
 
 .office-hub-viewport .resource-list div {
@@ -114,6 +153,7 @@
 .office-hub-viewport .settings-button img {
   width: 76px;
   height: 76px;
+  object-fit: contain;
 }
 
 .office-hub-viewport .office-hub > .scene-column {
@@ -388,10 +428,45 @@
 }
 
 .office-hub-viewport .system-panel {
-  width: 900px;
+  position: relative;
+  width: 960px;
   height: auto;
   min-height: 0;
   aspect-ratio: 779 / 453;
+  grid-template-rows: auto minmax(0, 1fr);
+  padding: 112px 55px 47px;
+  border: 0;
+  border-image: none;
+  border-radius: 0;
+  background: transparent url("/assets/ui/game/ui_system_modal_frame.png") center / 100% 100% no-repeat;
+}
+
+.office-hub-viewport .workspace-header {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: block;
+  width: auto;
+  height: auto;
+  padding: 0;
+  pointer-events: none;
+}
+
+.office-hub-viewport .workspace-header div {
+  position: absolute;
+  top: 12px;
+  left: 218px;
+  display: grid;
+  width: 525px;
+  height: 84px;
+  place-items: center;
+  text-align: center;
+}
+
+.office-hub-viewport .workspace-header strong {
+  color: #f8e8ef;
+  font-size: 1.05rem;
+  text-shadow: 0 2px 2px #1a1017;
 }
 
 .office-hub-viewport :is(
@@ -405,15 +480,28 @@
   .scout-contract-button,
   .recruitment-dialog-actions button
 ) {
+  display: flex;
   height: auto;
   min-height: 0;
+  align-items: center;
+  justify-content: center;
   aspect-ratio: 730 / 193;
+  padding: 0 12px 3px;
+  border-width: 10px;
+  border-image-width: 10px;
+  line-height: 1;
+  white-space: nowrap;
 }
 
 .office-hub-viewport .system-panel__close {
-  width: 44px;
-  height: 44px;
-  min-width: 44px;
-  min-height: 44px;
+  position: absolute;
+  z-index: 3;
+  top: 36px;
+  right: 38px;
+  width: 47px;
+  height: 47px;
+  min-width: 47px;
+  min-height: 47px;
   aspect-ratio: 155 / 158;
+  pointer-events: auto;
 }

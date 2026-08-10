@@ -47,10 +47,8 @@ export function RestActionPanel() {
   return (
     <section className="rest-action-panel" data-testid="rest-action-panel">
       <header>
-        <div><p className="panel-kicker">STAFF ACTION · REST</p><h1>외계인 휴식</h1></div>
         <strong className="company-energy-chip">회사 에너지 {company.energy.current} / {company.energy.max}</strong>
       </header>
-      <p>회사 에너지를 사용해 선택한 외계인의 피로를 즉시 낮춥니다.</p>
       <div className="rest-staff-list" aria-label="휴식할 외계인 선택">
         {rosterIds.map((staffId) => {
           const definition = staffDefinitions.find((item) => item.id === staffId);

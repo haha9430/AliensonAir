@@ -580,6 +580,14 @@ button:disabled {
 .schedule-staff div { flex: 1; }
 .schedule-staff small, .type-card span { display: block; color: var(--color-muted); font-size: .68rem; }
 .schedule-staff em { color: var(--color-mint); font-size: .7rem; font-style: normal; }
+.schedule-staff.is-complete:disabled {
+  color: #a9a49a;
+  border-color: rgba(242, 196, 93, .35);
+  background: rgba(47, 43, 34, .88);
+  cursor: not-allowed;
+  opacity: .78;
+}
+.schedule-staff.is-complete:disabled em { color: #f2c45d; }
 .type-card { padding: 11px; border-radius: 9px; background: rgba(82,240,195,.08); }
 .act-selector { display: grid; align-content: start; gap: 7px; }
 .act-selector button { display: grid; grid-template-columns: 28px 1fr auto; align-items: center; gap: 8px; padding: 9px; color: var(--color-text); border: 1px solid var(--color-line); border-radius: 9px; background: #0c2033; text-align: left; }

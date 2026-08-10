@@ -46,6 +46,7 @@ interface GameActions {
   startPerformance: () => void;
   finishPerformance: () => void;
   applyPerformanceSettlement: () => void;
+  advanceDay: () => boolean;
   upgradeFacilityGoal: () => boolean;
   returnToOffice: () => void;
   openHubSystem: (system: HubSystem) => void;
@@ -83,6 +84,15 @@ const restDependencies = {
   staffDefinitions,
   traitDefinitions,
 } as const;
+
+const advanceCalendar = (calendar: GameState["calendar"]): GameState["calendar"] => {
+  if (calendar.day < 30) return { ...calendar, day: calendar.day + 1 };
+  if (calendar.month < 12) {
+    const month = calendar.month + 1;
+    return { ...calendar, month, day: 1, season: Math.floor((month - 1) / 3) + 1 };
+  }
+  return { year: calendar.year + 1, month: 1, day: 1, season: 1 };
+};
 
 export const useGameStore = create<GameStore>((set, get) => ({
   ...createInitialGameState(),
@@ -214,7 +224,8 @@ export const useGameStore = create<GameStore>((set, get) => ({
   confirmTrend: () => get().closeHubPanel(),
 
   selectScheduleStaff: (staffId) => {
-    if (!get().staffRosterIds.includes(staffId)) return;
+    const state = get();
+    if (!state.staffRosterIds.includes(staffId) || state.filmedStaffIdsToday.includes(staffId)) return;
     set((state) => ({ performanceDraft: { ...state.performanceDraft, performerId: staffId } }));
   },
 
@@ -226,7 +237,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
   confirmSchedule: () => {
     const state = get();
     const { performerId, actId } = state.performanceDraft;
-    if (!performerId || !actId) return;
+    if (!performerId || !actId || state.filmedStaffIdsToday.includes(performerId)) return;
     const staff = state.staffById[performerId];
     const act = comedyActDefinitions.find((item) => item.id === actId);
     const trend = trendDefinitions.find((item) => item.id === state.currentTrendId);
@@ -263,17 +274,29 @@ export const useGameStore = create<GameStore>((set, get) => ({
 
   startPerformance: () => {
     const state = get();
-    if (!state.performancePlan || !state.performanceResult || state.performanceResult.settlementApplied) return;
+    const performerId = state.performancePlan?.performerIds[0];
+    if (
+      !state.performancePlan
+      || !state.performanceResult
+      || !performerId
+      || state.performanceResult.settlementApplied
+      || state.filmedStaffIdsToday.includes(performerId)
+    ) return;
     set({ activeView: "performance", hub: { ...state.hub, selectedSystem: "filming", openPanel: null, notice: null } });
   },
 
   finishPerformance: () => {
     const state = get();
-    if (!state.performanceResult) return;
+    const performerId = state.performancePlan?.performerIds[0];
+    if (!state.performanceResult || !performerId) return;
     set({
+      filmedStaffIdsToday: state.filmedStaffIdsToday.includes(performerId)
+        ? state.filmedStaffIdsToday
+        : [...state.filmedStaffIdsToday, performerId],
       activeView: "office",
       hub: { ...state.hub, selectedSystem: "filming", openPanel: "settlement", notice: null },
     });
+    void persist(get, set);
   },
 
   applyPerformanceSettlement: () => {
@@ -349,6 +372,26 @@ export const useGameStore = create<GameStore>((set, get) => ({
     const state = get();
     set({ screen: "title", status: "paused", activeView: "office", hub: { ...state.hub, selectedSystem: null, openPanel: null, notice: null } });
     void persist(get, set);
+  },
+
+  advanceDay: () => {
+    const state = get();
+    const allStaffFilmed = state.staffRosterIds.length > 0
+      && state.staffRosterIds.every((staffId) => state.filmedStaffIdsToday.includes(staffId));
+    if (!allStaffFilmed) return false;
+    set({
+      calendar: advanceCalendar(state.calendar),
+      company: { ...state.company, energy: { ...state.company.energy, current: state.company.energy.max } },
+      filmedStaffIdsToday: [],
+      performanceDraft: { performerId: null, actId: null },
+      performancePlan: null,
+      performanceResult: null,
+      meeting: { activityId: null, growthStat: null, result: null },
+      activeView: "office",
+      hub: { ...state.hub, selectedSystem: null, openPanel: null, notice: null },
+    });
+    void persist(get, set);
+    return true;
   },
 
   upgradeFacilityGoal: () => {

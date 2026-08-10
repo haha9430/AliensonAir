@@ -184,6 +184,9 @@ const migrateGameStateToV6 = (gameState: Record<string, unknown>) => {
   void _unlocks;
   const v6 = {
     ...withoutTutorial,
+    filmedStaffIdsToday: Array.isArray(migrated.filmedStaffIdsToday)
+      ? [...new Set(migrated.filmedStaffIdsToday.filter((id): id is string => typeof id === "string"))]
+      : [],
     activeView,
     prologue: {
       completed,

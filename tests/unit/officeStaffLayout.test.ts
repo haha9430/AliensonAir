@@ -1,8 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { createInitialGameState } from "@/domain/models/GameState";
+import { createInitialStaffCondition } from "@/domain/models/Staff";
 import type { OfficeStaffActivity, OfficeStaffPresentation } from "@/domain/models/OfficeStaff";
 import { assignOfficeStaffAnchors } from "@/domain/services/officeStaffLayout";
-import { resolveOfficeStaffActivity } from "@/store/selectors";
+import { resolveOfficeStaffActivity, selectOfficeStaffLayout } from "@/store/selectors";
+import { staffDefinitions } from "@/content";
 
 const makeStaff = (staffId: string, activity: OfficeStaffActivity = "idle"): OfficeStaffPresentation => ({
   staffId,
@@ -64,5 +66,46 @@ describe("Office Hub 직원 배치", () => {
       "idle_aisle_01",
       "idle_aisle_02",
     ]);
+  });
+
+  it("스카우트 전 후보는 숨기고 영입 후에는 사무실에 배치한다", () => {
+    const initial = createInitialGameState();
+    const recruitedId = "character_02";
+    const definition = staffDefinitions.find((staff) => staff.id === recruitedId);
+    expect(definition).toBeDefined();
+    expect(selectOfficeStaffLayout(initial).some((placement) => placement.staffId === recruitedId)).toBe(false);
+
+    const recruited = {
+      ...initial,
+      staffRosterIds: [recruitedId],
+      staffById: {
+        [recruitedId]: {
+          id: recruitedId,
+          baseStats: { ...definition!.initialStats },
+          maxStamina: definition!.maxStamina,
+          condition: createInitialStaffCondition(),
+          experience: 0,
+        },
+      },
+      selectedStaffId: recruitedId,
+    };
+    expect(selectOfficeStaffLayout(recruited).map((placement) => placement.staffId)).toContain(recruitedId);
+  });
+
+  it("창립 멤버를 포함한 현재 회사 명단 전체를 표시한다", () => {
+    const definitions = staffDefinitions;
+    const initial = createInitialGameState();
+    const state = {
+      ...initial,
+      staffRosterIds: definitions.map((staff) => staff.id),
+      staffById: Object.fromEntries(definitions.map((staff) => [staff.id, {
+        id: staff.id,
+        baseStats: { ...staff.initialStats },
+        maxStamina: staff.maxStamina,
+        condition: createInitialStaffCondition(),
+        experience: 0,
+      }])),
+    };
+    expect(selectOfficeStaffLayout(state)).toHaveLength(7);
   });
 });

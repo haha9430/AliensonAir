@@ -26,6 +26,7 @@ describe("프롤로그 이후 자유 운영 흐름", () => {
     useGameStore.getState().selectScheduleAct("act_badge_confusion_01");
     useGameStore.getState().confirmSchedule();
     useGameStore.getState().finishPerformance();
+    expect(useGameStore.getState().filmedStaffIdsToday).toContain("character_05");
     useGameStore.getState().applyPerformanceSettlement();
     expect(useGameStore.getState().completedPerformanceCount).toBe(1);
     expect(isGeneralScoutingUnlocked(useGameStore.getState())).toBe(true);

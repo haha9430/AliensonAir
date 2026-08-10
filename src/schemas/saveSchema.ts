@@ -113,6 +113,7 @@ export const persistedGameStateSchema = persistedGameStateV5Schema
   .extend({
     activeView: z.enum(["prologue", "office", "performance"]),
     prologue: prologueStateV6Schema,
+    filmedStaffIdsToday: z.array(z.string()).default([]),
   });
 
 const envelopeMetadataSchema = z.object({
