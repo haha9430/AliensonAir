@@ -26,7 +26,10 @@ export const createPhaserConfig = (parent: HTMLElement): Phaser.Types.Core.GameC
     touch: { capture: false },
   },
   scale: {
-    mode: Phaser.Scale.FIT,
+    // The complete Office Hub is scaled by its React design surface. Keeping
+    // Phaser at its authored size prevents a second resize pass on viewport
+    // changes, which previously left the room and labels at different scales.
+    mode: Phaser.Scale.NONE,
     autoCenter: Phaser.Scale.CENTER_BOTH,
     width: 1280,
     height: 720,

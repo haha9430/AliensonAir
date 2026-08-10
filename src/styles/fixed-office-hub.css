@@ -1,0 +1,419 @@
+/*
+ * The office is authored on one 1600x1000 design surface. The React wrapper
+ * scales this surface as a single unit, so art, labels, and controls never
+ * drift independently when the browser is resized.
+ */
+.game-shell {
+  display: block;
+  padding: 0;
+  background: #050608;
+}
+
+.office-hub-viewport {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #050608;
+}
+
+.office-hub-viewport > .office-hub {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: block;
+  width: 1600px;
+  height: 1000px;
+  min-width: 1600px;
+  min-height: 1000px;
+  overflow: hidden;
+  transform-origin: center;
+}
+
+.office-hub-viewport .office-hub > .resource-bar {
+  top: 0;
+  right: auto;
+  left: 3.5px;
+  width: 1593px;
+  height: 184px;
+  min-height: 0;
+}
+
+.office-hub-viewport .resource-bar {
+  display: grid;
+  grid-template-columns: 166px 134px minmax(0, 1fr);
+  padding: 0;
+  border: 0;
+  border-image: none;
+  background: transparent url("/assets/ui/game/ui_office_hud_frame.png") center / 100% 100% no-repeat;
+}
+
+.office-hub-viewport .status-badge {
+  display: grid;
+  width: 166px;
+  height: 184px;
+  place-items: center;
+}
+
+.office-hub-viewport .status-badge img {
+  width: 82px;
+  height: 82px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 3px rgba(0, 0, 0, .4));
+  transform: translate(7px, -1px);
+}
+
+.office-hub-viewport .settings-button {
+  display: grid;
+  width: 94px;
+  height: 94px;
+  min-width: 94px;
+  min-height: 94px;
+  place-items: center;
+  justify-self: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.office-hub-viewport .resource-list {
+  display: grid;
+  width: 100%;
+  height: 184px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  padding: 48px 31px 38px 10px;
+}
+
+.office-hub-viewport .resource-list div {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.office-hub-viewport .resource-list dt {
+  font-size: .9rem;
+  line-height: 1;
+}
+
+.office-hub-viewport .resource-list dd {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+.office-hub-viewport .resource-list dd small {
+  display: inline;
+  font-size: .65rem;
+}
+
+.office-hub-viewport .settings-button img {
+  width: 76px;
+  height: 76px;
+}
+
+.office-hub-viewport .office-hub > .scene-column {
+  inset: 184px 0 105px;
+  display: block;
+}
+
+.office-hub-viewport .phaser-frame canvas {
+  width: 1280px !important;
+  height: 720px !important;
+  max-width: none;
+  max-height: none;
+}
+
+.office-hub-viewport .current-objective-panel {
+  top: 195px;
+  bottom: auto;
+  left: 12px;
+  display: block;
+  width: 279px;
+  height: auto;
+  max-height: none;
+  aspect-ratio: 378 / 681;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-image: none;
+  background: transparent url("/assets/ui/game/ui_objective_panel.png") center / 100% 100% no-repeat !important;
+}
+
+.office-hub-viewport .objective-toggle {
+  display: none;
+}
+
+.office-hub-viewport .current-objective-panel.is-collapsed {
+  top: 195px;
+  left: 12px;
+  width: 279px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-image: none;
+  background: transparent url("/assets/ui/game/ui_objective_panel.png") center / 100% 100% no-repeat !important;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, .45);
+}
+
+.office-hub-viewport .current-objective-panel.is-collapsed .objective-content {
+  display: block;
+}
+
+.office-hub-viewport .objective-heading {
+  position: absolute;
+  top: 43px;
+  right: 29px;
+  left: 29px;
+  display: grid;
+  height: 47px;
+  min-height: 47px;
+  place-items: center;
+  padding: 0 8px;
+  text-align: center;
+}
+
+.office-hub-viewport .objective-heading h2 {
+  margin: 0;
+  color: #e8d6b9;
+  font-size: 1.05rem;
+  line-height: 1.1;
+  text-shadow: 0 2px 2px #0b1c2d;
+  white-space: nowrap;
+}
+
+.office-hub-viewport .objective-content {
+  position: absolute;
+  top: 98px;
+  right: 27px;
+  left: 28px;
+  height: 288px;
+  min-height: 0;
+  padding: 10px 5px 8px 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-color: #7b6a56 transparent;
+  scrollbar-width: thin;
+}
+
+.office-hub-viewport .objective-content::-webkit-scrollbar { width: 5px; }
+.office-hub-viewport .objective-content::-webkit-scrollbar-track { background: transparent; }
+.office-hub-viewport .objective-content::-webkit-scrollbar-thumb { border-radius: 99px; background: #7b6a56; }
+
+.office-hub-viewport .performance-brief,
+.office-hub-viewport .objective-trend {
+  padding: 13px;
+}
+
+.office-hub-viewport .objective-trend {
+  display: block;
+}
+
+.office-hub-viewport .selected-alien-toggle {
+  display: none;
+}
+
+.office-hub-viewport .selected-alien-panel {
+  top: 195px;
+  right: 12px;
+  bottom: auto;
+  display: block;
+  width: 273px;
+  height: auto;
+  max-height: none;
+  aspect-ratio: 369 / 681;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-image: none;
+  background: transparent url("/assets/ui/game/ui_selected_alien_panel.png") center / 100% 100% no-repeat !important;
+}
+
+.office-hub-viewport .selected-alien-content {
+  position: absolute;
+  inset: 0;
+  max-height: none;
+  padding: 0;
+}
+
+.office-hub-viewport .selected-alien-panel > header {
+  position: absolute;
+  z-index: 2;
+  top: 48px;
+  right: 34px;
+  left: 34px;
+  display: grid;
+  height: 42px;
+  place-items: center;
+}
+
+.office-hub-viewport .selected-alien-panel > header strong {
+  color: #2a281d;
+  font-size: .8rem;
+  text-shadow: 0 1px rgba(255, 255, 255, .45);
+}
+
+.office-hub-viewport .selected-alien-identity {
+  position: absolute;
+  top: 95px;
+  right: 0;
+  left: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  height: 126px;
+  min-height: 0;
+  place-items: start center;
+  margin: 0;
+  text-align: center;
+  overflow: hidden;
+}
+
+.office-hub-viewport .selected-alien-identity .character-portrait--compact {
+  width: 118px;
+  height: 118px;
+  margin: 0;
+  justify-self: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  object-fit: cover !important;
+  transform: scale(1.42);
+}
+
+.office-hub-viewport .selected-alien-stats {
+  position: absolute;
+  top: 224px;
+  right: 29px;
+  left: 29px;
+  grid-template-columns: 1fr;
+  gap: 4px;
+  margin: 0;
+}
+
+.office-hub-viewport .selected-alien-stats div {
+  height: 37px;
+  min-width: 0;
+  align-items: center;
+  padding: 0 10px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.office-hub-viewport .selected-alien-stats dt,
+.office-hub-viewport .selected-alien-stats dd {
+  min-width: 0;
+  overflow: hidden;
+  color: #241f1a !important;
+  font-size: .62rem;
+  text-overflow: ellipsis;
+  text-shadow: none;
+  white-space: nowrap;
+}
+
+.office-hub-viewport .selected-alien-trait {
+  position: absolute;
+  right: 22px;
+  bottom: 31px;
+  left: 22px;
+  display: grid;
+  height: 68px;
+  align-content: center;
+  gap: 2px;
+  padding: 5px 10px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #f6ead2;
+}
+
+.office-hub-viewport .selected-alien-trait span,
+.office-hub-viewport .selected-alien-trait small {
+  color: #d8c8aa;
+  font-size: .55rem;
+  line-height: 1.2;
+}
+
+.office-hub-viewport .selected-alien-trait strong {
+  font-size: .72rem;
+}
+
+.office-hub-viewport .system-navigation {
+  right: 0;
+  bottom: 2px;
+  left: 0;
+  width: 1600px;
+  height: 100px;
+}
+
+.office-hub-viewport .system-navigation__buttons {
+  grid-template-columns: repeat(5, 280px);
+  justify-content: space-around;
+  gap: 0;
+}
+
+.office-hub-viewport .system-button {
+  display: block;
+  width: 280px;
+  height: 100px;
+  min-height: 44px;
+  aspect-ratio: 560 / 200;
+  padding: 0;
+}
+
+.office-hub-viewport .system-button__art {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.office-hub-viewport .system-button__state {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.office-hub-viewport .tutorial-workspace {
+  inset: 12px 315px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+
+.office-hub-viewport .system-panel {
+  width: 900px;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 779 / 453;
+}
+
+.office-hub-viewport :is(
+  .primary-button,
+  .secondary-button,
+  .card-action,
+  .workspace-tabs button,
+  .selected-alien-actions button,
+  .facility-actions button,
+  .rest-execute-button,
+  .scout-contract-button,
+  .recruitment-dialog-actions button
+) {
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 730 / 193;
+}
+
+.office-hub-viewport .system-panel__close {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  aspect-ratio: 155 / 158;
+}

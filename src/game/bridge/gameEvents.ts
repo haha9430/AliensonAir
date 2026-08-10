@@ -14,7 +14,7 @@ export interface OfficeZoneSyncState {
 export type GameEventMap = {
   "scene:ready": { scene: string };
   "scene:error": { scene: string; message: string };
-  "performance:start": { performanceId: string; staffName: string; actName: string; score: number };
+  "performance:start": { performanceId: string; staffId: string; staffName: string; actName: string; score: number };
   "performance:finished": { performanceId: string };
   "office-zone:hover": { zoneId: OfficeZoneId; target: OfficeZoneTarget; label: string; hovering: boolean };
   "office-zone:focus": { zoneId: OfficeZoneId; focused: boolean };

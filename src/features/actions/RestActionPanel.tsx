@@ -47,7 +47,7 @@ export function RestActionPanel() {
   return (
     <section className="rest-action-panel" data-testid="rest-action-panel">
       <header>
-        <div><p className="panel-kicker">STAFF ACTION · PROVISIONAL</p><h1>외계인 휴식</h1></div>
+        <div><p className="panel-kicker">STAFF ACTION · REST</p><h1>외계인 휴식</h1></div>
         <strong className="company-energy-chip">회사 에너지 {company.energy.current} / {company.energy.max}</strong>
       </header>
       <p>회사 에너지를 사용해 선택한 외계인의 피로를 즉시 낮춥니다.</p>
@@ -76,7 +76,7 @@ export function RestActionPanel() {
             <div><dt>현재 체력</dt><dd>{preview.currentStamina} / {preview.maxStamina}</dd></div>
             <div><dt>예상 회복</dt><dd>+{preview.actualRecovery}</dd></div>
             <div><dt>휴식 후</dt><dd>{preview.staminaAfter} / {preview.maxStamina}</dd></div>
-            <div><dt>비용</dt><dd>⚡ {preview.energyCost}</dd></div>
+            <div><dt>비용</dt><dd>에너지 {preview.energyCost}</dd></div>
           </dl>
           {preview.modifiers.map((modifier) => (
             <p className="rest-modifier" key={`${modifier.sourceId}-${modifier.target}`}>{modifier.label} · 회복량 {modifier.before} → {modifier.after}</p>
@@ -87,7 +87,7 @@ export function RestActionPanel() {
             disabled={!preview.canRest}
             aria-describedby="rest-block-reason"
             onClick={execute}
-          >{preview.canRest ? `휴식시키기 ⚡ -${preview.energyCost}` : preview.blockedReason === "full_stamina" ? "체력 최대" : preview.blockedReason === "insufficient_company_energy" ? "에너지 부족" : "현재 휴식 불가"}</button>
+          >{preview.canRest ? `휴식시키기 · 에너지 -${preview.energyCost}` : preview.blockedReason === "full_stamina" ? "체력 최대" : preview.blockedReason === "insufficient_company_energy" ? "에너지 부족" : "현재 휴식 불가"}</button>
           <p id="rest-block-reason" className="fine-print">{preview.blockedReason ? REST_BLOCKED_REASON_LABELS[preview.blockedReason] : `${selectedDefinition.name}의 체력이 ${preview.actualRecovery} 회복됩니다.`}</p>
         </div>
       ) : <p>휴식할 외계인을 선택해 주세요.</p>}

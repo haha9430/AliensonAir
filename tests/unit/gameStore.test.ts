@@ -46,4 +46,17 @@ describe("자유 운영 게임 store", () => {
     useGameStore.getState().startPerformance();
     expect(useGameStore.getState().activeView).toBe("performance");
   });
+
+  it("첫 정산 시설 업그레이드는 조건 충족 시 비용을 한 번만 차감한다", () => {
+    useGameStore.setState((state) => ({
+      company: { ...state.company, money: 8_000 },
+      completedPerformanceCount: 1,
+      facilityGoal: { id: "goal_upgrade_filming_room_01", facilityId: "facility_filming_room_01", title: "촬영 공간 업그레이드", description: "장비 보강", requiredMoney: 6_500, unlockConditions: ["첫 정산"], completed: false },
+    }));
+    expect(useGameStore.getState().upgradeFacilityGoal()).toBe(true);
+    expect(useGameStore.getState().company.money).toBe(1_500);
+    expect(useGameStore.getState().facilityGoal?.completed).toBe(true);
+    expect(useGameStore.getState().upgradeFacilityGoal()).toBe(false);
+    expect(useGameStore.getState().company.money).toBe(1_500);
+  });
 });

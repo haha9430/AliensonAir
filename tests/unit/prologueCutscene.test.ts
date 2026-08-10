@@ -4,14 +4,14 @@ import { createInitialGameState } from "@/domain/models/GameState";
 import { FOUNDER_STAFF_IDS } from "@/domain/services/founderBootstrap";
 import { useGameStore } from "@/store/gameStore";
 
-describe("16컷 프롤로그와 Day 1 시작", () => {
+describe("13컷 프롤로그와 Day 1 시작", () => {
   beforeEach(() => useGameStore.setState(createInitialGameState()));
 
-  it("새 게임은 16컷 프롤로그에서 시작한다", () => {
+  it("새 게임은 13컷 프롤로그에서 시작한다", () => {
     useGameStore.getState().startNewGame();
     expect(useGameStore.getState().activeView).toBe("prologue");
     expect(useGameStore.getState().prologue).toEqual({ completed: false, skipped: false, replaying: false });
-    expect(prologueCutsceneDefinition.cuts.map((cut) => cut.cutNumber)).toEqual(Array.from({ length: 16 }, (_, index) => index + 1));
+    expect(prologueCutsceneDefinition.cuts.map((cut) => cut.cutNumber)).toEqual(Array.from({ length: 13 }, (_, index) => index + 1));
   });
 
   it.each([false, true])("정상 완료와 건너뛰기가 같은 창립 멤버·자원·Day를 만든다 (skip=%s)", (skipped) => {

@@ -7,7 +7,7 @@
 ## 현재 시작 흐름
 
 ```text
-새 게임 → 데이터 기반 프롤로그 16컷 → CLICK TO START → Office Hub Day 1 자유 운영
+새 게임 → 데이터 기반 프롤로그 13컷 → CLICK TO START → Office Hub Day 1 자유 운영
          └ 전체 건너뛰기 ───────────────────────────┘
 ```
 

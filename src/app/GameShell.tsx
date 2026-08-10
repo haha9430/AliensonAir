@@ -33,6 +33,12 @@ export function GameShell() {
   const performanceStartedRef = useRef<string | null>(null);
   const panelHistoryRef = useRef(false);
 
+  const syncSceneInput = useCallback(() => {
+    if (gameRef.current) gameRef.current.input.enabled = !openPanel;
+    const officeScene = gameRef.current?.scene.getScene("OfficeScene");
+    if (officeScene) officeScene.input.enabled = !openPanel;
+  }, [openPanel]);
+
   const startPerformanceScene = useCallback(() => {
     if (activeView !== "performance" || !plan || !result || performanceStartedRef.current === plan.id) return;
     if (!gameRef.current?.scene.isActive("OfficeScene")) return;
@@ -40,7 +46,7 @@ export function GameShell() {
     const act = comedyActDefinitions.find((item) => item.id === plan.actIds[0]);
     if (!staff || !act) return;
     performanceStartedRef.current = plan.id;
-    gameEvents.emit("performance:start", { performanceId: plan.id, staffName: staff.name, actName: act.name, score: Math.round((result.laughter + result.quality + result.stability + result.buzz) / 4) });
+    gameEvents.emit("performance:start", { performanceId: plan.id, staffId: staff.id, staffName: staff.name, actName: act.name, score: Math.round((result.laughter + result.quality + result.stability + result.buzz) / 4) });
   }, [activeView, plan, result]);
 
   const syncOfficeZones = useCallback(() => {
@@ -79,6 +85,7 @@ export function GameShell() {
     const handleReady = ({ scene }: { scene: string }) => {
       setSceneLabel(scene);
       if (scene === "OfficeScene") {
+        syncSceneInput();
         syncOfficeZones();
         syncOfficeStaff();
         syncProtagonist();
@@ -107,10 +114,11 @@ export function GameShell() {
       gameEvents.off("office-staff:select", handleStaffSelect);
       gameEvents.off("office-protagonist:select", handleProtagonistSelect);
     };
-  }, [finishPerformance, openHubPanel, openHubSystem, selectStaff, startPerformanceScene, syncOfficeStaff, syncOfficeZones, syncProtagonist]);
+  }, [finishPerformance, openHubPanel, openHubSystem, selectStaff, startPerformanceScene, syncOfficeStaff, syncOfficeZones, syncProtagonist, syncSceneInput]);
 
   useEffect(() => { startPerformanceScene(); }, [startPerformanceScene]);
   useEffect(() => { syncOfficeZones(); }, [syncOfficeZones]);
+  useEffect(() => { syncSceneInput(); }, [syncSceneInput]);
   useEffect(() => { syncOfficeStaff(); }, [syncOfficeStaff]);
   useEffect(() => { syncProtagonist(); }, [syncProtagonist]);
 
@@ -155,6 +163,7 @@ export function GameShell() {
   }, [openPanel]);
 
   useEffect(() => {
+    let bootTimer: number | null = null;
     if (isPortrait || !phaserParentRef.current) {
       gameRef.current?.destroy(true);
       gameRef.current = null;
@@ -163,7 +172,12 @@ export function GameShell() {
     }
 
     if (!gameRef.current) {
-      gameRef.current = new Phaser.Game(createPhaserConfig(phaserParentRef.current));
+      const parent = phaserParentRef.current;
+      bootTimer = window.setTimeout(() => {
+        if (!gameRef.current && parent.isConnected) {
+          gameRef.current = new Phaser.Game(createPhaserConfig(parent));
+        }
+      }, 50);
     }
     resumeGame();
 
@@ -178,7 +192,10 @@ export function GameShell() {
     };
 
     document.addEventListener("visibilitychange", handleVisibility);
-    return () => document.removeEventListener("visibilitychange", handleVisibility);
+    return () => {
+      if (bootTimer !== null) window.clearTimeout(bootTimer);
+      document.removeEventListener("visibilitychange", handleVisibility);
+    };
   }, [isPortrait, pauseGame, resumeGame]);
 
   useEffect(

@@ -15,8 +15,9 @@ describe("Office Hub 자유 내비게이션", () => {
     expect(getDefaultPanelForSystem("actions")).toBe("facility");
   });
 
-  it("최종 하단 메뉴 5개와 상점 준비 중 상태를 유지한다", () => {
+  it("최종 하단 메뉴 5개와 규칙 미확정 상점의 의도적 잠금을 유지한다", () => {
     expect(HUB_SYSTEMS).toEqual(["planning", "filming", "staff", "actions", "shop"]);
-    expect(getHubSystemAccess("shop").status).toBe("coming-soon");
+    expect(getHubSystemAccess("shop").status).toBe("locked");
+    expect(getHubSystemAccess("shop").reason).toContain("규칙");
   });
 });

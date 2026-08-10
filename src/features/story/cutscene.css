@@ -19,6 +19,7 @@
   padding: 8px clamp(14px, 2.2vw, 34px);
   border-bottom: 1px solid rgba(121, 196, 220, 0.22);
   background: rgba(5, 15, 25, 0.94);
+  border-image: url("/assets/ui/game/ui_prologue_toolbar_frame.png") 48 fill / 14px / 0 stretch;
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.28);
 }
 
@@ -48,10 +49,11 @@
 .cutscene-controls > label,
 .cutscene-controls > button {
   min-height: 40px;
-  color: #c7dbe3;
-  border: 1px solid rgba(121, 196, 220, 0.22);
-  border-radius: 10px;
-  background: rgba(15, 39, 56, 0.9);
+  color: #fff1d5;
+  border: 9px solid transparent;
+  border-radius: 0;
+  border-image: url("/assets/ui/game/ui_button_secondary.png") 52 fill / 9px / 0 stretch;
+  background: transparent;
   font-size: 0.72rem;
   font-weight: 800;
 }
@@ -69,6 +71,17 @@
   cursor: pointer;
   isolation: isolate;
   background: linear-gradient(145deg, #143049, #07111e 70%);
+}
+
+.cutscene-art {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  background: #050c15;
 }
 
 .cutscene-set,
@@ -202,6 +215,7 @@
   border: 1px solid rgba(121, 196, 220, 0.4);
   border-radius: 18px;
   background: linear-gradient(145deg, rgba(5, 20, 32, 0.96), rgba(12, 37, 52, 0.94));
+  border-image: url("/assets/ui/game/ui_prologue_dialogue_frame.png") 52 fill / 18px / 0 stretch;
   box-shadow: 0 24px 80px rgba(0, 0, 0, 0.48), inset 0 1px rgba(255, 255, 255, 0.06);
   backdrop-filter: blur(14px);
 }
@@ -212,7 +226,7 @@
 .cutscene-dialogue p { grid-column: 1; min-height: 3.4em; margin: 0; color: #f0fbfd; font-size: clamp(0.92rem, 1.35vw, 1.28rem); line-height: 1.72; word-break: keep-all; }
 .cutscene-dialogue p i { display: inline-block; width: 7px; height: 1.1em; margin-left: 3px; vertical-align: -0.15em; background: var(--color-mint); animation: cursor-blink 700ms steps(1) infinite; }
 .cutscene-dialogue p i.is-complete { width: 0; margin: 0; }
-.cutscene-dialogue > button { grid-row: 1 / 3; grid-column: 2; align-self: end; min-width: 132px; padding: 0 18px; color: #05241d; border-radius: 999px; background: var(--color-mint); font-weight: 900; }
+.cutscene-dialogue > button { grid-row: 1 / 3; grid-column: 2; align-self: end; min-width: 150px; min-height: 48px; padding: 0 18px; color: #fff1d5; border: 11px solid transparent; border-radius: 0; border-image: url("/assets/ui/game/ui_prologue_next_button.png") 48 fill / 11px / 0 stretch; background: transparent; font-weight: 900; }
 
 .cutscene.is-transitioning .cutscene-stage { pointer-events: none; animation: cutscene-fade-out 260ms ease-in both; }
 .cutscene.crt-low .cutscene-stage::after,
@@ -220,9 +234,9 @@
 .cutscene.crt-full .cutscene-stage::after { opacity: 0.38; }
 .cutscene.flash-off.is-transitioning .cutscene-stage,
 .cutscene.flash-low.is-transitioning .cutscene-stage { animation-name: cutscene-fade-out; }
-.cutscene--slide:not(.is-transitioning) .cutscene-set { animation: cutscene-slide-in 420ms ease-out both; }
-.cutscene--cut:not(.is-transitioning) .cutscene-set { animation: cutscene-cut-in 180ms steps(2) both; }
-.cutscene--fade:not(.is-transitioning) .cutscene-set { animation: cutscene-fade-in 480ms ease-out both; }
+.cutscene--slide:not(.is-transitioning) .cutscene-art { animation: cutscene-slide-in 420ms ease-out both; }
+.cutscene--cut:not(.is-transitioning) .cutscene-art { animation: cutscene-cut-in 180ms steps(2) both; }
+.cutscene--fade:not(.is-transitioning) .cutscene-art { animation: cutscene-fade-in 480ms ease-out both; }
 
 .cutscene-modal {
   position: fixed;
@@ -241,9 +255,10 @@
   max-height: min(78vh, 680px);
   padding: clamp(20px, 3vw, 34px);
   overflow: auto;
-  border: 1px solid var(--color-line);
-  border-radius: 18px;
-  background: #0c2334;
+  border: 34px solid transparent;
+  border-radius: 0;
+  border-image: url("/assets/ui/game/ui_system_modal_frame.png") 72 fill / 34px / 0 stretch;
+  background: #2b2421;
   box-shadow: var(--shadow-panel);
 }
 
@@ -252,8 +267,8 @@
 .cutscene-confirm p { color: var(--color-muted); line-height: 1.65; }
 .cutscene-confirm > div { display: flex; justify-content: flex-end; gap: 8px; }
 .cutscene-confirm button,
-.cutscene-log button { padding: 0 18px; color: var(--color-text); border-radius: 9px; background: #173c53; font-weight: 800; }
-.cutscene-confirm .danger-button { color: white; background: #b83e5b; }
+.cutscene-log button { padding: 0 18px; color: #fff1d5; border: 10px solid transparent; border-radius: 0; border-image: url("/assets/ui/game/ui_button_secondary.png") 52 fill / 10px / 0 stretch; background: transparent; font-weight: 800; }
+.cutscene-confirm .danger-button { color: white; border-image-source: url("/assets/ui/game/ui_button_danger.png"); background: transparent; }
 .cutscene-log header { position: sticky; top: -34px; display: flex; align-items: center; justify-content: space-between; padding: 4px 0 12px; background: #0c2334; }
 .cutscene-log ol { display: grid; gap: 12px; margin: 0; padding-left: 24px; }
 .cutscene-log li { padding: 12px; border-radius: 10px; background: rgba(7, 19, 35, 0.62); }

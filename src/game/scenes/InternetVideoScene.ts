@@ -1,8 +1,10 @@
 import Phaser from "phaser";
 import { gameEvents } from "@/game/bridge/gameEvents";
+import { getCharacterTextureKey } from "@/game/loaders/assetManifest";
 
 interface PerformanceSceneData {
   performanceId: string;
+  staffId: string;
   staffName: string;
   actName: string;
   score: number;
@@ -19,9 +21,8 @@ export class InternetVideoScene extends Phaser.Scene {
     graphics.fillStyle(0x101d2b).fillRoundedRect(120, 100, 1040, 520, 26);
     graphics.lineStyle(4, 0xff6687, 0.8).strokeRoundedRect(120, 100, 1040, 520, 26);
     graphics.fillStyle(0x1b3145).fillRect(190, 180, 900, 330);
-    graphics.fillStyle(0x52f0c3).fillCircle(640, 380, 76);
-    graphics.fillStyle(0x071323).fillCircle(612, 362, 11).fillCircle(668, 362, 11);
-    graphics.lineStyle(6, 0x071323).beginPath().arc(640, 390, 32, 0.15, Math.PI - 0.15).strokePath();
+    const performer = this.add.image(640, 350, getCharacterTextureKey(data.staffId)).setDisplaySize(430, 287).setAlpha(0);
+    this.tweens.add({ targets: performer, alpha: 1, duration: 520, ease: "Sine.easeOut" });
     const record = this.add.text(170, 130, "● REC", { fontFamily: "Arial", fontSize: "28px", color: "#ff6687", fontStyle: "bold" });
     this.tweens.add({ targets: record, alpha: 0.25, duration: 450, yoyo: true, repeat: -1 });
     this.add.text(640, 550, `${data.staffName} · ${data.actName}`, { fontFamily: "Arial", fontSize: "28px", color: "#effcff" }).setOrigin(0.5);

@@ -232,7 +232,7 @@ export class OfficeScene extends Phaser.Scene {
     }
   }
 
-  private startPerformance = (payload: { performanceId: string; staffName: string; actName: string; score: number }) => {
+  private startPerformance = (payload: { performanceId: string; staffId: string; staffName: string; actName: string; score: number }) => {
     this.scene.start("InternetVideoScene", payload);
   };
 }

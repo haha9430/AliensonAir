@@ -21,15 +21,15 @@ async function expectFounderDayOne(page: Page) {
   }
 }
 
-test("16컷 프롤로그를 순서대로 재생한 뒤 CLICK TO START로 Day 1에 진입한다", async ({ page }) => {
+test("13컷 프롤로그를 순서대로 재생한 뒤 CLICK TO START로 Day 1에 진입한다", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await startNewGame(page);
-  for (let cut = 1; cut <= 15; cut += 1) {
+  for (let cut = 1; cut <= 12; cut += 1) {
     await expect(page.getByTestId(`prologue-cut-${cut}`)).toBeVisible();
     await page.getByTestId(`prologue-cut-${cut}`).getByRole("button", { name: "다음" }).click();
     await expect(page.getByTestId(`prologue-cut-${cut + 1}`)).toBeVisible();
   }
-  await expect(page.getByTestId("prologue-cut-16")).toContainText("CLICK TO START");
+  await expect(page.getByTestId("prologue-cut-13")).toContainText("CLICK TO START");
   await page.getByRole("button", { name: "CLICK TO START" }).click();
   await expect(page.getByTestId("office-hub")).toBeVisible();
   await expect(page.getByLabel("Phaser 게임 장면")).toHaveAttribute("data-scene", "OfficeScene");
@@ -51,7 +51,7 @@ test("프롤로그 다시 보기는 현재 세이브를 초기화하지 않는�
   await startNewGame(page);
   await skipPrologue(page);
   await page.getByRole("button", { name: "내 책상 열기" }).press("Enter");
-  await page.getByRole("button", { name: "16컷 프롤로그 다시 보기" }).click();
+  await page.getByRole("button", { name: "13컷 프롤로그 다시 보기" }).click();
   await expect(page.getByTestId("prologue-cutscene")).toBeVisible();
   await page.getByRole("button", { name: "다시 보기 종료" }).first().click();
   await page.getByRole("dialog", { name: "프롤로그 다시 보기를 종료할까요?" }).getByRole("button", { name: "다시 보기 종료" }).click();

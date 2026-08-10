@@ -12,6 +12,7 @@ import { ShopPanel } from "@/features/shop/ShopPanel";
 import type { HubPanel, HubSystem } from "@/domain/models/GameState";
 import { useGameStore } from "@/store/gameStore";
 import { CompanySummaryPanel } from "./CompanySummaryPanel";
+import { SettingsPanel } from "@/features/settings/SettingsPanel";
 
 const PANELS: Record<Exclude<HubPanel, null>, { title: string; content: React.ReactNode }> = {
   "staff-detail": { title: "외계인 · 직원 상세", content: <StaffDetailScreen /> },
@@ -23,7 +24,8 @@ const PANELS: Record<Exclude<HubPanel, null>, { title: string; content: React.Re
   "general-scouting": { title: "외계인 · 일반 스카우트", content: <GeneralScoutingPanel /> },
   facility: { title: "행동 · 휴식과 시설", content: <ActionPanel /> },
   "company-summary": { title: "내 책상 · 회사 현황", content: <CompanySummaryPanel /> },
-  shop: { title: "상점 · 준비 중", content: <ShopPanel /> },
+  settings: { title: "저장 및 시스템", content: <SettingsPanel /> },
+  shop: { title: "상점 · 잠금 콘텐츠", content: <ShopPanel /> },
 };
 
 const SYSTEM_TABS: Partial<Record<HubSystem, { panel: Exclude<HubPanel, null>; label: string }[]>> = {
@@ -49,12 +51,14 @@ export function SystemWorkspace() {
 
   return (
     <div className="tutorial-workspace" ref={workspaceRef} data-testid="system-panel">
-      <header className="workspace-header">
-        <div><span>SYSTEM PANEL</span><strong>{selected.title}</strong></div>
-        <button type="button" aria-label="시스템 패널 닫기" onClick={closePanel}>닫기</button>
-      </header>
-      {tabs.length > 0 && <nav className="workspace-tabs" aria-label="시스템 하위 메뉴">{tabs.map((tab) => <button type="button" key={tab.panel} className={panel === tab.panel ? "is-selected" : ""} disabled={tab.panel === "settlement" && !result} onClick={() => openPanel(tab.panel)}>{tab.label}</button>)}</nav>}
-      {selected.content}
+      <section className="system-panel" aria-label={selected.title}>
+        <header className="workspace-header">
+          <div><span>SYSTEM</span><strong>{selected.title}</strong></div>
+          <button type="button" className="system-panel__close" aria-label="시스템 패널 닫기" onClick={closePanel}>×</button>
+        </header>
+        {tabs.length > 0 && <nav className="workspace-tabs" aria-label="시스템 하위 메뉴">{tabs.map((tab) => <button type="button" key={tab.panel} className={panel === tab.panel ? "is-selected" : ""} disabled={tab.panel === "settlement" && !result} onClick={() => openPanel(tab.panel)}>{tab.label}</button>)}</nav>}
+        <div className="system-panel__content">{selected.content}</div>
+      </section>
     </div>
   );
 }

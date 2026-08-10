@@ -32,12 +32,16 @@ art-source/references/         생성 입력으로 사용한 참조 자료
 
 ## 등록된 최종 에셋
 
-현재 등록된 최종 AI 생성 에셋은 없다. CSS 도형과 플레이스홀더는 이 대장의
-이미지 에셋 등록 대상이 아니다.
+아래 에셋은 프로젝트 소유자가 제공하고 이번 MVP 런타임 사용을 승인한 파일이다. 생성일·개별 생성 기록이 저장소에 없는 항목은 임의로 추정하지 않고 `기존 프로젝트 제공 원본`으로 기록한다. 캐릭터와 게임 UI의 런타임 복사본은 `npm run check:assets`에서 원본 SHA-256과 일치해야 한다.
 
-| 에셋 ID | 최종 파일 | 생성 도구 | 생성일 | 입력 참조 | 사람의 후편집 | 라이선스 | 상태 |
-|---|---|---|---|---|---|---|---|
-| 등록 전 | - | - | - | - | - | - | 미등록 |
+| 에셋 ID | 최종 파일 | 출처 | 사람의 후편집 | 라이선스 | 상태 |
+|---|---|---|---|---|---|
+| character_originals_01_07 | `public/assets/characters/original/character_01.png`~`character_07.png` | `art-source/characters/references/` 프로젝트 제공 원본 | 없음, 바이트 동일 복사 | Project Content License — All Rights Reserved | 승인 |
+| character_main_original | `public/assets/characters/original/character_main.png` | `art-source/characters/references/character_main.png` 프로젝트 제공 원본 | 없음, 바이트 동일 복사 | Project Content License — All Rights Reserved | 승인 |
+| officehub_background | `public/assets/backgrounds/officehub/officehub_background.png` | `art-source/backgrounds/officehub/officehub_background.png` 프로젝트 제공 원본 | 런타임 배치용 복사 | Project Content License — All Rights Reserved | 승인 |
+| game_ui_assets | `public/assets/ui/game/*.png` 42개 | `art-source/ui/generated/assets/*.png` 프로젝트 제공 생성 에셋 | 없음, 바이트 동일 복사 | Project Content License — All Rights Reserved | 승인 |
+| title_backgrounds | `public/assets/ui/start/screen_start_background_01.png`, `screen_start_background_02.png` | 기존 프로젝트 제공 원본 | 없음 | Project Content License — All Rights Reserved | 승인 |
+| prologue_13_cuts | `public/assets/cutscenes/prologue/1.png`~`13.png` | 기존 프로젝트 제공 원본 | 없음 | Project Content License — All Rights Reserved | 승인 |
 
 ## 신규 에셋 등록 템플릿
 

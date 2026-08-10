@@ -1,11 +1,10 @@
 export function ShopPanel() {
   return (
     <section className="flow-panel shop-panel" data-testid="shop-panel">
-      <div className="shop-panel__placeholder" aria-hidden="true">▣</div>
-      <p className="panel-kicker">SHOP</p>
-      <h1>상점</h1>
-      <p>상점 기능은 준비 중입니다.</p>
-      <small>판매 품목, 가격과 구매 효과는 밸런스가 확정된 뒤 추가합니다.</small>
+      <p className="panel-kicker">SHOP · LOCKED CONTENT</p>
+      <h1>상점은 현재 잠겨 있습니다</h1>
+      <p>판매 품목, 가격과 구매 효과가 정의되는 후속 콘텐츠에서 정식으로 해금됩니다.</p>
+      <small>MVP에서는 규칙이 없는 구매가 자금과 진행 상태를 변경하지 않도록 접근을 차단합니다.</small>
     </section>
   );
 }
