@@ -44,6 +44,7 @@ export const RUNTIME_ASSETS = {
   ui: {
     logo: publicAsset("assets/ui/game/ui_logo_aliens_on_air.png"),
     settings: publicAsset("assets/ui/game/ui_icon_settings.png"),
+    skip: publicAsset("assets/ui/game/ui_icon_skip.png"),
     badge: {
       complete: publicAsset("assets/ui/game/ui_badge_complete.png"),
       new: publicAsset("assets/ui/game/ui_badge_new.png"),

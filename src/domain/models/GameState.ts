@@ -48,6 +48,7 @@ export interface GameState {
   company: CompanyState;
   calendar: CalendarState;
   completedPerformanceCount: number;
+  filmedStaffIdsToday: string[];
   currentTrendId: string;
   prologue: PrologueState;
   activeView: GameView;
@@ -121,6 +122,7 @@ export const createInitialGameState = (): GameState => ({
     season: 1,
   },
   completedPerformanceCount: 0,
+  filmedStaffIdsToday: [],
   currentTrendId: "trend_unexpected_reaction_01",
   prologue: createInitialPrologueState(),
   activeView: "prologue",

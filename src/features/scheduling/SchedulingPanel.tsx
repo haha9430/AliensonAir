@@ -9,6 +9,7 @@ export function SchedulingPanel() {
   const draft = useGameStore((state) => state.performanceDraft);
   const selectedStaffId = useGameStore((state) => state.selectedStaffId);
   const rosterIds = useGameStore((state) => state.staffRosterIds);
+  const filmedStaffIdsToday = useGameStore((state) => state.filmedStaffIdsToday);
   const staffById = useGameStore((state) => state.staffById);
   const trendId = useGameStore((state) => state.currentTrendId);
   const selectStaff = useGameStore((state) => state.selectScheduleStaff);
@@ -26,15 +27,18 @@ export function SchedulingPanel() {
   const traits = definition ? getTraitsByIds(definition.traitIds, traitDefinitions) : [];
   const effective = staff && trend && act ? calculateEffectiveStats(staff.baseStats, staff.condition, trend, traits, { contentTags: act.tags, performerCount: 1 }) : null;
   const preview = effective && act && trend ? calculateExpectedRange(effective.effective, act, trend) : null;
+  const selectedStaffFilmed = Boolean(draft.performerId && filmedStaffIdsToday.includes(draft.performerId));
   if (!staffId || !staff || !definition || !trend) return null;
 
   return (
     <section className="flow-panel schedule-screen" data-testid="scheduling-panel">
-      <header className="flow-header"><div><p className="panel-kicker">PLANNING · INTERNET VIDEO</p><h1>외계인의 지구 첫 출근!</h1></div><p>창립 멤버 중 출연자와 코너를 원하는 순서로 선택합니다.</p></header>
       <div className="schedule-grid">
-        <article><h2>출연 직원</h2><div className="schedule-staff-list">{roster.map((candidate) => <button type="button" aria-label={`출연 선택: ${candidate.name}`} className={`schedule-staff ${draft.performerId === candidate.id ? "is-selected" : ""}`} key={candidate.id} onClick={() => selectStaff(candidate.id)}><img className="character-portrait character-portrait--tiny" src={getCharacterImagePath(candidate.id)} alt="" /><div><strong>{candidate.name}</strong><small>{candidate.species}</small></div><em>{draft.performerId === candidate.id ? "선택됨" : "선택"}</em></button>)}</div><h2>공연 유형</h2><div className="type-card"><strong>인터넷 영상 · 자동 촬영</strong><span>촬영 전 기획안과 출연자가 필요합니다.</span></div></article>
+        <article><h2>출연 직원</h2><div className="schedule-staff-list">{roster.map((candidate) => {
+          const filmed = filmedStaffIdsToday.includes(candidate.id);
+          return <button type="button" aria-label={filmed ? `${candidate.name}: 오늘 촬영 완료` : `출연 선택: ${candidate.name}`} className={`schedule-staff ${draft.performerId === candidate.id ? "is-selected" : ""} ${filmed ? "is-complete" : ""}`} key={candidate.id} disabled={filmed} onClick={() => selectStaff(candidate.id)}><img className="character-portrait character-portrait--tiny" src={getCharacterImagePath(candidate.id)} alt="" /><div><strong>{candidate.name}</strong><small>{candidate.species}</small></div><em>{filmed ? "촬영 완료" : draft.performerId === candidate.id ? "선택됨" : "선택"}</em></button>;
+        })}</div><h2>공연 유형</h2><div className="type-card"><strong>인터넷 영상 · 자동 촬영</strong><span>촬영 전 기획안과 출연자가 필요합니다.</span></div></article>
         <article className="act-selector"><h2>코너 선택</h2>{comedyActDefinitions.map((item, index) => <button type="button" className={draft.actId === item.id ? "is-selected" : ""} key={item.id} onClick={() => selectAct(item.id)}><span>0{index + 1}</span><div><strong>{item.name}</strong><small>{item.description}</small></div><em>{item.durationSeconds}초</em></button>)}</article>
-        <aside className="schedule-summary"><h2>편성 요약</h2><dl><div><dt>출연</dt><dd>{draft.performerId ? definition.name : "미선택"}</dd></div><div><dt>코너</dt><dd>{act?.name ?? "미선택"}</dd></div><div><dt>예상 성과</dt><dd>{preview ? `${preview.min} ~ ${preview.max}` : "계산 대기"}</dd></div></dl>{effective?.modifiers.length ? <div className="trait-preview" aria-label="예상 특성 효과"><span>적용 특성</span>{effective.modifiers.map((modifier) => <small key={`${modifier.sourceId}-${modifier.target}`}>{modifier.label}: {modifier.before} → {modifier.after}</small>)}</div> : null}<div className="trend-card"><span>적용 트렌드</span><strong>{trend.name}</strong><small>{trend.effectDescriptions[0]}</small></div><button className="primary-button" type="button" disabled={!draft.performerId || !draft.actId} onClick={confirm}>편성 저장</button></aside>
+        <aside className="schedule-summary"><h2>편성 요약</h2><dl><div><dt>출연</dt><dd>{draft.performerId ? definition.name : "미선택"}</dd></div><div><dt>코너</dt><dd>{act?.name ?? "미선택"}</dd></div><div><dt>예상 성과</dt><dd>{preview ? `${preview.min} ~ ${preview.max}` : "계산 대기"}</dd></div></dl>{effective?.modifiers.length ? <div className="trait-preview" aria-label="예상 특성 효과"><span>적용 특성</span>{effective.modifiers.map((modifier) => <small key={`${modifier.sourceId}-${modifier.target}`}>{modifier.label}: {modifier.before} → {modifier.after}</small>)}</div> : null}<div className="trend-card"><span>적용 트렌드</span><strong>{trend.name}</strong><small>{trend.effectDescriptions[0]}</small></div><button className="primary-button" type="button" disabled={!draft.performerId || !draft.actId || selectedStaffFilmed} onClick={confirm}>{selectedStaffFilmed ? "오늘 촬영 완료" : "편성 저장"}</button></aside>
       </div>
     </section>
   );

@@ -1,7 +1,6 @@
 import type { GameStore } from "./gameStore";
 import type { GameState } from "@/domain/models/GameState";
 import { staffDefinitions } from "@/content";
-import { OFFICE_STAFF_DEFAULT_VISIBLE_LIMIT } from "@/content/officeAnchors";
 import type { OfficeStaffActivity } from "@/domain/models/OfficeStaff";
 import { assignOfficeStaffAnchors } from "@/domain/services/officeStaffLayout";
 import { getStaffStamina } from "@/domain/models/Staff";
@@ -26,7 +25,7 @@ export const resolveOfficeStaffActivity = (state: GameState, staffId: string): O
 export function selectOfficeStaffLayout(
   state: GameState,
   activityOverrides: Readonly<Partial<Record<string, OfficeStaffActivity>>> = {},
-  visibleLimit = OFFICE_STAFF_DEFAULT_VISIBLE_LIMIT,
+  visibleLimit = state.staffRosterIds.length,
 ) {
   const definitions = new Map(staffDefinitions.map((staff) => [staff.id, staff]));
   const presentations = state.staffRosterIds.flatMap((staffId) => {

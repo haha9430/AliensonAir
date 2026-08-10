@@ -53,7 +53,7 @@ export function SystemWorkspace() {
     <div className="tutorial-workspace" ref={workspaceRef} data-testid="system-panel">
       <section className="system-panel" aria-label={selected.title}>
         <header className="workspace-header">
-          <div><span>SYSTEM</span><strong>{selected.title}</strong></div>
+          <div><strong>{selected.title}</strong></div>
           <button type="button" className="system-panel__close" aria-label="시스템 패널 닫기" onClick={closePanel}>×</button>
         </header>
         {tabs.length > 0 && <nav className="workspace-tabs" aria-label="시스템 하위 메뉴">{tabs.map((tab) => <button type="button" key={tab.panel} className={panel === tab.panel ? "is-selected" : ""} disabled={tab.panel === "settlement" && !result} onClick={() => openPanel(tab.panel)}>{tab.label}</button>)}</nav>}
