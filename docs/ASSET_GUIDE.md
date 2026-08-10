@@ -1,5 +1,14 @@
 # 그래픽·오디오 에셋 가이드
 
+## UI 구현 계약
+
+- 화면 레퍼런스: `art-source/references/gdd_start_reference_01.png`, `art-source/references/gdd_officehub_ui_reference_01.png`
+- 런타임 래스터 UI: `public/assets/ui/game/*.png`
+- 래스터 UI는 장식용 첨부 이미지가 아니라 실제 HUD, 패널, 버튼, 탭의 시각 표면이다.
+- React는 동적 텍스트와 접근 가능한 입력을 담당하되, 일반적인 웹 카드·pill 버튼·대시보드 그리드를 최종 외형으로 사용하지 않는다.
+- 전체 버튼 이미지에는 투명한 DOM 버튼을 정확히 겹치고 `aria-label`을 제공한다. 이미지 안의 정적 텍스트를 DOM에 시각적으로 중복 표시하지 않는다.
+- 프레임은 원본 종횡비 그대로 배치하거나 문서화한 슬라이스 구간을 사용한다. `object-fit: fill`로 프레임과 캐릭터를 비정상적으로 변형하지 않는다.
+
 ## 목표
 
 생성형 이미지와 수작업 편집 결과를 일관된 게임 에셋으로 변환한다. 원본과 런타임 파일을 분리하고, 동일 캐릭터의 외형과 UI의 가독성을 유지한다.
@@ -42,7 +51,7 @@ art-source/references/gdd_prologue_reference_01.png
 art-source/characters/references/character_main.png
 ```
 
-이 이미지를 사용하는 구체적인 참고 범위는 `REFERENCES_GUIDE.md`를 기준으로 한다. 프롤로그 레퍼런스 한 장을 컷별로 잘라 쓰거나 인간 주인공 원화를 Office 스프라이트로 축소하지 않는다. 컷신 대사·번호·시작 입력은 React UI로 렌더링하고 승인 에셋 전에는 Phaser 도형·색상·텍스트 fallback을 사용한다.
+이 이미지를 사용하는 구체적인 참고 범위는 `REFERENCES_GUIDE.md`를 기준으로 한다. 프롤로그 레퍼런스 한 장을 컷별로 잘라 쓰지 않는다. 현재 승인된 13개 프롤로그 이미지는 `public/assets/cutscenes/prologue/1.png`~`13.png`에서 사용하고 대사·번호·시작 입력은 React UI로 렌더링한다.
 
 참조 이미지에서는 사무실 배경이 유지되는 허브, 상단 상태 바, 좌측 진행 정보, 우측 시스템 메뉴, 하단 회사 현황과 중앙 작업 패널의 정보 계층을 참고한다. 참조 이미지를 최종 에셋으로 직접 사용하거나 일부를 잘라 사용하지 않으며, 임시 수치·버튼명·캐릭터·고정 역할 표현도 복제하지 않는다.
 
@@ -63,7 +72,7 @@ SVG는 직접 검수한 단순 UI 도형과 로고에만 사용한다. 생성된
 
 ## 캐릭터 일관성
 
-공식 로스터 원화는 `art-source/characters/references/character_01.png`부터 `character_07.png`까지다. 이 파일은 외형·실루엣 기준이며 Vite 런타임 입력이 아니다. 승인된 초상화와 Office 스프라이트는 각각 `public/assets/characters/portraits/{character_id}/`, `public/assets/characters/office/{character_id}/`에 별도로 제작한다.
+공식 로스터 원화는 `art-source/characters/references/character_01.png`부터 `character_07.png`까지이며 인간 주인공은 `character_main.png`다. MVP에서는 사용자 승인에 따라 원본 바이트를 수정 없이 `public/assets/characters/original/`에 복사해 초상화와 Office 이미지 카드로 함께 사용한다. `check-assets`가 원본과 런타임 복사본의 SHA-256 일치를 검사한다.
 
 캐릭터마다 다음 기준 자료를 먼저 만든다.
 

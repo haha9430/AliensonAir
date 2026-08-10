@@ -4,6 +4,9 @@ import { App } from "@/app/App";
 import "@/styles/tokens.css";
 import "@/styles/global.css";
 import "@/styles/responsive.css";
+import "@/styles/fixed-design.css";
+import "@/styles/fixed-title.css";
+import "@/styles/fixed-office-hub.css";
 import "@/styles/orientation.css";
 
 createRoot(document.getElementById("root")!).render(

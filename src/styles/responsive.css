@@ -120,10 +120,7 @@
     padding: 22px 40px;
   }
 
-  .title-card h1 {
-    margin: 8px 0;
-    font-size: clamp(2.6rem, 11vh, 4.2rem);
-  }
+  .title-logo { width: min(310px, 60vw); max-height: 105px; }
 
   .title-copy {
     margin: 12px auto 16px;
@@ -160,6 +157,7 @@
 }
 
 @media (max-width: 1100px) and (orientation: landscape) {
+  .flow-panel button, .objective-toggle, .workspace-header button, .workspace-tabs button { min-height: 44px; }
   .game-shell { display: block; padding: calc(4px + var(--safe-top)) calc(6px + var(--safe-right)) calc(4px + var(--safe-bottom)) calc(6px + var(--safe-left)); }
   .office-hub {
     grid-template-columns: minmax(0, 1fr);
@@ -185,7 +183,7 @@
   .system-navigation__buttons { display: grid; height: 100%; grid-template-columns: repeat(5, 1fr); grid-template-rows: 1fr; gap: 4px; }
   .system-button { display: flex; min-height: 44px; justify-content: center; gap: 5px; padding: 3px 5px; text-align: center; }
   .system-button:hover, .system-button:focus-visible { transform: none; }
-  .system-button__icon { width: 25px; height: 25px; flex: 0 0 25px; border-radius: 6px; font-size: .75rem; }
+  .system-button__art { width: 42px; height: 30px; flex: 0 0 42px; }
   .system-button strong { font-size: .68rem; }.system-button small { display: none; }.system-button em, .system-button b { top: 1px; right: 2px; }
   .hub-notice { right: 4px; bottom: calc(100% + 6px); width: min(360px, 72vw); }
   .company-summary-bar { display: none; }
@@ -196,7 +194,7 @@
   .selected-alien-panel.is-open { display: block; }
   .selected-alien-content { max-height: calc(100vh - 175px); padding: 4px; overflow: auto; }
   .selected-alien-identity { grid-template-columns: 52px minmax(0,1fr); margin: 6px 0; }
-  .alien-portrait-placeholder { width: 52px; height: 52px; }
+  .character-portrait--compact { width: 58px; }
   .selected-alien-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px; }
   .selected-alien-stats div { padding: 4px 6px; }
   .selected-alien-status, .selected-alien-todo { display: none; }
@@ -214,4 +212,69 @@
   .scouting-panel .stat-display > div { grid-template-columns: 36px 28px 1fr; gap: 2px; }
   .scouting-panel .stat-display dt, .scouting-panel .stat-display dd { font-size: .5rem; }
   .scouting-panel .card-action { min-height: 36px; font-size: .58rem; }
+}
+
+/* Compact asset-first HUD for landscape phones and small tablets. */
+@media (max-width: 1100px) and (orientation: landscape) {
+  .title-card { inset: 0; width: auto; padding: 0; }
+  .title-logo { top: 2.5%; width: min(380px, 46vw); max-height: 29%; }
+  .title-actions { bottom: 4%; width: min(740px, 92vw); gap: 6px; }
+  .title-actions > button { width: min(230px, 29vw); min-height: 46px; padding: 0 9px; font-size: .72rem; }
+  .title-save-status { right: 7px; bottom: 1px; font-size: .5rem; }
+
+  .office-hub { display: block; }
+  .office-hub > .resource-bar { top: 2px; right: 4px; left: 4px; height: 44px; }
+  .resource-bar { display: grid; grid-template-columns: minmax(135px, 1.15fr) minmax(0, 4fr) 42px; padding: 4px 9px 4px 16px; }
+  .brand-chip { gap: 5px; font-size: .65rem; }
+  .live-dot { width: 7px; height: 7px; }
+  .resource-list { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 0; }
+  .resource-list div { display: flex; gap: 3px; }
+  .resource-list dt { font-size: .46rem; }
+  .resource-list dd { font-size: .62rem; }
+  .resource-list dd small { display: none; }
+  .desktop-resource { display: flex !important; }
+  .settings-button img { width: 28px; height: 28px; }
+  .office-hub > .scene-column { inset: 43px 0 51px; display: block; border: 0; border-radius: 0; }
+  .phaser-stage { inset: 0; }
+
+  .system-navigation { right: 3px; bottom: 1px; left: 3px; height: 50px; padding: 0; border: 0; background: transparent; }
+  .system-navigation__buttons { gap: 2px; }
+  .system-button { display: block; min-height: 44px; padding: 0; background: transparent; }
+  .system-button__art { width: 100%; height: 100%; object-fit: contain; }
+  .system-button__state { inset: -2px; width: calc(100% + 4px); height: calc(100% + 4px); }
+  .system-button strong,
+  .system-button small { display: none; }
+
+  .current-objective-panel { top: 49px; bottom: 55px; left: 5px; width: min(300px, 46vw); max-height: none; padding: 12px 8px 9px; border: 12px solid transparent; border-image: url("/assets/ui/game/ui_objective_panel.png") 58 fill / 12px / 0 stretch; border-radius: 0; }
+  .current-objective-panel.is-collapsed { top: 49px; bottom: auto; width: 128px; padding: 0; border: 0; }
+  .objective-toggle { color: #fff1cf; border: 10px solid transparent; border-radius: 0; border-image: url("/assets/ui/game/ui_button_secondary.png") 52 fill / 10px / 0 stretch; background: transparent; }
+  .selected-alien-toggle { top: 49px; right: 5px; color: #fff1cf; border: 10px solid transparent; border-radius: 0; border-image: url("/assets/ui/game/ui_button_primary.png") 52 fill / 10px / 0 stretch; background: transparent; }
+  .selected-alien-panel { top: 96px; right: 5px; bottom: 55px; width: min(320px, 72vw); max-height: none; padding: 9px 7px; border: 12px solid transparent; border-image: url("/assets/ui/game/ui_selected_alien_panel.png") 58 fill / 12px / 0 stretch; border-radius: 0; }
+  .selected-alien-identity { display: grid; min-height: 0; grid-template-columns: 82px minmax(0,1fr); gap: 8px; margin: 2px 0 4px; text-align: left; }
+  .selected-alien-identity .character-portrait--compact { width: 82px; margin: 0; }
+  .selected-alien-identity h2 { text-align: left; }
+
+  .tutorial-workspace { inset: 3px; padding: 0; }
+  .system-panel { grid-template-rows: 38px auto minmax(0,1fr); padding: 10px 12px 11px; border: 16px solid transparent; border-image: url("/assets/ui/game/ui_system_modal_frame.png") 72 fill / 16px / 0 stretch; border-radius: 0; }
+  .workspace-header { padding: 0 4px 2px; }
+  .workspace-tabs { top: auto; padding: 2px 4px 4px; }
+  .workspace-tabs button { min-width: 110px; min-height: 38px; padding: 0 8px; border-width: 8px; border-image-width: 8px; font-size: .6rem; }
+  .system-panel__content { padding: 2px 4px 3px; }
+  .system-panel__close { width: 36px; min-width: 36px; height: 36px; min-height: 36px; }
+}
+
+/* Keep the illustrated side panels at their authored proportions at every
+   landscape breakpoint. Their contents scroll inside without deforming art. */
+@media (max-width: 1100px) and (orientation: landscape) {
+  .current-objective-panel {
+    bottom: auto;
+    width: min(300px, 46vw, calc((100vh - 108px) * 378 / 681));
+    aspect-ratio: 378 / 681;
+  }
+
+  .selected-alien-panel {
+    bottom: auto;
+    width: min(320px, 72vw, calc((100vh - 157px) * 369 / 681));
+    aspect-ratio: 369 / 681;
+  }
 }

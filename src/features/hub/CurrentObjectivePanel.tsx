@@ -1,11 +1,13 @@
 import { trendDefinitions } from "@/content";
 import { isGeneralScoutingUnlocked } from "@/domain/services/founderBootstrap";
 import { useGameStore } from "@/store/gameStore";
+import { selectCalendar } from "@/store/selectors";
 
 export function CurrentObjectivePanel() {
   const completedPerformanceCount = useGameStore((state) => state.completedPerformanceCount);
   const trendId = useGameStore((state) => state.currentTrendId);
   const plan = useGameStore((state) => state.performancePlan);
+  const calendar = useGameStore(selectCalendar);
   const collapsed = useGameStore((state) => state.hub.objectiveCollapsed);
   const openPanel = useGameStore((state) => state.hub.openPanel);
   const toggle = useGameStore((state) => state.toggleObjectivePanel);
@@ -15,10 +17,10 @@ export function CurrentObjectivePanel() {
   return (
     <aside className={`current-objective-panel ${collapsed ? "is-collapsed" : ""} ${openPanel ? "is-panel-open" : ""}`} aria-label="오늘 할 일과 공연 진행">
       <button className="objective-toggle" type="button" onClick={toggle} aria-expanded={!collapsed}>{collapsed ? "오늘 할 일 보기" : "오늘 할 일 접기"}</button>
+      <header className="objective-heading">
+        <h2>DAY {calendar.day} 자유 운영</h2>
+      </header>
       <div className="objective-content">
-        <p className="panel-kicker">TODAY · OPTIONAL</p>
-        <h2>Day 1 자유 운영</h2>
-        <p className="objective-copy">기획, 미팅, 직원 정보, 휴식과 회사 관리를 원하는 순서로 선택하세요.</p>
         <section className="performance-brief">
           <span>현재 준비 중인 영상</span>
           <strong>{plan?.theme ?? "아직 편성된 영상이 없습니다"}</strong>

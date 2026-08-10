@@ -28,6 +28,7 @@ import { getDefaultPanelForSystem, getHubSystemAccess, getSystemForPanel } from 
 interface GameActions {
   hydrateFromAutosave: () => Promise<void>;
   startNewGame: () => void;
+  continueGame: () => void;
   completePrologue: (skipped?: boolean) => void;
   skipPrologue: () => void;
   replayPrologue: () => void;
@@ -45,6 +46,7 @@ interface GameActions {
   startPerformance: () => void;
   finishPerformance: () => void;
   applyPerformanceSettlement: () => void;
+  upgradeFacilityGoal: () => boolean;
   returnToOffice: () => void;
   openHubSystem: (system: HubSystem) => void;
   openHubPanel: (panel: Exclude<HubPanel, null>) => void;
@@ -111,6 +113,13 @@ export const useGameStore = create<GameStore>((set, get) => ({
     set({ ...createInitialGameState(), screen: "game", status: "running", hydrated: true });
   },
 
+  continueGame: () => {
+    const state = get();
+    if (!state.prologue.completed) return;
+    set({ screen: "game", status: "running", activeView: state.prologue.replaying ? "prologue" : state.activeView });
+    void persist(get, set);
+  },
+
   completePrologue: (skipped = false) => {
     const state = get();
     if (state.prologue.replaying) {
@@ -129,6 +138,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
     const state = get();
     if (!state.prologue.completed) return;
     set({
+      screen: "game",
       prologue: { ...state.prologue, replaying: true },
       activeView: "prologue",
       hub: { ...state.hub, selectedSystem: null, openPanel: null, notice: null },
@@ -277,6 +287,15 @@ export const useGameStore = create<GameStore>((set, get) => ({
       staffById: { ...state.staffById, [staffId]: settled.staff },
       performanceResult: settled.result,
       completedPerformanceCount: state.completedPerformanceCount + 1,
+      facilityGoal: state.facilityGoal ?? {
+        id: "goal_upgrade_filming_room_01",
+        facilityId: "facility_filming_room_01",
+        title: "임시 촬영 공간 2단계 업그레이드",
+        description: "첫 업로드 경험을 반영해 조명과 촬영 장비를 보강합니다.",
+        requiredMoney: 6_500,
+        unlockConditions: ["첫 인터넷 영상 정산 완료", "자금 6,500 G"],
+        completed: false,
+      },
       activeView: "office",
       hub: { ...state.hub, selectedSystem: "filming", openPanel: "settlement", notice: null },
     });
@@ -307,7 +326,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
       set({ hub: { ...state.hub, notice: "첫 영상을 업로드하고 정산하면 일반 스카우트가 열립니다." } });
       return;
     }
-    if (panel === "company-summary") {
+    if (panel === "company-summary" || panel === "settings") {
       set({ activeView: "office", hub: { ...state.hub, selectedSystem: null, openPanel: panel, notice: null } });
       return;
     }
@@ -326,5 +345,21 @@ export const useGameStore = create<GameStore>((set, get) => ({
   toggleObjectivePanel: () => set((state) => ({ hub: { ...state.hub, objectiveCollapsed: !state.hub.objectiveCollapsed } })),
   pauseGame: () => set((state) => (state.status === "running" ? { status: "paused" } : state)),
   resumeGame: () => set((state) => (state.status === "paused" ? { status: "running" } : state)),
-  returnToTitle: () => set({ screen: "title", status: "not_started" }),
+  returnToTitle: () => {
+    const state = get();
+    set({ screen: "title", status: "paused", activeView: "office", hub: { ...state.hub, selectedSystem: null, openPanel: null, notice: null } });
+    void persist(get, set);
+  },
+
+  upgradeFacilityGoal: () => {
+    const state = get();
+    const goal = state.facilityGoal;
+    if (!goal || goal.completed || state.completedPerformanceCount < 1 || state.company.money < goal.requiredMoney) return false;
+    set({
+      company: { ...state.company, money: state.company.money - goal.requiredMoney, experience: state.company.experience + 15 },
+      facilityGoal: { ...goal, completed: true },
+    });
+    void persist(get, set);
+    return true;
+  },
 }));

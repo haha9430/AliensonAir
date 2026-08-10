@@ -3,19 +3,16 @@ import Phaser from "phaser";
 import type { OfficeStaffActivity, OfficeStaffPlacement } from "@/domain/models/OfficeStaff";
 import { getOfficeActivityLabel } from "@/domain/services/officeStaffLayout";
 import { gameEvents } from "@/game/bridge/gameEvents";
+import { getCharacterTextureKey } from "@/game/loaders/assetManifest";
+import { getOfficeCharacterPresentation } from "@/content/runtimeAssets";
 
 const WORKING_ACTIVITIES = new Set<OfficeStaffActivity>(["planning", "meeting", "shooting", "managing", "resting"]);
-
-function stableMarkerColor(staffId: string) {
-  const palette = [0x52f0c3, 0x8c74ff, 0xffbe55, 0x49bfe7, 0xff6687];
-  const hash = [...staffId].reduce((value, character) => ((value * 31) + character.charCodeAt(0)) >>> 0, 0);
-  return palette[hash % palette.length];
-}
 
 export class StaffActor extends Phaser.GameObjects.Container {
   readonly staffId: string;
 
   private readonly marker = this.scene.add.graphics();
+  private readonly portrait: Phaser.GameObjects.Image;
   private readonly nameLabel = this.scene.add.text(0, 7, "", {
     fontFamily: "Arial, sans-serif",
     fontSize: "15px",
@@ -43,14 +40,31 @@ export class StaffActor extends Phaser.GameObjects.Container {
   private hovering = false;
   private focused = false;
   private resting = false;
+  private actorTopY = -72;
   private restTimer?: Phaser.Time.TimerEvent;
 
   constructor(scene: Phaser.Scene, placement: OfficeStaffPlacement) {
     super(scene, placement.x, placement.y);
     this.staffId = placement.staffId;
+    const presentation = getOfficeCharacterPresentation(this.staffId);
+    const scale = presentation.displayHeight / presentation.crop.height;
+    const displayWidth = presentation.displayHeight * presentation.crop.width / presentation.crop.height;
+    this.portrait = this.scene.add.image(0, 0, getCharacterTextureKey(this.staffId));
+    const sourceHeight = this.portrait.height;
+    this.portrait
+      .setCrop(presentation.crop.x, presentation.crop.y, presentation.crop.width, presentation.crop.height)
+      .setScale(scale)
+      .setOrigin(0.5, 1);
+    const footOffset = (sourceHeight - presentation.crop.y - presentation.crop.height) * scale;
+    this.portrait.setY(footOffset);
+    this.actorTopY = -(presentation.displayHeight - footOffset);
+    this.stateLabel.setY(this.actorTopY - 12);
+    this.recoveryLabel.setY(this.actorTopY - 34);
     this.placement = placement;
-    this.add([this.marker, this.nameLabel, this.stateLabel, this.recoveryLabel]);
-    this.setSize(64, 88).setInteractive({ useHandCursor: true }).setDepth(200 + placement.y);
+    this.add([this.marker, this.portrait, this.nameLabel, this.stateLabel, this.recoveryLabel]);
+    this.setSize(Math.max(54, displayWidth + 18), presentation.displayHeight + 28)
+      .setInteractive({ useHandCursor: true })
+      .setDepth(200 + placement.y);
     this.nameLabel.setText(placement.name);
     this.bindInput();
     this.render();
@@ -137,19 +151,19 @@ export class StaffActor extends Phaser.GameObjects.Container {
   }
 
   private render() {
-    const color = stableMarkerColor(this.staffId);
     const tired = this.placement.staminaMax > 0
       && this.placement.staminaCurrent / this.placement.staminaMax <= 0.25;
     const working = this.resting || WORKING_ACTIVITIES.has(this.placement.activity);
     const emphasized = this.placement.selected || this.hovering || this.focused;
     this.marker.clear();
-    this.marker.fillStyle(0x02070c, 0.45).fillEllipse(0, 0, 48, 14);
-    this.marker.lineStyle(this.placement.selected ? 5 : emphasized ? 3 : 2, this.placement.selected ? 0xffd166 : 0xffffff, emphasized ? 1 : 0.7);
-    this.marker.fillStyle(tired ? 0x65727a : color, 0.95).fillCircle(0, -31, 24);
-    this.marker.strokeCircle(0, -31, 24);
-    this.marker.fillStyle(0x071323, 0.9).fillCircle(-8, -35, 3).fillCircle(8, -35, 3);
-    if (working) this.marker.fillStyle(0xffd166, 1).fillCircle(21, -55, 8);
-    if (tired) this.marker.lineStyle(3, 0xff6687, 1).lineBetween(-9, -23, 9, -23);
+    this.marker.fillStyle(0x02070c, 0.38).fillEllipse(0, 1, 52, 10);
+    if (emphasized) {
+      this.marker.lineStyle(this.placement.selected ? 3 : 2, this.placement.selected ? 0xffd166 : 0xffffff, 0.95);
+      this.marker.strokeEllipse(0, 1, 60, 15);
+    }
+    this.portrait.setAlpha(tired ? 0.72 : 1);
+    if (working) this.marker.fillStyle(0xffd166, 1).fillCircle(28, this.actorTopY + 9, 6);
+    if (tired) this.marker.lineStyle(3, 0xff6687, 1).strokeEllipse(0, 1, 64, 17);
     this.stateLabel
       .setText(this.resting ? "휴식 중" : `${tired ? "피로 · " : working ? "작업 · " : ""}${getOfficeActivityLabel(this.placement.activity)}`)
       .setVisible(emphasized || working || tired);

@@ -71,7 +71,7 @@ flowchart TD
 | `SystemNavigation` | 기획·촬영·외계인·행동·상점 메뉴와 상태 표시 |
 | `SystemPanel` | 선택된 시스템의 검토·선택·확정 작업을 사무실 위에 표시 |
 | `CompanySummaryBar` | 회사 경험치, 팬, 평판, 예상 성과와 다음 목표 표시 |
-| `ProtagonistActor` | 직원과 분리된 인간 주인공 fallback 표현·선택 이벤트 |
+| `ProtagonistActor` | 직원과 분리된 인간 주인공 공식 원본 이미지 표현·선택 이벤트 |
 
 `SystemPanel`을 닫으면 Phaser 사무실 인스턴스와 게임 진행 상태를 유지한 채 `OfficeHub`로 돌아온다. 촬영처럼 별도 Phaser 장면이 필요한 확정 action만 장면 전환 이벤트를 발생시킨다.
 

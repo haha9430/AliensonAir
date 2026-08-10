@@ -1,18 +1,27 @@
 import { useGameStore } from "@/store/gameStore";
 import { selectCalendar, selectCompany } from "@/store/selectors";
+import { RUNTIME_ASSETS } from "@/content/runtimeAssets";
 
 const formatNumber = new Intl.NumberFormat("ko-KR");
 
 export function ResourceBar() {
   const calendar = useGameStore(selectCalendar);
   const company = useGameStore(selectCompany);
+  const openPanel = useGameStore((state) => state.openHubPanel);
+  const saveStatus = useGameStore((state) => state.saveStatus);
+  const statusBadge = saveStatus === "error"
+    ? RUNTIME_ASSETS.ui.badge.warning
+    : saveStatus === "saving"
+      ? RUNTIME_ASSETS.ui.badge.new
+      : RUNTIME_ASSETS.ui.badge.complete;
+  const statusLabel = saveStatus === "error" ? "저장 오류" : saveStatus === "saving" ? "저장 중" : "저장 완료";
 
   return (
     <header className="resource-bar">
-      <div className="brand-chip" aria-label="Aliens on Air 로고">
-        <span className="live-dot" aria-hidden="true" />
-        <strong>ALIENS ON AIR</strong><small>{company.name}</small>
+      <div className="status-badge" role="status" aria-label={`현재 상태: ${statusLabel}`}>
+        <img src={statusBadge} alt="" />
       </div>
+      <button type="button" className="settings-button" aria-label={`저장 및 시스템 열기 · ${statusLabel}`} onClick={() => openPanel("settings")}><img src={RUNTIME_ASSETS.ui.settings} alt="" /></button>
       <dl className="resource-list">
         <div>
           <dt>DAY</dt>
@@ -31,7 +40,6 @@ export function ResourceBar() {
           <dd>{company.energy.current}<small>/ {company.energy.max}</small></dd>
         </div>
       </dl>
-      <button type="button" className="settings-button" aria-label="설정 준비 중" title="설정 기능 준비 중" disabled>⚙</button>
     </header>
   );
 }

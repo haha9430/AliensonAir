@@ -95,11 +95,10 @@ interface ScoutContractDefinition {
 
 ```text
 art-source/characters/references/{character_id}.png
-public/assets/characters/portraits/{character_id}/
-public/assets/characters/office/{character_id}/
+public/assets/characters/original/{character_id}.png
 ```
 
-`art-source` 원화는 빌드 대상이 아니며 승인된 런타임 에셋이 준비되기 전에는 빈 파일이나 가짜 atlas를 만들지 않는다.
+`art-source` 원화는 빌드 대상이 아니다. 현재 MVP 런타임 복사본은 원본과 해시가 같아야 하며 빈 파일이나 가짜 atlas를 만들지 않는다.
 
 ## 변경 절차
 

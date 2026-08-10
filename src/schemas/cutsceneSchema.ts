@@ -3,7 +3,7 @@ import { contentIdSchema } from "./staffSchema";
 
 export const prologueCutSchema = z.object({
   id: contentIdSchema,
-  cutNumber: z.number().int().min(1).max(16),
+  cutNumber: z.number().int().min(1).max(13),
   backgroundKey: contentIdSchema,
   characters: z.array(contentIdSchema).max(4),
   speaker: z.string().min(1),
@@ -20,7 +20,7 @@ export const cutsceneDefinitionSchema = z.object({
   firstCutId: contentIdSchema,
   startingFunds: z.number().int().nonnegative(),
   finalMessage: z.string().min(1),
-  cuts: z.array(prologueCutSchema).length(16),
+  cuts: z.array(prologueCutSchema).length(13),
 }).superRefine((definition, context) => {
   const ids = new Set(definition.cuts.map((cut) => cut.id));
   if (!ids.has(definition.firstCutId)) {
@@ -28,16 +28,16 @@ export const cutsceneDefinitionSchema = z.object({
   }
   definition.cuts.forEach((cut, index) => {
     if (cut.cutNumber !== index + 1) {
-      context.addIssue({ code: "custom", path: ["cuts", index, "cutNumber"], message: "프롤로그 컷 번호는 1~16 순서여야 합니다." });
+      context.addIssue({ code: "custom", path: ["cuts", index, "cutNumber"], message: "프롤로그 컷 번호는 1~13 순서여야 합니다." });
     }
     if (cut.nextCutId && !ids.has(cut.nextCutId)) {
       context.addIssue({ code: "custom", path: ["cuts", index, "nextCutId"], message: "다음 프롤로그 컷이 존재하지 않습니다." });
     }
-    if (index < 15 && !cut.nextCutId) {
-      context.addIssue({ code: "custom", path: ["cuts", index, "nextCutId"], message: "컷 1~15에는 다음 컷이 필요합니다." });
+    if (index < definition.cuts.length - 1 && !cut.nextCutId) {
+      context.addIssue({ code: "custom", path: ["cuts", index, "nextCutId"], message: "마지막 컷 전에는 다음 컷이 필요합니다." });
     }
-    if (index === 15 && (!cut.startPrompt || cut.nextCutId !== null)) {
-      context.addIssue({ code: "custom", path: ["cuts", index], message: "컷 16은 시작 입력으로 종료되어야 합니다." });
+    if (index === definition.cuts.length - 1 && (!cut.startPrompt || cut.nextCutId !== null)) {
+      context.addIssue({ code: "custom", path: ["cuts", index], message: "마지막 컷은 시작 입력으로 종료되어야 합니다." });
     }
   });
 });

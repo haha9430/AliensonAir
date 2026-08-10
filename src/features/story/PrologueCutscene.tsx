@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { prologueCutsceneDefinition } from "@/content";
+import { getPrologueImagePath } from "@/content/runtimeAssets";
 import { loadCutsceneSettings, saveCutsceneSettings } from "@/persistence/settingsStorage";
 import { useGameStore } from "@/store/gameStore";
 import "./cutscene.css";
@@ -25,7 +26,8 @@ export function PrologueCutscene() {
   const [showLog, setShowLog] = useState(false);
   const transitionTimerRef = useRef<number | null>(null);
   const cut = prologueCutsceneDefinition.cuts[cutIndex];
-  const isFinalCut = cut?.cutNumber === 16;
+  const totalCuts = prologueCutsceneDefinition.cuts.length;
+  const isFinalCut = cutIndex === totalCuts - 1;
   const reducedMotion = useMemo(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches, []);
 
   useEffect(() => {
@@ -106,7 +108,7 @@ export function PrologueCutscene() {
       data-cut={cut.cutNumber}
     >
       <header className="cutscene-toolbar">
-        <div className="cutscene-progress"><span>PROLOGUE</span><strong>컷 {cut.cutNumber} / 16</strong><small>{replaying ? "다시 보기" : "Aliens on Air 창립 이야기"}</small></div>
+        <div className="cutscene-progress"><span>PROLOGUE</span><strong>컷 {cut.cutNumber} / {totalCuts}</strong><small>{replaying ? "다시 보기" : "Aliens on Air 창립 이야기"}</small></div>
         <div className="cutscene-controls">
           <label><span>속도</span><select aria-label="텍스트 속도" value={textSpeed} onChange={(event) => setTextSpeed(Number(event.target.value))}><option value={45}>느리게</option><option value={24}>보통</option><option value={12}>빠르게</option></select></label>
           <label className="cutscene-auto"><input type="checkbox" checked={autoAdvance} onChange={(event) => setAutoAdvance(event.target.checked)} />자동 진행</label>
@@ -119,23 +121,16 @@ export function PrologueCutscene() {
       </header>
 
       <section className="cutscene-stage" data-cut={cut.cutNumber} data-color={cut.colorKey} onPointerUp={moveNext} aria-label={`프롤로그 컷 ${cut.cutNumber}`}>
-        <div className="cutscene-set" aria-hidden="true"><div className="set-sky" /><div className="set-building set-building--left" /><div className="set-building set-building--right" /><div className="set-floor" /><span className="asset-key">{cut.backgroundKey}</span></div>
-        <div className="cutscene-cast" aria-hidden="true">
-          {cut.characters.map((character, index) => (
-            <div className={`cutscene-character cutscene-character--slot-${index + 1} ${character.startsWith("character_main") ? "is-protagonist" : ""}`} key={character}>
-              <div className="character-silhouette"><i /><b /><span /></div><small>{character}</small>
-            </div>
-          ))}
-        </div>
+        <img className="cutscene-art" src={getPrologueImagePath(cut.cutNumber)} alt="" aria-hidden="true" />
         <article className="cutscene-dialogue" data-testid={`prologue-cut-${cut.cutNumber}`}>
           <div className="dialogue-meta"><strong>{cut.speaker}</strong><span>{cut.mood} · {cut.colorKey}</span></div>
           <p>{cut.text.slice(0, visibleLength)}<i className={textComplete ? "is-complete" : ""} aria-hidden="true" /></p>
-          <button type="button" onPointerUp={(event) => { event.stopPropagation(); moveNext(); }} disabled={inputLocked}>{textComplete ? (isFinalCut ? "CLICK TO START" : "다음") : "텍스트 모두 표시"}</button>
+          <button type="button" onPointerUp={(event) => { event.stopPropagation(); moveNext(); }} disabled={inputLocked}>{textComplete ? (isFinalCut ? "CLICK TO START" : "다음") : "대사 바로 보기"}</button>
         </article>
       </section>
 
       {showLog && <div className="cutscene-modal" role="dialog" aria-modal="true" aria-label="대사 로그"><section className="cutscene-log"><header><h2>대사 로그</h2><button type="button" onClick={() => setShowLog(false)}>닫기</button></header><ol>{shownCuts.map((item) => <li key={item.id}><strong>컷 {item.cutNumber} · {item.speaker}</strong><p>{item.text}</p></li>)}</ol></section></div>}
-      {showSkipConfirm && <div className="cutscene-modal" role="dialog" aria-modal="true" aria-labelledby="skip-title"><section className="cutscene-confirm"><h2 id="skip-title">{replaying ? "프롤로그 다시 보기를 종료할까요?" : "16컷 프롤로그를 건너뛸까요?"}</h2><p>{replaying ? "현재 세이브는 변경되지 않고 Office Hub로 돌아갑니다." : "정상 재생과 같은 창립 멤버·자원·Day 1 상태로 시작합니다."}</p><div><button type="button" onClick={() => setShowSkipConfirm(false)}>계속 보기</button><button className="danger-button" type="button" onClick={replaying ? exitPrologueReplay : skipPrologue}>{replaying ? "다시 보기 종료" : "건너뛰고 시작"}</button></div></section></div>}
+      {showSkipConfirm && <div className="cutscene-modal" role="dialog" aria-modal="true" aria-labelledby="skip-title"><section className="cutscene-confirm"><h2 id="skip-title">{replaying ? "프롤로그 다시 보기를 종료할까요?" : `${totalCuts}컷 프롤로그를 건너뛸까요?`}</h2><p>{replaying ? "현재 세이브는 변경되지 않고 Office Hub로 돌아갑니다." : "정상 재생과 같은 창립 멤버·자원·Day 1 상태로 시작합니다."}</p><div><button type="button" onClick={() => setShowSkipConfirm(false)}>계속 보기</button><button className="danger-button" type="button" onClick={replaying ? exitPrologueReplay : skipPrologue}>{replaying ? "다시 보기 종료" : "건너뛰고 시작"}</button></div></section></div>}
     </main>
   );
 }

@@ -13,13 +13,13 @@ describe("콘텐츠 검증", () => {
     expect(initialContent.scoutContracts.map((contract) => contract.characterId)).toEqual(["character_02", "character_03", "character_06", "character_07"]);
   });
 
-  it("프롤로그는 연결된 16컷이며 마지막 컷만 시작 입력을 가진다", () => {
-    expect(initialContent.prologueCutscene.cuts).toHaveLength(16);
+  it("프롤로그는 연결된 13컷이며 마지막 컷만 시작 입력을 가진다", () => {
+    expect(initialContent.prologueCutscene.cuts).toHaveLength(13);
     initialContent.prologueCutscene.cuts.forEach((cut, index) => {
       expect(cut.cutNumber).toBe(index + 1);
-      expect(index === 15 ? cut.nextCutId : cut.nextCutId).toBe(index === 15 ? null : initialContent.prologueCutscene.cuts[index + 1].id);
+      expect(cut.nextCutId).toBe(index === 12 ? null : initialContent.prologueCutscene.cuts[index + 1].id);
     });
-    expect(initialContent.prologueCutscene.cuts[15].startPrompt).toBe(true);
+    expect(initialContent.prologueCutscene.cuts[12].startPrompt).toBe(true);
   });
 
   it("인간 주인공은 별도 player_producer 정의다", () => {

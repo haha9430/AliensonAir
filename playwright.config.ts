@@ -2,20 +2,19 @@ import { defineConfig, devices } from "@playwright/test";
 
 export default defineConfig({
   testDir: "./tests/e2e",
-  fullyParallel: true,
+  fullyParallel: false,
+  // Phaser 장면과 고해상도 래스터 UI의 실제 플레이 흐름을 순차 검증한다.
+  workers: 1,
+  globalSetup: "./tests/e2e/globalSetup.ts",
+  preserveOutput: "always",
   use: {
     baseURL: "http://127.0.0.1:4173",
     trace: "on-first-retry",
   },
-  webServer: {
-    command: "npm run preview -- --host 127.0.0.1",
-    port: 4173,
-    reuseExistingServer: false,
-  },
   projects: [
     {
       name: "desktop-chromium",
-      testMatch: ["firstPlay.desktop.spec.ts", "prologue.desktop.spec.ts", "officeHub.desktop.spec.ts"],
+      testMatch: ["firstPlay.desktop.spec.ts", "prologue.desktop.spec.ts", "officeHub.desktop.spec.ts", "visualQa.spec.ts"],
       use: { ...devices["Desktop Chrome"], viewport: { width: 1280, height: 720 } },
     },
     {

@@ -12,6 +12,7 @@ export type HubPanel =
   | "general-scouting"
   | "facility"
   | "company-summary"
+  | "settings"
   | "shop"
   | null;
 

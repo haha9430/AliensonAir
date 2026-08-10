@@ -70,9 +70,10 @@ if (initialContent.staff.some((staff) => staff.nameStatus !== "provisional" || s
 }
 
 await Promise.all(officialIds.map((id) => access(new URL(`../art-source/characters/references/${id}.png`, import.meta.url))));
+await Promise.all(initialContent.prologueCutscene.cuts.map((cut) => access(new URL(`../public/assets/cutscenes/prologue/${cut.cutNumber}.png`, import.meta.url))));
 
-if (initialContent.prologueCutscene.cuts.length !== 16 || initialContent.prologueCutscene.cuts.some((cut, index) => cut.cutNumber !== index + 1)) {
-  throw new Error("프롤로그는 1~16번의 정확히 16컷이어야 합니다.");
+if (initialContent.prologueCutscene.cuts.length !== 13 || initialContent.prologueCutscene.cuts.some((cut, index) => cut.cutNumber !== index + 1)) {
+  throw new Error("프롤로그는 1~13번의 정확히 13컷이어야 합니다.");
 }
 if (initialContent.protagonist.id !== "character_main" || initialContent.protagonist.role !== "player_producer") {
   throw new Error("인간 주인공은 직원이 아닌 player_producer 프레젠테이션 정의여야 합니다.");

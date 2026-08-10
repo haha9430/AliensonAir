@@ -5,7 +5,17 @@ import reactRefresh from "eslint-plugin-react-refresh";
 import tseslint from "typescript-eslint";
 
 export default tseslint.config(
-  { ignores: ["dist", "node_modules", "art-source"] },
+  {
+    ignores: [
+      "dist/**",
+      ".worktrees/**",
+      "node_modules/**",
+      "test-results/**",
+      "playwright-report/**",
+      "coverage/**",
+      "art-source/**",
+    ],
+  },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {

@@ -1,0 +1,72 @@
+.title-screen-viewport .title-screen {
+  width: 1600px;
+  height: 900px;
+  min-width: 1600px;
+  min-height: 900px;
+  padding: 0;
+  background: var(--title-background) center / contain no-repeat #090a0c;
+}
+
+.title-screen-viewport .title-card {
+  inset: 0;
+  width: 1600px;
+  height: 900px;
+  padding: 0;
+}
+
+.title-screen-viewport .title-logo {
+  top: 50px;
+  width: 680px;
+  height: auto;
+  max-height: none;
+  aspect-ratio: 768 / 305;
+  object-fit: contain;
+}
+
+.title-screen-viewport .title-actions {
+  bottom: 48px;
+  width: 960px;
+  gap: 14px;
+}
+
+.title-screen-viewport .title-actions > button {
+  width: 300px;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 730 / 193;
+  padding: 0 12px;
+  flex: 0 0 300px;
+  border: 12px solid transparent;
+  background: transparent;
+}
+
+.title-screen-viewport .title-actions > .primary-button {
+  border-image: url("/assets/ui/game/ui_button_primary.png") 52 fill / 12px / 0 stretch;
+}
+
+.title-screen-viewport .title-actions > .secondary-button,
+.title-screen-viewport .title-actions > .title-text-button {
+  color: #fff4d5;
+  border-image: url("/assets/ui/game/ui_button_secondary.png") 52 fill / 12px / 0 stretch;
+}
+
+.title-screen-viewport .title-save-status {
+  right: 32px;
+  bottom: 10px;
+  font-size: .75rem;
+}
+
+.title-screen-viewport .title-dialog {
+  width: 680px;
+  height: auto;
+  max-height: none;
+  aspect-ratio: 779 / 453;
+  padding: 62px 66px;
+}
+
+.title-screen-viewport .title-dialog button {
+  width: 190px;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 730 / 193;
+}

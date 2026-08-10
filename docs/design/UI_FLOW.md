@@ -11,7 +11,7 @@
 ## 전체 흐름
 
 ```text
-Boot → Title → Save Slot → Prologue 16 cuts
+Boot → Title → Autosave → Prologue 13 cuts
                                       ↓
                             Office Hub · Day 1
                          ↙  ↓  ↓  ↓  ↘

@@ -9,6 +9,7 @@ import {
 } from "@/domain/services/recruitmentService";
 import { createScoutUnlockContext, getGeneralScoutingRoster } from "@/domain/services/scoutingService";
 import { useGameStore } from "@/store/gameStore";
+import { getCharacterImagePath } from "@/content/runtimeAssets";
 
 const availabilityLabel = {
   first_scout: "첫 일반 스카우트",
@@ -81,7 +82,7 @@ export function GeneralScoutingPanel() {
   return (
     <section className="flow-panel general-scouting-screen" data-testid="general-scouting-panel">
       <header className="flow-header">
-        <div><p className="panel-kicker">SCOUTING NETWORK · PROVISIONAL</p><h1>일반 스카우트</h1></div>
+        <div><p className="panel-kicker">SCOUTING NETWORK</p><h1>일반 스카우트</h1></div>
         <p>조건을 달성한 후보와 계약하면 비용이 즉시 차감되고 회사 직원으로 합류합니다.</p>
       </header>
       <dl className="scout-context" aria-label="현재 스카우트 진행도">
@@ -138,7 +139,7 @@ export function GeneralScoutingPanel() {
               tabIndex={0}
               aria-label={`${definition.name}, ${status}, 계약 비용 ${number.format(contract?.contractCost ?? 0)} G`}
             >
-              <div className="scout-silhouette" aria-hidden="true"><span>{evaluation.unlocked ? definition.name.slice(0, 1) : "?"}</span></div>
+              <div className="scout-silhouette"><img src={getCharacterImagePath(definition.id)} alt={`${definition.name} 공식 캐릭터 이미지`} />{!evaluation.unlocked && <span aria-hidden="true">잠김</span>}</div>
               <div className="scout-roster-heading">
                 <span>{availabilityLabel[definition.availability]}</span>
                 <strong>{definition.name}</strong>
@@ -150,7 +151,7 @@ export function GeneralScoutingPanel() {
                 <div><dt>카리스마</dt><dd>{definition.initialStats.charisma}</dd></div>
                 <div><dt>최대 체력</dt><dd>{definition.maxStamina}</dd></div>
               </dl>
-              <p className="scout-contract-cost">계약 비용 <strong>{number.format(contract?.contractCost ?? 0)} G</strong><small>비용 조정 중</small></p>
+              <p className="scout-contract-cost">계약 비용 <strong>{number.format(contract?.contractCost ?? 0)} G</strong></p>
               <p className="scout-unlock-description">{evaluation.description}</p>
               <ul aria-label={`${definition.name} 해금 진행도`}>
                 {evaluation.progress.map((item, index) => (

@@ -12,7 +12,7 @@ export const HUB_SYSTEMS: readonly HubSystem[] = ["planning", "filming", "staff"
 
 export function getHubSystemAccess(system: HubSystem) {
   if (system === "shop") {
-    return { unlocked: true, reason: null, status: "coming-soon" as const };
+    return { unlocked: false, reason: "상점은 품목·가격·구매 규칙이 확정되는 정식 확장 콘텐츠입니다.", status: "locked" as const };
   }
   return { unlocked: true, reason: null, status: "available" as const };
 }
